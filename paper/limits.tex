@@ -1,0 +1,203 @@
+\section{The range of growth rates}\label{sec:limits}
+Write \(\Cl(u_n)\) for the set of subsequential limits of \(u_n\).
+
+\begin{theorem}\label{thm:length}
+Put \(A=2\phi c^\alpha/\sqrt5\). Then
+\begin{equation}\label{eq:lengthrange}
+ L_n\asymp\phi^n n^{-\alpha},\qquad
+ \Cl(n^\alpha r^n L_n)=[A,\phi A],\qquad
+ L_{n+1}/L_n=\phi+O(n^{-1/2}).
+\end{equation}
+For \(L_{n-1}<N\le L_n\) we have
+\begin{equation}\label{eq:inverse}
+ h=\log_\phi N,\qquad n=h+\log_2 h+O(1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Take \(m=2^k\) in \eqref{eq:window}, restricting \(n<5.4m\).
+Since \(m^\alpha=\phi^k\), the normalized length is
+\[
+ (n/m)^\alpha\left(\frac2{\sqrt5}(\phi^2-\Phi(y))+O(m^{-1/2})\right).
+\]
+The main term in parentheses is bounded away from zero. Increasing \(n\)
+by one changes \(y\) by \(1/(\sigma\sqrt m)\) and keeps us in the
+original window. This gives both the order and the ratio estimate.
+Taking logarithms gives \(h=n-\log_2 n+O(1)\), hence \(h\sim n\)
+and \eqref{eq:inverse}.
+
+Pass to a subsequence with \(n/m\to t\). If \(t>c\), the limit is
+\(2\phi t^\alpha/\sqrt5\). If \(t<c\), it is
+\(2\phi(2t)^\alpha/\sqrt5\). In each case the argument of the power
+lies in \([c,2c]\). At \(t=c\) every limit is in the claimed interval.
+Conversely for any real \(u\) take
+\(n=\lf{cm+k+3+u\sigma\sqrt m}\). This gives \(y\to u\), so the
+limits fill the open interval. The set of limits is closed.
+\end{proof}
+
+\subsection{Between consecutive peaks}
+The error in \eqref{eq:Fprofile} can exceed the main term by an
+exponential factor in a trough. Here we work with two scales. Write
+\begin{equation}\label{eq:bracket}
+ m=2^k,\qquad t=n/m,\qquad c\le t<2c,\qquad
+ B_{n,i}=\sum_{j=0}^{2^i+1}\binom{n-a_i}{j}.
+\end{equation}
+Thus \(J(n,0)=\sum_{i\ge3}B_{n,i}\). Define
+\[
+ E(u)=u\log u-(u-1)\log(u-1)\quad(u>1),\qquad
+ G(t)=
+ \begin{cases}
+ (t-1)\log 2/t & 1\le t\le3,\\
+ E(t-1)/t & t\ge3.
+ \end{cases}
+\]
+Set \(M(t)=\max\{G(t),G(t/2)\}\) for \(t\ge2\).
+
+\begin{theorem}\label{thm:trough}
+There is a unique \(\lambda\in[c,2c]\) with \(G(\lambda)=G(\lambda/2)\).
+It satisfies
+\begin{equation}\label{eq:crossing}
+ 5.4<\lambda<6,\qquad E(\lambda-1)=(\lambda-2)\log 2.
+\end{equation}
+For some \(\delta>0\), uniformly in \eqref{eq:bracket},
+\begin{align}
+ F_n&=(B_{n,k}+B_{n,k+1})(1+O(e^{-\delta n})),\label{eq:pair}\\
+ \log F_n&=n M(t)+O(\log n).\label{eq:rate}
+\end{align}
+The same logarithmic estimate holds for \(F^*(N)\) when
+\(L_{n-1}<N\le L_n\). With \(g_*=G(\lambda)\),
+\begin{equation}\label{eq:spectra}
+ \Cl(F_n^{1/n})=[e^{g_*},\phi],\qquad
+ \Cl\left(\frac{\log F^*(N)}{\log N}\right)
+ =\left[\frac{g_*}{\log\phi},1\right].
+\end{equation}
+In particular \(N^{0.9}<F^*(N)=o(N)\) for all sufficiently large \(N\).
+\end{theorem}
+
+\begin{proof}
+For \(t>3\) we have \(t^2G'(t)=\log((t-1)/(t-2)^2)\).
+Thus \(G\) increases strictly up to \(c\), where it equals
+\(\log\phi\), and decreases strictly thereafter. On \([c,2c]\)
+the two branches of \(M\) have opposite monotonicities.
+The signs of \(G(t)-G(t/2)\) at \(27/5\) and \(6\) follow from
+\(22^{22}>5^5\,34^{17}\) and \(5^5<2^{12}\), respectively.
+This proves \eqref{eq:crossing}, and the range of \(M\) is
+\([g_*,\log\phi]\).
+
+For \(a_i\le n\), \(i\ge3\), uniformly,
+\begin{equation}\label{eq:cost}
+ \log B_{n,i}=nG(n/2^i)+O(\log n).
+\end{equation}
+To see this, put \(a=2^i\) and first use upper argument \(b=n-a\)
+and cutoff \(a\). For \(2a\le b\), the largest term is the last.
+Stirling gives \(\log\binom ba=a E(b/a)+O(\log n)\).
+For \(b\le2a\), the largest term in the full row is included, so
+the sum is between \(2^b/(b+1)\) and \(2^b\). In either case restoring
+the shift \(i+3\) in the upper argument costs a factor at most
+\(2^{i+3}\) by Pascal addition. Increasing the cutoff by one costs
+a factor at most \(n+1\) by the ratio of adjacent terms.
+
+In fact \eqref{eq:pair} and \eqref{eq:rate} hold on the wider interval
+\(3.5\le t\le7.5\). The selected scales are both present there for
+large \(k\). Every other scale has rate at most
+\(\max\{G(2),G(7)\}<G(6)\), using \(2^{11}<5^5\).
+One of \(t,t/2\) belongs to \([3,6]\), where \(G\ge G(6)>0\).
+This uniform gap absorbs all polynomial factors in \eqref{eq:cost}
+and the error in \eqref{eq:fiveexact}. It also shows that \(F_n\)
+eventually exceeds every polynomial. Since
+\(J(n+1,0)\le 2J(n,0)+1\), it follows that \(F_{n+1}\le3F_n\)
+eventually. Hence \(F_n/3\le F^*(N)\le F_n\) in the stated range.
+
+Rounding \(t2^k\) for fixed \(t\in[c,\lambda]\) realizes every
+value of \(M\) in the limit. Compactness gives the converse, and
+\eqref{eq:inverse} gives the prefix spectrum, with attainment already
+at \(N=L_n\). The lower endpoint is greater than \(0.9\) since
+\(g_*>(17/27)\log 2\) and \(\phi^{23}<2^{16}\).
+Finally Theorem~\ref{thm:profiles} gives \(F_n/L_n=O(n^{-1/2})\).
+This also bounds \(F^*(N)/N\) up to a constant since \(L_n\le2L_{n-1}\).
+\end{proof}
+
+For orientation, \(\lambda\simeq5.403497879\),
+\(e^{g_*}\simeq1.547424889\) and \(g_*/\log\phi\simeq0.907276515\).
+
+\subsection{The local growth ratio}
+For \(b,J\ge0\) let \(S(b,J)=\sum_{j=0}^J\binom bj\).
+Give \(X\) the distribution \(\Pr(X=j)=\binom bj/S(b,J)\) on
+\(0\le j\le J\), and put \(\mu=\mathbb EX\).
+
+\begin{lemma}\label{lem:mean}
+For \(b>0\),
+\[
+ \frac{S(b-1,J)}{S(b,J)}=1-\frac{\mu}{b},\qquad
+ 0\le\min\{J,b/2\}-\mu\le\sqrt b/2 .
+\]
+\end{lemma}
+\begin{proof}
+The ratio follows by summing
+\(\binom{b-1}j=(1-j/b)\binom bj\). Moving an index by
+\((j+1)\binom b{j+1}=(b-j)\binom bj\) gives
+\begin{equation}\label{eq:moment}
+ b-2\mu=(b-J)\frac{\binom bJ}{S(b,J)},\qquad
+ \mathbb E[(b-2X)(J-X)]=\mu .
+\end{equation}
+For the second equality, the sum for
+\(\mathbb E[(b-X)(J-X)]\) becomes that for
+\(\mathbb E[X(J-X+1)]\) after shifting. Thus \(\mu\le b/2\),
+and \((b-2\mu)(J-\mu)=\mu-2\operatorname{Var}(X)\le b/2\).
+The two factors are nonnegative, giving the bound.
+\end{proof}
+
+With the scales of \eqref{eq:bracket} set
+\begin{equation}\label{eq:weights}
+ w(u)=1-\min\{1/(u-1),1/2\},\qquad
+ w_i=w(n/2^i),\qquad p_i=\frac{B_{n,i}}{B_{n,k}+B_{n,k+1}}
+ \quad(i=k,k+1).
+\end{equation}
+For every fixed integer \(s\),
+\begin{equation}\label{eq:shift}
+ \frac{F_{n+s}}{F_n}=\sum_{i=k}^{k+1}p_i w_i^{-s}+o(1).
+\end{equation}
+Indeed along any subsequence on which \(t\) tends to a limit, the
+ratio \(B_{n-1,i}/B_{n,i}\) differs from \(w_i\) by \(o(1)\)
+by the lemma, also when the limiting cutoff is at the middle.
+This persists under bounded shifts. Take a finite product or its
+reciprocal and use the wider interval in the proof of
+Theorem~\ref{thm:trough}. Compactness gives the asserted error.
+If \(t\) tends to a value below \(\lambda\), we have \(p_k\to1\)
+by \eqref{eq:cost}. Above \(\lambda\) we have \(p_k\to0\).
+
+\subsection{Where the two scales exchange dominance}
+There is a logarithmic displacement from the crossing of the rates.
+Put
+\begin{align*}
+ R_*&=\frac{\lambda-1}{\lambda-2},&
+ D_*&=\sqrt{\frac{\lambda-1}{2\pi(\lambda-2)}}
+            \frac{\lambda-2}{1-1/(\lambda-2)},\\
+ d&=n-\lambda m-k-3,&
+ v&=d+\frac{\log m}{2\log(2/R_*)}.
+\end{align*}
+
+\begin{proposition}\label{prop:switch}
+Whenever \(k\to\infty\) and \(d=o(\sqrt m)\),
+\begin{equation}\label{eq:switch}
+ \frac{B_{n,k}}{B_{n,k+1}}=(1+o(1))\,2D_*(R_*/2)^v.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For \(b=(\lambda-1)m+d\), Taylor expansion of \(E\) at \(\lambda-1\)
+gives \(m E(b/m)=m(\lambda-2)\log 2+d\log R_*+O(d^2/m)\).
+Stirling therefore gives
+\[
+ \binom bm=(1+o(1))\,2^{(\lambda-2)m} R_*^d
+            \sqrt{\frac{\lambda-1}{2\pi m(\lambda-2)}}.
+\]
+Moving to \(m+1\) multiplies this by \(\lambda-2+o(1)\).
+By Lemma~\ref{lem:mean} and \eqref{eq:moment},
+\(\binom b{m+1}/S(b,m+1)\to1-1/(\lambda-2)\).
+For the other scale the upper argument is \(b'=(\lambda-2)m+d-1\).
+The cutoff \(2m+1\) exceeds \(b'/2\) by a positive fraction of \(b'\).
+The full binomial distribution has variance \(b'/4\), so Chebyshev's
+inequality gives \(B_{n,k+1}=(1+o(1))\,2^{b'}\).
+Dividing proves \eqref{eq:switch}. In particular the integer rounding
+of \(n\) affects the relative weights even in the limit.
+\end{proof}
