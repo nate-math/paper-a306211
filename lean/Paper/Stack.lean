@@ -4,8 +4,8 @@ import Std
 # The five symbols of OEIS A306211
 
 This file is self-contained with Lean 4.36.0 and its standard library.
-Run `lean -DwarningAsError=true Paper/Stack.lean`. The audit
-prints theorem statements and the axioms on which the proofs depend.
+Run `lean -DwarningAsError=true Paper/Stack.lean` from the Lean project.
+The publication audit also checks the downstream mathlib development.
 
 A. D. Skovgaard's sequence starts with the one-letter word [1]. Each new
 generation appends the list of lengths of all maximal constant runs of the
@@ -21,8 +21,7 @@ In the namespace `RunAppend`, `W` is the generation, starting at `W 1`.
 * `four_iff` and `ending_block` describe the final symbols of generations.
 * `even_differences` gives exact fourth differences of two symbol counts.
 
-The separate note "Why the sixth symbol never appears" explains the stack
-invariant, the joins and the source of the doubling pattern.
+The paper explains the stack invariant, joins and doubling pattern.
 
 Sequence and contributors at https://oeis.org/A306211
 See also https://oeis.org/A306333 and https://oeis.org/A323479
@@ -826,7 +825,7 @@ five letters. All statements concern the actual limit of the nested words.
 -/
 namespace RunAppend
 
-private theorem scan_nonempty (a k : Nat) (x : Word) : scan a k x ≠ [] := by
+theorem scan_nonempty (a k : Nat) (x : Word) : scan a k x ≠ [] := by
   induction x generalizing a k with
   | nil => simp [scan]
   | cons b bs ih =>
