@@ -1,4 +1,8 @@
-import Paper.Tails
+module
+
+public import Paper.Tails
+
+@[expose] public section
 
 /-! One active scale in a slightly overlapping system of dyadic windows.
 The overlap permits bounded shifts in the generation index. -/

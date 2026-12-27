@@ -1,4 +1,8 @@
-import Paper.Limits
+module
+
+public import Paper.Limits
+
+@[expose] public section
 
 /-! All subsequential limits of the normalized generation lengths. -/
 open Real Filter Topology Set

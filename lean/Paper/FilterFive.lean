@@ -1,4 +1,8 @@
-import Paper.Stream
+module
+
+public import Paper.Stream
+
+@[expose] public section
 
 /-! The scalar correction to the dyadic sum has only four impulses
 per scale after multiplication by (1-z)^4(1+z). -/

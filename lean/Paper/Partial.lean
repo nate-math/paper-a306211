@@ -1,6 +1,10 @@
-import Paper.Curve
-import Mathlib.Analysis.Real.Pi.Bounds
-import Paper.Tails
+module
+
+public import Paper.Curve
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Paper.Tails
+
+@[expose] public section
 
 /-! A scale's contribution, within polynomial factors, even if the
 binomial cutoff is close to the middle. -/

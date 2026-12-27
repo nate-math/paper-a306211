@@ -1,5 +1,9 @@
-import Paper.Pascal
-import Mathlib.Tactic.IntervalCases
+module
+
+public import Paper.Pascal
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
 
 /-!
 # Length from partial binomial sums weighted by Fibonacci numbers

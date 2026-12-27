@@ -1,5 +1,9 @@
-import Paper.Pieces
-import Paper.FibSum
+module
+
+public import Paper.Pieces
+public import Paper.FibSum
+
+@[expose] public section
 
 /-! Counting runs via adjacent marked letters. We use the same score
 as in the finite join checks. -/

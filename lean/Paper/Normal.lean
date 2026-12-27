@@ -1,5 +1,9 @@
-import Paper.Rate
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Paper.Rate
+public import Mathlib.Analysis.Real.Pi.Bounds
+
+@[expose] public section
 
 /-! The normal density and the coordinates of a peak. -/
 

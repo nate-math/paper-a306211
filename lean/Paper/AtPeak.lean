@@ -1,5 +1,9 @@
-import Paper.PeakMax
-import Paper.Extrema
+module
+
+public import Paper.PeakMax
+public import Paper.Extrema
+
+@[expose] public section
 
 /-! Near the peak, the positions become uniform. Away from every
 bounded peak window the scaled height tends to zero. -/

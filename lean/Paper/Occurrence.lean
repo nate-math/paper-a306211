@@ -1,4 +1,8 @@
-import Paper.EvenPrefix
+module
+
+public import Paper.EvenPrefix
+
+@[expose] public section
 
 /-! Connecting count functions to positions in the one-based OEIS sequence. -/
 open Real Filter Topology Finset

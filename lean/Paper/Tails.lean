@@ -1,4 +1,8 @@
-import Paper.Tilt
+module
+
+public import Paper.Tilt
+
+@[expose] public section
 
 /-! Elementary exponential bounds off the active scale. -/
 

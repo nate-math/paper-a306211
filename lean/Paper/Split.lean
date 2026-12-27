@@ -1,4 +1,8 @@
-import Paper.Ratios
+module
+
+public import Paper.Ratios
+
+@[expose] public section
 
 /-! Continuous distribution functions for a fixed golden split of the
 interval and an independently chosen split of its mass. -/

@@ -1,7 +1,9 @@
-import Paper.EvenLaw
-import Paper.FourPosition
-import Paper.Sharp
-import Paper.Singular
-import Paper.Switch
-import Paper.Variation
-import Paper.Series
+module
+
+public import Paper.EvenLaw
+public import Paper.FourPosition
+public import Paper.Sharp
+public import Paper.Singular
+public import Paper.Switch
+public import Paper.Variation
+public import Paper.Series

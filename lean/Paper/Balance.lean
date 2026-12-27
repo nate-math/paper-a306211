@@ -1,5 +1,9 @@
-import Paper.Marks
-import Paper.Regime
+module
+
+public import Paper.Marks
+public import Paper.Regime
+
+@[expose] public section
 
 /-! An additive statistic controlling both odd-letter discrepancies.
 Its recursion contracts along the stack, including for cut prefixes. -/

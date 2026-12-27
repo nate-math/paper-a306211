@@ -1,4 +1,8 @@
-import Paper.Gold
+module
+
+public import Paper.Gold
+
+@[expose] public section
 
 /-! Probability representations with explicit errors for both statistics. -/
 open Finset Real

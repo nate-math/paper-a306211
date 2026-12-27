@@ -1,4 +1,8 @@
-import Paper.Inserted
+module
+
+public import Paper.Inserted
+
+@[expose] public section
 
 /-! Uniform estimates for twos and fours in arbitrary prefixes.
 The terms of cubic order retain the distance from the preceding join. -/

@@ -1,4 +1,8 @@
-import Paper.Edits
+module
+
+public import Paper.Edits
+
+@[expose] public section
 
 /-! Pairing the rows above level five. Whole runs alternate between
 single marks and strings of ones. Their lengths have odd parity except

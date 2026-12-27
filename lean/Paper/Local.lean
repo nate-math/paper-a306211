@@ -1,4 +1,8 @@
-import Paper.Normal
+module
+
+public import Paper.Normal
+
+@[expose] public section
 
 /-! A uniform local limit theorem with a summable error.
 The constants in this module are intentionally generous. -/

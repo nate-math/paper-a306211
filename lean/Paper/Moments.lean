@@ -1,4 +1,8 @@
-import Paper.Partial
+module
+
+public import Paper.Partial
+
+@[expose] public section
 
 /-! A truncated Pascal row has an exact second-moment identity.
 This controls ratios through the central cutoff without a case-by-case

@@ -1,4 +1,8 @@
-import Paper.EvenSize
+module
+
+public import Paper.EvenSize
+
+@[expose] public section
 
 /-! Reordering the length formula. Every scale contributes a Fibonacci
 weighted partial sum and a single unweighted correction. -/

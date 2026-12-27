@@ -1,4 +1,8 @@
-import Paper.Rational
+module
+
+public import Paper.Rational
+
+@[expose] public section
 
 /-! Coefficientwise generating function for the number of fives.
 Only finitely many scales contribute to any given coefficient. -/

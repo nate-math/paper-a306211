@@ -1,4 +1,8 @@
-import Paper.AtPeak
+module
+
+public import Paper.AtPeak
+
+@[expose] public section
 
 /-! Pointwise asymptotics at arbitrary prefix lengths. We obtain the
 estimates in either the scale variable m or the logarithmic clock. -/

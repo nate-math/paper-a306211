@@ -1,5 +1,9 @@
-import Paper.Scale
-import Paper.Cumulative
+module
+
+public import Paper.Scale
+public import Paper.Cumulative
+
+@[expose] public section
 
 /-! Uniform profiles for the two statistics of the actual words. -/
 

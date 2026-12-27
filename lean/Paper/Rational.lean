@@ -1,5 +1,9 @@
-import Paper.FilterFive
-import Mathlib.RingTheory.PowerSeries.WellKnown
+module
+
+public import Paper.FilterFive
+public import Mathlib.RingTheory.PowerSeries.WellKnown
+
+@[expose] public section
 
 /-! Formal power series for the correction F - J. The cutoff M in a
 series formula means summing scales 3 through M+2. Every coefficient

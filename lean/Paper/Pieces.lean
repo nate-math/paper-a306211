@@ -1,4 +1,8 @@
-import Paper.Prefix
+module
+
+public import Paper.Prefix
+
+@[expose] public section
 
 /-! Prefixes and their projection to whole runs. -/
 namespace RunAppend
@@ -36,7 +40,7 @@ def Patch (u v : Word) : Prop :=
 theorem patch_self (x : Word) : Patch x x := ⟨[],[],[],x,rfl,rfl,by decide⟩
 
 theorem Fuses.patch {x y v : Word} (h : Fuses x y v) : Patch v (x ++ y) := by
-  obtain ⟨q,rfl,hr,hi⟩ := h.cut
+  obtain ⟨q,rfl,hr,hi,_⟩ := h.cut
   have hk : ∃ t : Word, x = keep q x ++ t ∧ t.length ≤ 1 := by
     by_cases e : x = []
     · exact ⟨[],by simp [e,keep],by decide⟩

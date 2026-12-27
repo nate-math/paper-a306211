@@ -1,4 +1,8 @@
-import Paper.PrefixSize
+module
+
+public import Paper.PrefixSize
+
+@[expose] public section
 
 /-! Real form of the cubic dyadic oscillation for twos. In particular
 the transfer to arbitrary prefix lengths is uniform at powers of two. -/

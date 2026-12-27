@@ -1,4 +1,8 @@
-import Paper.Clock
+module
+
+public import Paper.Clock
+
+@[expose] public section
 
 /-! The effective height and the corrected length satisfy the companion identity. -/
 namespace RunAppend

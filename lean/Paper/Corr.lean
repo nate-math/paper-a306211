@@ -1,4 +1,8 @@
-import Paper.Stack
+module
+
+public import Paper.Stack
+
+@[expose] public section
 
 /-!
 # Correcting the counts in a stack

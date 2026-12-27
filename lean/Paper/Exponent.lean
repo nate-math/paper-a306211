@@ -1,5 +1,9 @@
-import Paper.PrefixSize
-import Paper.Remote
+module
+
+public import Paper.PrefixSize
+public import Paper.Remote
+
+@[expose] public section
 
 /-! Exact growth exponents at generations and at arbitrary prefix lengths. -/
 open Real Filter Topology Set

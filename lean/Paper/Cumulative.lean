@@ -1,5 +1,9 @@
-import Paper.Grid
-import Paper.Weighted
+module
+
+public import Paper.Grid
+public import Paper.Weighted
+
+@[expose] public section
 
 /-! A quantitative central limit theorem by summing the local estimates
 in generation time, using the exact difference of the binomial tails. -/

@@ -1,5 +1,9 @@
-import Paper.Response
-import Paper.Split
+module
+
+public import Paper.Response
+public import Paper.Split
+
+@[expose] public section
 
 /-! Descendant rows in the binary expansion of one generation. -/
 open Real Filter Topology Set

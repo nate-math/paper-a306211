@@ -1,5 +1,9 @@
-import Paper.Moments
-import Paper.Exponent
+module
+
+public import Paper.Moments
+public import Paper.Exponent
+
+@[expose] public section
 
 /-! Backward and forward ratios, including the central truncation. -/
 

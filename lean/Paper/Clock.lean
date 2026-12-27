@@ -1,4 +1,8 @@
-import Paper.Rows
+module
+
+public import Paper.Rows
+
+@[expose] public section
 
 /-!
 # The clock for the corrected Pascal array

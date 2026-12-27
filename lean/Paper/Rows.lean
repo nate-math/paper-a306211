@@ -1,4 +1,8 @@
-import Paper.Corr
+module
+
+public import Paper.Corr
+
+@[expose] public section
 
 /-! Local conservation, including the six possibilities at the end of a stack. -/
 
@@ -74,7 +78,8 @@ theorem Trace.isolates {h q ts z extra z'}
 
 /-- An ordinary join in the retained part, before the final row. -/
 structure Fuses (x y v : Word) : Prop where
-  cut : ∃ q : Cut, v = join q x y ∧ q.right ≤ 2 ∧ q.insert.length ≤ 3
+  cut : ∃ q : Cut, v = join q x y ∧ q.right ≤ 2 ∧ q.insert.length ≤ 3 ∧
+    v.count 5 = x.count 5 + y.count 5 + q.insert.count 5
   lower : x.count 5 + y.count 5 ≤ v.count 5
   upper : v.count 5 ≤ x.count 5 + y.count 5 + 1
 
@@ -93,7 +98,7 @@ theorem Trace.joins {h q ts z extra z'} (tr : Trace h q ts z extra z')
       have hm := of_decide_eq_true ((Bool.and_eq_true _ _).mp hi).1
       have hq := of_decide_eq_true ((Bool.and_eq_true _ _).mp
         ((Bool.and_eq_true _ _).mp hl).1).1
-      refine ⟨⟨q,rfl,hq,hm.1⟩,?_,?_⟩ <;> simp only [row,hw] <;> have := hm.2.1 <;> omega
+      refine ⟨⟨q,rfl,hq,hm.1,hw⟩,?_,?_⟩ <;> simp only [row,hw] <;> have := hm.2.1 <;> omega
     | succ j =>
       simp only [row, (ok_join ho hy hl).2]
       exact ih hat.2 (Nat.lt_of_succ_lt_succ hj)

@@ -1,4 +1,8 @@
-import Paper.Transport
+module
+
+public import Paper.Transport
+
+@[expose] public section
 
 /-! An elementary way of summing the five-counts across all rows.
 The coefficient 20 on six steps exceeds the length growth φ^6. -/

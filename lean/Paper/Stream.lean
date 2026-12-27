@@ -1,4 +1,8 @@
-import Paper.Marks
+module
+
+public import Paper.Marks
+
+@[expose] public section
 
 /-! Streaming the entire histogram. Only two lengths are needed at a time.
 The correction to the Fibonacci recurrence is an endpoint statistic. -/

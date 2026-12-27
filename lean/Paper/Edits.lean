@@ -1,4 +1,8 @@
-import Paper.Marks
+module
+
+public import Paper.Marks
+
+@[expose] public section
 
 /-! Elementary insertions and deletions, and the two orientations of the
 Fibonacci substitution. The Boolean true denotes the marked type (0 in

@@ -1,4 +1,8 @@
-import Paper.Frequencies
+module
+
+public import Paper.Frequencies
+
+@[expose] public section
 
 /-! All subsequential limits of the scaled frequency on arbitrary prefixes. -/
 open Real Filter Topology Set

@@ -1,4 +1,8 @@
-import Paper.Descent
+module
+
+public import Paper.Descent
+
+@[expose] public section
 
 /-! The limiting three position profiles for arbitrary cuts. -/
 open Real Filter Topology Set

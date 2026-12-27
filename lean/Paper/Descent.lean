@@ -1,4 +1,8 @@
-import Paper.Blocks
+module
+
+public import Paper.Blocks
+
+@[expose] public section
 
 /-! A subsequential prefix descends into one of two child intervals.
 The normalized signed error stays constant along this descent. -/

@@ -1,4 +1,8 @@
-import Paper.Bracket
+module
+
+public import Paper.Bracket
+
+@[expose] public section
 
 /-! Polynomial factors in the rate estimate and exponential accuracy
 of the sum of two neighboring scales. -/

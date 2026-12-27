@@ -1,5 +1,9 @@
-import Paper.Gold
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import Paper.Gold
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+@[expose] public section
 
 /-! Stirling's formula with a uniform logarithmic error. We keep the
 dependence on the aspect ratio explicit. -/

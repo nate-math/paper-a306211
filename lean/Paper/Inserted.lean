@@ -1,6 +1,10 @@
-import Paper.ClockNear
-import Paper.Extrema
-import Paper.Pieces
+module
+
+public import Paper.ClockNear
+public import Paper.Extrema
+public import Paper.Pieces
+
+@[expose] public section
 
 /-! Counting a prefix of the newly appended run lengths. Its natural
 time is log_φ B, even if B is a very small fraction of the generation. -/

@@ -1,4 +1,8 @@
-import Paper.Balance
+module
+
+public import Paper.Balance
+
+@[expose] public section
 
 /-! The first correction to the odd-letter frequencies. -/
 open Real Filter Topology Set

@@ -1,4 +1,8 @@
-import Paper.Ratios
+module
+
+public import Paper.Ratios
+
+@[expose] public section
 
 /-! Relative asymptotics at a biased cutoff on either side of the center. -/
 

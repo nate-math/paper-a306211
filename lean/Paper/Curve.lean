@@ -1,4 +1,8 @@
-import Paper.Rate
+module
+
+public import Paper.Rate
+
+@[expose] public section
 
 /-! The exponential rate per generation supplied by one dyadic scale.
 Here t is generation divided by the scale. -/

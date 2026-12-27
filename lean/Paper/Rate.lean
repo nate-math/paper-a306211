@@ -1,5 +1,9 @@
-import Paper.Stirling
-import Mathlib.Analysis.Calculus.MeanValue
+module
+
+public import Paper.Stirling
+public import Mathlib.Analysis.Calculus.MeanValue
+
+@[expose] public section
 
 /-! The binomial rate has its unique zero at τ = φ² and curvature σ⁻².
 These estimates are uniform on a compact interval about τ. -/

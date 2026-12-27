@@ -1,8 +1,12 @@
-import Paper.Frame
-import Mathlib.Data.Nat.Fib.Basic
-import Mathlib.Data.Nat.Choose.Sum
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.GCongr
+module
+
+public import Paper.Frame
+public import Mathlib.Data.Nat.Fib.Basic
+public import Mathlib.Data.Nat.Choose.Sum
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.GCongr
+
+@[expose] public section
 
 /-!
 # A sum of truncated Pascal rows

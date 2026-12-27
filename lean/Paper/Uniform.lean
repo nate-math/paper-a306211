@@ -1,4 +1,8 @@
-import Paper.Positions
+module
+
+public import Paper.Positions
+
+@[expose] public section
 
 /-! Uniformity over all prefix positions and explicit contrasting phases. -/
 open Real Filter Topology Set

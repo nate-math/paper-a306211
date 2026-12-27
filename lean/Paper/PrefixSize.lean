@@ -1,5 +1,9 @@
-import Paper.Growth
-import Paper.Prefix
+module
+
+public import Paper.Growth
+public import Paper.Prefix
+
+@[expose] public section
 
 /-! Locating arbitrary prefixes on the logarithmic scale. -/
 open Real Filter Topology Set

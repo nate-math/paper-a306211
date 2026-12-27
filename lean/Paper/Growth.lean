@@ -1,4 +1,8 @@
-import Paper.Spectrum
+module
+
+public import Paper.Spectrum
+
+@[expose] public section
 
 /-! Two-sided growth estimates and the rate of convergence of successive
 length ratios. -/

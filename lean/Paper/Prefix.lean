@@ -1,4 +1,8 @@
-import Paper.EvenSize
+module
+
+public import Paper.EvenSize
+
+@[expose] public section
 
 /-! Prefixes of the infinite word, located unambiguously in the finite
 generations. -/

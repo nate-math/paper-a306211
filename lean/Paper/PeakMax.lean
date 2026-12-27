@@ -1,4 +1,8 @@
-import Paper.Uniform
+module
+
+public import Paper.Uniform
+
+@[expose] public section
 
 /-! The sharp constant for the frequency of fives, determined by a
 tangent to the normal distribution function. -/

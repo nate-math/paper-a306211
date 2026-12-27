@@ -1,4 +1,8 @@
-import Paper.Occurrence
+module
+
+public import Paper.Occurrence
+
+@[expose] public section
 
 /-! Inverting the four-count with bounded error in the logarithmic
 position. The logarithmic correction becomes a power in A306222. -/

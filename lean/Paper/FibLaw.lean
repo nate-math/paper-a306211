@@ -1,5 +1,9 @@
-import Paper.Tiles
-import Paper.Windows
+module
+
+public import Paper.Tiles
+public import Paper.Windows
+
+@[expose] public section
 
 /-! A finite expression for the Fibonacci event probabilities. -/
 open Real Filter Topology

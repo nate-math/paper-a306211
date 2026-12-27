@@ -1,4 +1,8 @@
-import Paper.Occurrence
+module
+
+public import Paper.Occurrence
+
+@[expose] public section
 
 /-! Two different limit distributions emerge on the log-position scale. -/
 open Real Filter Topology Set

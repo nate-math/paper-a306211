@@ -1,5 +1,9 @@
-import Paper.Exponent
-import Mathlib.Topology.Order.LiminfLimsup
+module
+
+public import Paper.Exponent
+public import Mathlib.Topology.Order.LiminfLimsup
+
+@[expose] public section
 
 /-! The extrema of the logarithmic spectra and a rigorous lower bound
 for the number of fives in every sufficiently long prefix. -/

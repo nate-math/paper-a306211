@@ -1,5 +1,9 @@
-import Paper.Edits
-import Paper.Balance
+module
+
+public import Paper.Edits
+public import Paper.Balance
+
+@[expose] public section
 
 /-! Event counts in overlapping windows. A right continuation provides
 one window per start and makes concatenation exact on suitable blocks. -/

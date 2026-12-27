@@ -1,4 +1,8 @@
-import Paper.Edits
+module
+
+public import Paper.Edits
+
+@[expose] public section
 
 /-! The two coded Fibonacci blocks and a common prefix at each scale. -/
 namespace RunAppend

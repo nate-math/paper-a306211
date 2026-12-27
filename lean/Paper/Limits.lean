@@ -1,6 +1,10 @@
-import Paper.Profile
-import Mathlib.Analysis.SpecialFunctions.Log.Base
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Paper.Profile
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-! Dyadic scales, rounding and limits along arbitrary sequences. -/
 open Real Filter Topology Set

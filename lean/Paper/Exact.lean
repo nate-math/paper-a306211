@@ -1,5 +1,9 @@
-import Paper.Length
-import Paper.Five
+module
+
+public import Paper.Length
+public import Paper.Five
+
+@[expose] public section
 
 /-!
 # Removing the low rows

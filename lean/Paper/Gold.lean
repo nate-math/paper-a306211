@@ -1,7 +1,11 @@
-import Paper.FibSum
-import Mathlib.NumberTheory.Real.GoldenRatio
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.LinearCombination
+module
+
+public import Paper.FibSum
+public import Mathlib.NumberTheory.Real.GoldenRatio
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-! The golden-ratio tilt of a truncated Pascal row. -/
 

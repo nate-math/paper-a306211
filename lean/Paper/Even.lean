@@ -1,4 +1,8 @@
-import Paper.Exact
+module
+
+public import Paper.Exact
+
+@[expose] public section
 
 /-! Exact differences and a sum formula for the even symbols. -/
 

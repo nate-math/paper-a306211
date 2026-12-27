@@ -1,7 +1,11 @@
-import Paper.Even
-import Mathlib.Data.Nat.Log
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.Tactic.Positivity
+module
+
+public import Paper.Even
+public import Mathlib.Data.Nat.Log
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Tactic.Positivity
+
+@[expose] public section
 
 /-! Quantitative forms of the shared oscillation in counts of 2 and 4.
 All estimates here have explicit constants. -/

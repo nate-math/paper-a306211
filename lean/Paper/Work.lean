@@ -1,4 +1,8 @@
-import Paper.FibLaw
+module
+
+public import Paper.FibLaw
+
+@[expose] public section
 
 /-! Weighted counts along a column of the corrected array. -/
 open Real Filter Topology Finset

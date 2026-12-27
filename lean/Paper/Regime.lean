@@ -1,4 +1,8 @@
-import Paper.Ratios
+module
+
+public import Paper.Ratios
+
+@[expose] public section
 
 /-! The two-scale decomposition is stable under every bounded shift in generation. -/
 open Real Filter Topology Set

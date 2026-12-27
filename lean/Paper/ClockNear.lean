@@ -1,4 +1,8 @@
-import Paper.Wave
+module
+
+public import Paper.Wave
+
+@[expose] public section
 
 /-! Replacing generation time by the logarithm of prefix length.
 All estimates below hold on the same explicit neighborhood. -/

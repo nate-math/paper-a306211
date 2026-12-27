@@ -1,5 +1,9 @@
-import Paper.Local
-import Paper.Tails
+module
+
+public import Paper.Local
+public import Paper.Tails
+
+@[expose] public section
 
 /-! A bound on adjacent masses removes the geometric smoothing
 in the five-count kernel, uniformly up to order m⁻¹. -/

@@ -1,4 +1,8 @@
-import Paper.BinAsym
+module
+
+public import Paper.BinAsym
+
+@[expose] public section
 
 /-! The logarithmic displacement of the exchange of dominant scales.
 The relative estimate holds in the larger window d = o(√m). -/

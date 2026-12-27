@@ -1,5 +1,9 @@
-import Paper.Geometric
-import Paper.AtPeak
+module
+
+public import Paper.Geometric
+public import Paper.AtPeak
+
+@[expose] public section
 
 /-! Total variation as a supremum over events. The estimates apply to
 all prefixes, with the number of valid, overlapping starts as denominator. -/

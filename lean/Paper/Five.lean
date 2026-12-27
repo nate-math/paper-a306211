@@ -1,4 +1,8 @@
-import Paper.Pascal
+module
+
+public import Paper.Pascal
+
+@[expose] public section
 
 /-!
 # The exact count of fives

@@ -1,6 +1,10 @@
-import Paper.Work
-import Paper.PairStep
-import Paper.Extrema
+module
+
+public import Paper.Work
+public import Paper.PairStep
+public import Paper.Extrema
+
+@[expose] public section
 
 /-! Window discrepancies on all row prefixes, transported first through
 the deep rows and then through the six remaining levels. -/

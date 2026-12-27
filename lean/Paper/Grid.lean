@@ -1,6 +1,10 @@
-import Paper.CDF
-import Paper.Local
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+module
+
+public import Paper.CDF
+public import Paper.Local
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv
+
+@[expose] public section
 
 /-! On a short interval, weighted errors are dominated by an increment
 of arctan. Summing them needs no truncation of the normal tails. -/

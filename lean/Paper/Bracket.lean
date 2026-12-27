@@ -1,5 +1,9 @@
-import Paper.Partial
-import Paper.Limits
+module
+
+public import Paper.Partial
+public import Paper.Limits
+
+@[expose] public section
 
 /-! Comparison of consecutive scales. The wider interval is convenient
 when taking a bounded shift in generation time. -/
