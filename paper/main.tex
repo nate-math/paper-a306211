@@ -35,6 +35,7 @@
 \date{}
 \keywords{Run lengths, combinatorics on words, Fibonacci substitution, local limit theorem, Lean}
 \begin{document}
+\raggedbottom
 \begin{abstract}
 Starting with a single \(1\), repeatedly append the list of lengths of
 all maximal constant runs of the word so far. We prove that exactly
@@ -48,6 +49,10 @@ The frequency of \(5\) tends to zero, with Gaussian peaks in the counts
 at the same scales as the drops in normalized length. We determine the
 exponential growth rates between peaks, the distribution of positions
 within a generation and the limiting frequencies of finite words.
+For nondecreasing window lengths \(s=s(N)\), the empirical distribution
+on a prefix of length \(N\) approaches that of a coded Fibonacci word
+in total variation exactly when \(\log s=o(\sqrt{\log N})\).
+We give the transition profile and formalize the results in Lean 4.
 \end{abstract}
 \maketitle
 
@@ -66,10 +71,10 @@ The first six generations are
 \]
 Their limit \(W\) is A.~D. Skovgaard's \seq{306211} in the OEIS
 \cite{oeis}. In 2019, Kagey conjectured that every term was at most
-five, while Sloane conjectured that every positive integer would occur.
-Chaffin reported a maximum of five through generation 65 and observed
-a doubling pattern in the gaps between final fours
-\cite{oeis,sloane}.
+five, while Sloane conjectured that every positive integer would occur
+\cite{oeis,sloane}. Chaffin reported a maximum of five through
+generation 65 and observed that the numbers of generations between
+successive final fours began \(4,8,16,32\) \cite{oeis,chaffin}.
 
 \begin{theorem}\label{thm:alphabet}
 The letters in \(W\) are exactly \(1,2,3,4,5\). Each occurs infinitely
@@ -78,7 +83,9 @@ often. Their respective first positions, starting at one, are
 \(R(W_n)\) always separates two different letters.
 \end{theorem}
 
-The first five is easy to locate. Run 93 in \(W_{11}\) comprises five
+This completes the first-occurrence sequence \seq{323829}, whose
+terms from the sixth onward are all \(-1\). The first five is easy
+to locate. Run 93 in \(W_{11}\) comprises five
 ones at positions 151 through 155. As \(|W_{11}|=162\), its length
 appears at position \(162+93=255\). Ruling out a six requires more
 information. Even a word having only runs of length one can give rise
@@ -110,13 +117,48 @@ Unless a base is displayed, logarithms are natural. Throughout, put
 \subsection*{Two statistics from one array}
 The stack also explains a marked difference in growth between the
 letters. Counts of twos and fours are polynomial up to a logarithm.
-In contrast, the number of fives grows exponentially even though
+The number of fives grows exponentially even though
 \(F_n/L_n\to0\). The key step is to correct counts of fives by a single
 bit in each sufficiently deep row. The resulting array obeys Pascal
 addition with a new interval of ones at each generation \(t_k-2\).
 Weighting the same array by Fibonacci numbers gives the length.
 After exponential rescaling, a single binomial mass function describes
 the peaks of \(F_n\), and its cumulative sums describe the drops of \(L_n\).
+
+Figure~\ref{fig:growth} shows what is lost by retaining only the growth
+order. The normalized lengths oscillate between limiting extremes
+\(3.533847\ldots\) and \(5.717884\ldots\).
+Near each drop the fives are distributed uniformly on the scale
+of the whole word. At other phases their limiting distribution can
+be singular. For example, the initial fraction \(r\) of the word
+asymptotically contains two thirds of its fives at \(n=4\cdot2^k\)
+and half at \(n=6\cdot2^k\). Even at the peaks, their frequency is
+only of order \(1/\sqrt n\).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{growth.pdf}
+\caption{The length drops and peaks of fives coincide.
+Panels (a) and (b) use integer counts for \(200\le n\le16384\).
+Dashed horizontal lines show the limiting extrema.
+Panel (c) compares two doubling cycles with the limiting exponent.
+Panel (d) shows three limiting distributions of positions of fives.}
+\label{fig:growth}
+\end{figure}
+
+The local picture is different. Nearly every short window looks like
+part of a Fibonacci word coded by \(0\mapsto13,\ 1\mapsto11\).
+A random window first has a substantial chance of seeing a five
+near a peak when its \emph{logarithm} is of order \(\sqrt n\).
+The same two binomial tails give the probability of this event
+and the largest discrepancy over all events on windows.
+
+Sections~\ref{sec:counts}--\ref{sec:limits} derive the counts and their
+growth from the stack. Sections~\ref{sec:positions}--\ref{sec:cross}
+treat positions, window frequencies and their threshold.
+Section~\ref{sec:evenprefix} describes the even letters, including
+the position of the \(j\)-th four. The accompanying Lean project
+starts with lists of natural numbers and the run operation.
 
 \input{stack}
 \input{counts}
@@ -125,6 +167,8 @@ the peaks of \(F_n\), and its cumulative sums describe the drops of \(L_n\).
 \input{limits}
 \input{positions}
 \input{patterns}
+\input{crossover}
 \input{even}
+\input{verification}
 \input{references}
 \end{document}

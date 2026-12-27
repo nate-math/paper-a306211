@@ -1,0 +1,246 @@
+\section{How long can a window be?}\label{sec:cross}
+
+The estimate \eqref{eq:uniform} treats starts near different fives
+separately. In fact the fives can cluster so tightly that most of
+these starts overlap. We now determine the scale at which a random
+window first has an appreciable chance of seeing a five.
+Write \(V_{N,s}=\nu_{N,s}\{w:5\in w\}\). Since the model has no fives,
+\(V_{N,s}\le\TV(\nu_{N,s},\mu_s)\).
+
+\begin{theorem}\label{thm:cross}
+Let \(L_{n-1}<N\le L_n\), take \(m,k,y\) as in \eqref{eq:window},
+and set \(\tau=\phi^2\), \(z=\log_\phi s/\sqrt m\). Define
+\begin{equation}\label{eq:cross}
+ \mathcal D(y,z)=1-
+ \frac{\tau\bigl(1-\Phi(y+\tau z/\sigma)\bigr)
+                  +\phi\Phi(y-z/\sigma)}{\tau-\Phi(y)} .
+\end{equation}
+Uniformly for \(1\le s\le N\) with \(z\) bounded, as \(N\to\infty\),
+\[
+ V_{N,s}=\mathcal D(y,z)+o(1),\qquad
+ \TV(\nu_{N,s},\mu_s)=\mathcal D(y,z)+o(1).
+\]
+For each \(y\), the curve is zero at \(z=0\), increases strictly
+and tends to one as \(z\to\infty\).
+\end{theorem}
+
+\begin{corollary}\label{cor:threshold}
+For every nondecreasing integer function \(s=s(N)\) with
+\(1\le s\le N\) eventually,
+\begin{equation}\label{eq:threshold}
+ \TV(\nu_{N,s},\mu_s)\longrightarrow0
+ \qquad\Longleftrightarrow\qquad
+ \log s=o(\sqrt{\log N}).
+\end{equation}
+Sufficiency holds without monotonicity. Suppose that
+\(y\to y_0\in\R\). If \(\log_\phi s/\sqrt{\log_\phi N}\to u\),
+then \(V_{N,s}\) and the total variation distance tend to
+\(\mathcal D(y_0,u\sqrt c)\) for finite \(u\), and to one
+when \(u=+\infty\).
+\end{corollary}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{crossover.pdf}
+\caption{Window lengths near the threshold. Left, the fraction
+\(V_{L_n,s}\) for \(k=5,8\) at the nearest central generation,
+compared with \(\mathcal D(0,z)\). Right, the dependence on the
+displacement within a peak, at four fixed logarithmic widths.}
+\label{fig:cross}
+\end{figure}
+
+Figure~\ref{fig:cross} compares the limit with finite counts.
+For example, in \(W_{937}\) windows of length \(47\) contain a five
+in \(27.24\%\) of cases, compared with \(36.71\%\) from
+\eqref{eq:cross}. At length \(4\,870\,847\), these figures are
+\(87.08\%\) and \(86.80\%\). Both observations can be computed
+directly from the run operation. If \(g_i\) are the gaps free of
+fives, including the ends, the number of avoiding starts is
+\(\sum_i\max(0,g_i+1-s)\). A tree of concatenations stores repeated
+subwords once. Each gap between successive fives arises at the
+unique join that separates those two occurrences.
+
+\subsection{Cutting the tree of rows}
+Write \(X_j(a)=R^j(W_a)\), and abbreviate
+\[
+ v=a_k=m+k+3,\qquad b=m+1,\qquad
+ \omega(a,j)=\phi^{k-a+j}.
+\]
+Each descent from \((a,j)\) produces a left child \((a-1,j)\)
+and a right child \((a-1,j+1)\), with a bounded edit at the join.
+After multiplication by \(\omega\), additive statistics obey a
+weighted average with weights \(r,q\). Thus we can follow a path
+by choosing left or right with these probabilities.
+
+For an integer \(8\le t\le m/2\) start in the region
+\[
+ v\le a\le6m,\qquad 0\le j\le b,\qquad a-j\ge k+t .
+\]
+Stop on either side \(a=v\) or \(j=b\), or, in the interior,
+on reaching the two diagonals \(a-j=k+t,k+t+1\).
+All rows used here are retained, since \(K(a)\le k+2\)
+and \eqref{eq:height} gives depth at least \(a-k-7\).
+
+The two sides have very few fives, except on two outer parts
+specified below. On \(a=v,\ j\ge m/2+2\), only scale \(k\)
+can contribute to \eqref{eq:J}, with \(J(v,j+i)=1\) up to
+\(j+i=b\) and zero beyond. On \(j=b,\ a<a_{k+1}\) the same holds
+only at \(i=0\). Hence by \eqref{eq:T}, respectively,
+\[
+ T(v,j)=\fib_{v-j-k+2}-1,\qquad
+ T(a,b)=\fib_{a-b-k+1}.
+\]
+By Lemma~\ref{lem:fib} the respective scaled lengths are
+\(2\tau/\sqrt5\) and \(2\phi/\sqrt5\), up to \(O(\omega)\).
+On both parts, \(|D(X_j(a))|=O(s(a+1))\) for every event, by the
+deep-row edit estimate of Section~\ref{sec:windows}, since
+\(J(a,j+i)\le1\).
+
+On the interior diagonals the situation is different.
+There \(j\ge6\) for large \(k\). The first two terms from scale
+\(k\) give \(J(a,j)\ge2\), hence at least one five by \eqref{eq:H}.
+Also every retained row satisfies
+\begin{equation}\label{eq:rough}
+ |X_j(a)|+18\le1000\phi^{a-j}.
+\end{equation}
+Indeed the added constant absorbs the edit at a join and
+\(\phi^{-1}+\phi^{-2}=1\). Induct from generation 12.
+If a split is unavailable, the row is at most two levels above
+the leaf by the depth transitions. Its length is at most
+\(26\cdot5^2\), since each run has length at most five.
+
+\subsection{Two exit probabilities}
+Recall the binomial distribution function \(A_d(l)\) of
+Section~\ref{sec:profiles}. Set \(A_d(l)=0\) for \(l<0\).
+For the starting point \((a,j)\) put
+\begin{align*}
+ P_t(a,j)&=\frac2{\sqrt5}\left\{
+ \tau A_{a-v}(m+3-t-j)+
+ \phi\bigl(1-A_{a-b-k-t}(m-j)\bigr)\right\},\\
+ E(a,j)&= A_{a-v}(m/2+1-j)+1-A_{a-a_{k+1}}(m-j).
+\end{align*}
+Here a whole term \(1-A_d(l)\) is zero if \(d<0\).
+The first probability in \(P_t\) asks for at most \(m+3-t-j\)
+right steps in \(a-v\) trials. The second asks for at least
+\(b-j\) right steps in time \(a-b-k-t\). These are the two
+ways to reach a side with \(a-j\ge k+t\) at arrival.
+Both functions obey the weighted average rule in the interior,
+as can also be checked by Pascal addition.
+On the two sides \(P_t\) takes the respective values
+\(2\tau/\sqrt5\) and \(2\phi/\sqrt5\), and \(P_{t+2}\le P_t\).
+On the interior diagonals \(P_{t+2}=0\).
+The exceptional parts of the sides, \(a=v,\ j<m/2+2\) or
+\(j=b,\ a\ge a_{k+1}\), have \(E\ge1\).
+
+For a word \(x\) let \(Z_d(x)\) count positions with no five at
+distance at most \(d\). Under a join \(x,y\mapsto w\),
+\[
+ Z_d(w)\le Z_d(x)+Z_d(y)+3.
+\]
+Indeed the deleted ends contain no five. A surviving letter retains
+every five from its own child at its original distance, and at most
+three letters are inserted. If \(2d<s\), then \(H_A(x)\le Z_d(x)+s\)
+for the event \(A\) of avoiding fives. Use the position \(d\) steps
+after each valid start, and allow \(s\) further starts for padding.
+
+For \(X=X_j(a)\), uniformly in the event defining \(D\),
+the two comparisons are
+\begin{align}
+ P_{t+2}(a,j)+\omega(a,j)(|D(X)|-|X|)&\le R_{t,s}(a,j),
+   \label{eq:cutU}\\
+ \omega(a,j) Z_d(X)&\le P_t(a,j)+R_{t,1}(a,j)
+   \qquad (d\ge1000\phi^{k+t+1}),\label{eq:cutL}\\
+ R_{t,s}(a,j)&=C\left(s(a+1)r^t+\phi^k E(a,j)\right).\nonumber
+\end{align}
+To prove them, check the stopping points first. On the ordinary
+parts of the sides use the two length estimates and the bound on
+\(D\), with \(\omega\le r^t\). On the exceptional parts use
+\eqref{eq:rough}. On the interior diagonals, \(|D(X)|\le|X|\)
+and \(Z_d(X)=0\) by \eqref{eq:rough} and the presence of a five.
+For the induction, the first comparison costs \(O(s\omega)\)
+at a join and the second costs \(O(\omega)\). The first term of
+\(R_{t,s}\) pays for a level since \(r+q=1\), while the second
+propagates exactly. This proves both comparisons.
+
+\subsection{Matching the cuts}
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+Take a subsequence on which \(n/m\) converges and \(z\to z_0\).
+If \(n/m\) has limit different from \(c\), \eqref{eq:rate} at
+the bracketing scales gives \(F_n/L_n=O(e^{-\delta n})\) for some
+\(\delta>0\), since \(G\) has a unique maximum at \(c\).
+As \(\log s=O(\sqrt n)\), the relative upper bound in the proof
+of Theorem~\ref{thm:windows} tends to zero. So does \(\mathcal D(y,z)\).
+
+Suppose \(n/m\to c\). We apply the comparisons at any fixed descendant
+\((a,j)=(n-l,j)\), \(0\le j\le l\). Eventually \(3.4m\le a\le3.8m\)
+and \(j\le m/10\). The two tail bounds in Section~\ref{sec:profiles}
+give \(E(a,j)\le2(0.97)^{m/2}\). Use
+\[
+ t_+=\lf{\log_\phi s}+2k+32,\qquad
+ t_-=\lf{\log_\phi s}-2k-32 .
+\]
+In \eqref{eq:cutU} take \(t=t_+\), so \(s r^t\le r^{2k}\).
+For \(z_0>0\) take \(t=t_-\), \(d=\lf{s/3}\) in \eqref{eq:cutL}.
+Eventually \(t_-\ge2k+8\) and \(1000\phi^{k+t_-+1}\le d\).
+Both errors are \(o(1)\) since \(2r^2<1\).
+
+For either cut, including a bounded shift, \(t/\sqrt m\to z_0\).
+The two normal coordinates in \(P_t\) are
+\[
+ \frac{a-v-\tau(m+3-t-j)}{\sigma\sqrt{m+3-t-j}}
+    =y+\frac{\tau z_0}{\sigma}+o(1),\qquad
+ \frac{a-b-k-t-\tau(m-j)}{\sigma\sqrt{m-j}}
+    =y-\frac{z_0}{\sigma}+o(1).
+\]
+These estimates use only \(y=o(\sqrt m)\). Apply the uniform CDF
+estimate of Section~\ref{sec:profiles}. Also
+\(|X|/L_n\to r^{l+j}\) by Section~\ref{sec:positions}, so
+\(\omega(a,j)|X|=2(\tau-\Phi(y))/\sqrt5+o(1)\).
+Thus \(P_t(a,j)/(\omega(a,j)|X|)=1-\mathcal D(y,z_0)+o(1)\).
+Putting \(D_0=\mathcal D(y,z_0)\) gives, for every event \(A\)
+and for the particular event \(A_0\) of avoiding fives,
+\[
+ |H_A(X)-|X|\mu_s(A)|\le D_0|X|+o(L_n),\qquad
+ H_{A_0}(X)\le(1-D_0)|X|+o(L_n).
+\]
+For \(z_0=0\) the second bound is automatic.
+
+Cut a prefix at a fixed depth \(l\) in the tree. It comprises
+complete blocks and at most one incomplete block up to bounded
+edits, at a cost \(O_l(s)=o(L_n)\) for either estimate.
+The remaining block has length at most \((r^l+o(1))L_n\).
+Let \(l\to\infty\) after \(n\to\infty\). Since \(N\ge L_n/2\),
+discarding the padded starts and normalizing by \(N-s+1\)
+gives \(\TV\le D_0+o(1)\) and \(V_{N,s}\ge D_0-o(1)\).
+Finally \(\mathcal D\) is uniformly Lipschitz in \(z\)
+by \(\Phi'\le1\) and \(\tau-\Phi\ge\phi\).
+This proves uniformity by subsequence extraction. The stated
+properties of the curve follow directly from \eqref{eq:cross}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+For fixed \(N\), \(V_{N,s}\) is nondecreasing in \(s\).
+If any length-\((s+1)\) windows avoid fives, then their starts
+and the successor of the last such start all work at length \(s\).
+Thus the avoiding count falls by at least one while the total
+number of starts falls by one.
+
+Write \(h=\log_\phi N\). Since \(h\asymp m\), sufficiency follows
+from \(\mathcal D(y,0)=0\) and the Lipschitz bound.
+When \(y\to y_0\), \(h/m\to c\) so the claim for finite \(u\)
+follows. For \(u=+\infty\), compare from below with
+\(\lf{\phi^{U\sqrt h}}\) for arbitrary fixed \(U>0\) and send
+\(U\to\infty\).
+
+For necessity, take \(N\to\infty\) with
+\(\log_\phi s(N)\ge\eps\sqrt h\). Choose the next larger dyadic
+scale \(2m\) and round its central generation down to
+\(n'=\lf{2cm+k+4}\). Put \(N'=L_{n'}\). Then \(N'\ge N\),
+\(\log_\phi N'\le25h\) eventually by \eqref{eq:inverse},
+and the new normal coordinate tends to zero. Monotonicity
+of \(s(N)\) gives
+\(s(N')\ge\lf{\phi^{(\eps/5)\sqrt{\log_\phi N'}}}\).
+The latter window has limiting probability
+\(\mathcal D(0,\eps\sqrt c/5)>0\) of containing a five.
+This precludes convergence to zero.
+\end{proof}
