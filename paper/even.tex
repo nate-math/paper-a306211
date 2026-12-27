@@ -1,0 +1,85 @@
+\section{Twos and fours in arbitrary prefixes}\label{sec:evenprefix}
+
+The rare even letters retain a trace of the doubling of the gaps in
+the sequence of last letters. Use \(P\) from \eqref{eq:osc} and
+\(L_{n-1}<N\le L_n\), and write
+\[
+ h=\log_\phi N,\qquad \ell=\log_2 h,\qquad u=n-h-\ell,
+ \qquad B=N-L_{n-1}.
+\]
+Thus \(u\) is bounded by \eqref{eq:inverse}, while \(B\) can be as small
+as one.
+
+\begin{theorem}\label{thm:evenprefix}
+As \(N\to\infty\), uniformly up to both ends of each generation,
+\begin{align}
+ C_2^*(N)&=\frac{h^3}{6}\bigl(\ell+P(\ell)\bigr)+O(h^2\ell^2),
+ \label{eq:twoPrefix}\\
+ C_4^*(N)&=\frac{h^4}{48}-\frac{h^3\ell}{6}
+   +h^3\left(\frac{u-1}{12}-\frac12-\frac{P(\ell)}{4}\right)
+   +\frac{(\log_\phi B)^3}{12}+O(h^2\ell^2).\label{eq:fourPrefix}
+\end{align}
+In particular \(C_2^*(N)+C_4^*(N)=h^4/48+O(h^3)\).
+\end{theorem}
+
+\begin{proof}
+Put \(a=n-1=h+\ell+u-1\).
+Since \(P\) is Lipschitz, the change from \(\log_2 a\) to \(\ell\)
+costs \(O(\ell/h)\) in its argument and value, including across integers.
+Replacing \(a^3\) by \(h^3\) in \eqref{eq:Ctwo} costs \(O(h^2\ell^2)\).
+At most \(\Delta C_2(a)=O(h^2\ell)\) twos are in the new part of the
+prefix, proving \eqref{eq:twoPrefix}. By \eqref{eq:Cfour},
+\[
+ C_4(a)=\frac{h^4}{48}+\frac{h^3}{12}(\ell+u-1)-\frac{h^3}2
+          -\frac{h^3}4\bigl(\ell+P(\ell)\bigr)+O(h^2\ell^2).
+\]
+
+To count the remaining fours, let \(t\) be least with \(L_t\ge B\).
+For \(B\) sufficiently large we have
+\[
+ |R(W_{t-1})|\le L_{t-1}<B\le L_t\le |R(W_{t+2})|.
+\]
+The last inequality follows from \(L_{i+1}\ge3L_i/2\) eventually.
+The words \(R(W_i)\) are nested for \(i\ge4\) by
+Theorem~\ref{thm:alphabet}. Thus the first \(B\) letters of \(R(W_a)\)
+contain between \(\Delta C_4(t-1)\) and \(\Delta C_4(t+2)\) fours.
+Both counts are
+\[
+ \frac{(\log_\phi B)^3}{12}
+     +O\bigl((\log B)^2\log\log B\bigr)
+\]
+by \eqref{eq:inverse} and \eqref{eq:dC}. Bounded \(B\) gives a bounded
+contribution. This proves \eqref{eq:fourPrefix} and the stated sum.
+\end{proof}
+
+\begin{corollary}\label{cor:fourth}
+For the position \(b_j\) of the \(j\)-th four (\seq{306222}), put
+\(v=(48j)^{1/4}\). Then
+\begin{equation}\label{eq:fourPosition}
+ \log_\phi b_j=v+2\log_2 v+O(1),\qquad b_j\asymp\phi^v v^{2\alpha}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take \(N=b_j\). Then \(v^4=h^4-8h^3\ell+O(h^3)=(h-2\ell)^4+O(h^3)\).
+In the factorization of the difference of fourth powers, the cubic
+factor is at least \((h-2\ell)^3\). Hence \(v=h-2\ell+O(1)\).
+Use \(v\sim h\) and exponentiate.
+\end{proof}
+
+\begin{corollary}\label{cor:loglaw}
+Choose an occurrence of a fixed letter \(i\) uniformly among its
+occurrences up to position \(N\), and let \(I\) denote its position.
+For each \(0\le x\le1\),
+\[
+ \lim_{N\to\infty}\Pr\left(\frac{\log I}{\log N}\le x\right)
+   =\begin{cases}x^3&i=2,\\ x^4&i=4.\end{cases}
+\]
+In both cases \(I/N\to0\) in probability.
+\end{corollary}
+\begin{proof}
+The probability is \(C_i^*(\lf{N^x})/C_i^*(N)\).
+For \(x>0\), replacing \(N\) by \(\lf{N^x}\) multiplies \(h\) by
+\(x+o(1)\) and \(\ell\) by \(1+o(1)\). Apply Theorem~\ref{thm:evenprefix}.
+For \(x=0\) the numerator vanishes. For the last assertion use
+\(\lf{xN}\) with any fixed \(0<x\le1\). Both factors tend to one.
+\end{proof}
