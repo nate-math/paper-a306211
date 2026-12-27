@@ -1,0 +1,154 @@
+\section{Frequencies of finite words}\label{sec:windows}
+
+Let \(\xi\) be the Fibonacci word \seq{003849}, the fixed point
+beginning with \(0\) of the substitution
+\(\eta\colon 0\mapsto01,\ 1\mapsto0\).
+Code it by \(\pi\colon 0\mapsto13,\ 1\mapsto11\).
+Let \(\mu_s\) be the limiting distribution of length-\(s\) windows
+in \(\pi(\xi)\), whose existence we prove below. Write \(\nu_{N,s}\)
+for the distribution from the \(N-s+1\) overlapping windows in
+the first \(N\) letters of \(W\), with equal weight on each start.
+We use total variation \(\TV(\nu,\mu)=\sup_A|\nu(A)-\mu(A)|\),
+where \(A\) ranges over sets of words.
+
+\begin{theorem}\label{thm:windows}
+For every fixed \(s\ge1\),
+\begin{equation}\label{eq:relative}
+ \TV(\nu_{N,s},\mu_s)\asymp_s F^*(N)/N.
+\end{equation}
+Uniformly for \(1\le s\le N\) as \(N\to\infty\),
+\begin{equation}\label{eq:uniform}
+ \TV(\nu_{N,s},\mu_s)=O\left(\min\{1,s/\sqrt{\log N}\}\right).
+\end{equation}
+Thus the distributions approach one another even for
+\(s=o(\sqrt{\log N})\).
+\end{theorem}
+
+\subsection{An exact formula for the model}
+Put \(G_i=\pi\eta^i(0)\). Then \(G_0=\word{13},\,G_1=\word{1311}\)
+and \(G_{i+2}=G_{i+1}G_i\). Let \(b\) be least with \(|G_b|\ge s\)
+and put \(T=G_b\). We have \(|T|\le2s\) and \(b=O(\log(2s))\).
+Fix \(A\) and write \(H_A(x)\) for the number of windows in \(A\)
+starting in \(x\) when we read \(xT\). There is one window per
+letter of \(x\). Set
+\begin{equation}\label{eq:mu}
+ \mu_s(A)=\frac{H_A(G_{b+1})+rH_A(T)}{|G_{b+1}|+r|T|},
+ \qquad D(x)=H_A(x)-|x|\mu_s(A).
+\end{equation}
+This is a probability law supported on length-\(s\) words.
+The discrepancy \(D\) has absolute value at most \(|x|\) and
+\[
+ |D(xy)-D(x)-D(y)|\le s.
+\]
+Only starts near the end of \(x\) can see the change in continuation.
+There is exact additivity if \(y\) begins with \(T\).
+Thus \(D(G_i)\) satisfies the Fibonacci recurrence from \(i=b\) on.
+By \eqref{eq:mu} its growing coefficient vanishes. More precisely,
+\[
+ D(G_{i+1})=-rD(G_i),\qquad |D(G_i)|\le2s r^{i-b}\quad(i\ge b).
+\]
+Every prefix of \(\pi(\xi)\) therefore has discrepancy \(O(s)\).
+Indeed, descend through the concatenations making up a sufficiently
+large \(G_i\). Whenever the prefix goes into the second child,
+remove the complete first child. If the remaining prefix has length
+at least \(|T|\), it starts with \(T\), so the cost is just the
+discrepancy of that first child. Sum the geometric bounds until the
+remainder is shorter than \(T\) or the block index is at most \(b+1\).
+The final cut and remainder cost \(O(s)\). Discarding the last \(s-1\)
+starts and normalizing by the number of valid starts proves the claimed
+interpretation of \(\mu_s\).
+
+For a binary word \(z\) and \(i\ge0\), let
+\(D_i(z)=D(\pi\eta^i(z))\), and set
+\[
+ f_i=r^{\max(0,i-b-1)}.
+\]
+A single insertion or deletion changes \(D_i\) by \(O(sf_i)\),
+uniformly in \(A,s,i\). For \(i\le b\) a letter produces at most
+\(2s\) symbols and cutting and joining costs \(O(s)\).
+For \(i>b\) the two possible blocks are \(G_i,G_{i-1}\).
+Both start with \(T\), so the cost is at most \(2sf_i\) by exact
+additivity. In either case \(|D_i(z)|\le 2sf_i|z|\).
+
+\subsection{How the substitution arises}
+For a word \(u\), pair consecutive letters from the beginning,
+ignoring a final singleton. Write \(z(u)\) for the binary word recording
+a \(0\) for each pair containing a mark and a \(1\) for \(\word{11}\).
+Suppose \(u\) is a prefix of \(X_j\) with \(6\le j<d\).
+Drop a possible cut run, giving a prefix with run lengths \(v\)
+in \(X_{j+1}\). Marks in \(X_j\) are isolated and the run lengths
+are \(1,3,5\) except possibly a terminal \(4\).
+Group the runs two at a time. Writing \(*\) for a mark, the basic
+possibilities are
+\[
+\begin{array}{c|cccc}
+ \text{run lengths}&\word{31}&\word{11}&\word{13}&\word{11}\\\hline
+ \text{letters}&111*&1*&*111&*1\\
+ \text{pair code}&10&0&01&0
+\end{array}
+\]
+The first run decides between the first two columns and the last
+two throughout. A length five in place of three adds one unmarked
+pair. A terminal four, an unpaired run or a cut run costs \(O(1)\)
+edits. The alternative substitution
+\(\eta'(0)=10,\ \eta'(1)=0\) satisfies
+\(\eta(z)0=0\eta'(z)\), so changing orientation needs at most
+two edits of the binary word. Likewise the two codings with marked
+pairs \(\word{13}\) and \(\word{31}\) differ by moving a single one.
+Converting marks to threes costs at most \(2(C_5(n,j)+1)\) edits.
+By \eqref{eq:H}, the resulting bounds in insertion and deletion
+distance are
+\begin{align*}
+ \operatorname{dist}(u,\pi z(u))&=O(1+J(n,j)),\\
+ \operatorname{dist}(z(u),\eta z(v))&=O(1+J(n,j+1)).
+\end{align*}
+
+\subsection{Summing the errors}
+Define \(U(n,j)=\sum_{i\ge0} f_i J(n,j+i)\).
+Iterate the second edit estimate, applying \(D_i\) at step \(i\).
+At the leaf \(z\) has bounded length. Since \(J(n,j)\) decreases
+with \(j\), the first edit estimate and the bound on the cost of one
+edit now give
+\[
+ |D(u)|=O\bigl(s(1+d-j+U(n,j))\bigr),\qquad 6\le j\le d.
+\]
+To reach level zero observe that
+\(U(n+1,j)\ge U(n,j)+U(n,j+1)\) by \eqref{eq:J}.
+A prefix of a join is within six edits of a concatenation of two
+child prefixes, so the additional cost is at most \(31s\).
+A bound valid for every prefix of \(X_j\), \(0\le j\le6\), is
+\begin{equation}\label{eq:budget}
+ |D(u)|\le s\left[C\left(\binom{n+8}{7-j}+U(n,j)\right)-31\right]
+\end{equation}
+for a sufficiently large absolute \(C\). This holds at \(j=6\)
+by the preceding estimate and at \(n=12\) by bounded length.
+Pascal addition gives the induction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:windows}]
+First, \(U(n,0)\le(b+4)J(n,0)\) by summing the weights.
+For \(L_{n-1}<N\le L_n\) we have \(J(n,0)\sim F_n\asymp F^*(N)\)
+by \eqref{eq:fiveexact} and \eqref{eq:rate} with the one-step
+bound on the truncated sums. This dominates every polynomial in \(n\).
+For \(2s\le N\), \eqref{eq:budget} therefore bounds the total variation
+by \(O(s(1+\log s)F^*(N)/N)\), since the change to ordinary counts
+and their normalization costs \(O(s/N)\).
+The event that the first letter of a window is a five has model
+probability zero. It accounts for at least \(F^*(N)-s+1\) valid starts,
+giving the lower bound in \eqref{eq:relative}.
+
+For a bound independent of \(b\), six steps of Pascal addition give
+\[
+ 20J(n,j+3)\le J(n+6,j).
+\]
+By \eqref{eq:lengthrange}, \(L_{n+6}\le19 L_n\) eventually, since
+\(\phi^6<19\). Also \(\sqrt n\,J(n,0)=O(L_n)\) by
+Theorem~\ref{thm:sharp}. Hence, writing \(j=3a+u,\ 0\le u<3\),
+\[
+ \sqrt n\,J(n,j)\le 20^{-a}\sqrt{n+6a}\,J(n+6a,u)
+       =O((19/20)^a L_n).
+\]
+Even with all weights replaced by one this gives
+\(U(n,0)=O(L_n/\sqrt n)\). Use \eqref{eq:budget},
+\(N\asymp L_n\), \(n\asymp\log N\) and \(\TV\le1\) to obtain
+\eqref{eq:uniform}, including \(2s>N\).
+\end{proof}
