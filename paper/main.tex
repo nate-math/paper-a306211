@@ -1,26 +1,125 @@
 \documentclass[11pt,oneside,reqno]{amsart}
-\usepackage{amssymb,mathtools}
-\usepackage[letterpaper,left=1in,right=1.45in,marginparwidth=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amssymb,mathtools,booktabs,graphicx}
+\usepackage[letterpaper,left=1.12in,right=1.12in,top=1in,bottom=1in]{geometry}
 \usepackage[hidelinks]{hyperref}
-\newtheorem{theorem}{Theorem}
-\title{Paper A306211}
+\hypersetup{pdftitle={Growth and frequencies of the five symbols in OEIS A306211},
+  pdfauthor={Nathan M. Nichols}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\newcommand{\word}[1]{\text{\texttt{#1}}}
+\newcommand{\fib}{\operatorname{Fib}}
+\newcommand{\seq}[1]{\href{https://oeis.org/A#1}{\textup{A#1}}}
+\newcommand{\ind}[1]{\mathopen{[}#1\mathclose{]}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\nd}{\varphi}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathop{}\!d}
+\newcommand{\bino}[2]{\binom{#1}{#2}}
+\newcommand{\ct}[1]{C_{#1}}
+\newcommand{\btag}[1]{\mathtt{#1}}
+\newcommand{\lf}[1]{\lfloor #1\rfloor}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\title[The five symbols in OEIS A306211]{Growth and frequencies of the five symbols\\ in OEIS A306211}
 \author{Nathan M. Nichols}
 \date{}
+\keywords{Run lengths, combinatorics on words, Fibonacci substitution, local limit theorem, Lean}
 \begin{document}
 \begin{abstract}
-We count the cells of a square by adding a row and a column at each step.
+Starting with a single \(1\), repeatedly append the list of lengths of
+all maximal constant runs of the word so far. We prove that exactly
+\(1,2,3,4,5\) occur, settling a conjecture of Peter Kagey.
+A finite set of rules for a stack of successive run transforms gives
+exact formulas for the length and the symbol counts. The length of
+generation \(n\) has order \(\phi^n n^{-\log_2\phi}\), where \(\phi\)
+is the golden ratio. The normalized lengths have an interval of limit
+points whose endpoints differ by a factor of \(\phi\).
+The frequency of \(5\) tends to zero, with Gaussian peaks in the counts
+at the same scales as the drops in normalized length. We determine the
+exponential growth rates between peaks, the distribution of positions
+within a generation and the limiting frequencies of finite words.
 \end{abstract}
 \maketitle
-\begin{theorem}
-For every natural number \(n\),
+
+\section{Introduction}
+For a finite word \(w\) of positive integers, write \(R(w)\) for the
+list of lengths of its maximal constant runs, in order. For example,
+\(R(\word{111522})=\word{312}\). Each length is a single letter.
+Juxtaposition denotes concatenation. Put
 \[
-  \sum_{j=0}^{n-1} (2j+1) = n^2.
+ W_1=\word{1},\qquad W_{n+1}=W_n R(W_n).
+\]
+The first six generations are
+\[
+ \word{1},\quad\word{11},\quad\word{112},\quad\word{11221},
+ \quad\word{11221221},\quad\word{1122122122121}.
+\]
+Their limit \(W\) is A.~D. Skovgaard's \seq{306211} in the OEIS
+\cite{oeis}. In 2019, Kagey conjectured that every term was at most
+five, while Sloane conjectured that every positive integer would occur.
+Chaffin reported a maximum of five through generation 65 and observed
+a doubling pattern in the gaps between final fours
+\cite{oeis,sloane}.
+
+\begin{theorem}\label{thm:alphabet}
+The letters in \(W\) are exactly \(1,2,3,4,5\). Each occurs infinitely
+often. Their respective first positions, starting at one, are
+\(1,3,37,60,255\). For \(n\ge4\) the boundary between \(W_n\) and
+\(R(W_n)\) always separates two different letters.
+\end{theorem}
+
+The first five is easy to locate. Run 93 in \(W_{11}\) comprises five
+ones at positions 151 through 155. As \(|W_{11}|=162\), its length
+appears at position \(162+93=255\). Ruling out a six requires more
+information. Even a word having only runs of length one can give rise
+to a six two steps later, as \(R(R(\word{121212}))=\word{6}\).
+Our proof tracks the boundaries through a stack of successive transforms.
+One special position moves up the stack and determines all the last letters.
+
+\begin{theorem}\label{thm:end}
+Let \(e_n\) denote the last letter of \(W_n\) and put
+\(t_k=2^k+k+5\) for \(k\ge2\). Then \(e_n=4\) precisely at the \(t_k\).
+More explicitly the first ten values form \(\word{1121111311}\) and
+\[
+ e_{t_k}\cdots e_{t_{k+1}-1}
+     =\word{4}\,(\word{13})^{2^{k-1}-1}\,\word{11}.
 \]
 \end{theorem}
-\begin{proof}
-At \(n=0\) the sum is empty. To pass from \(n\) to \(n+1\),
-add a row of \(n\) cells, a column of \(n\) cells and one corner.
-The increase is \(2n+1\), as required.
-\end{proof}
+
+Write \(L_n=|W_n|\), let \(C_i(n)\) count \(i\) in \(W_n\), and put
+\(F_n=C_5(n)\). A star on a count refers to the first \(N\) letters of
+\(W\), so \(F^*(L_n)=F_n\). Related OEIS entries record the lengths
+\seq{306215}, last letters \seq{306333}, counts \seq{323479}, and positions
+of threes, fours and fives (\seq{323476}, \seq{306222}, \seq{306223}).
+Unless a base is displayed, logarithms are natural. Throughout, put
+\begin{equation}\label{eq:parameters}
+ \phi=\frac{1+\sqrt5}2,\qquad r=\phi^{-1},\quad q=r^2=1-r,\qquad
+ \alpha=\log_2\phi,\qquad c=1+\phi^2,\qquad \sigma=\phi^{3/2}.
+\end{equation}
+
+\subsection*{Two statistics from one array}
+The stack also explains a marked difference in growth between the
+letters. Counts of twos and fours are polynomial up to a logarithm.
+In contrast, the number of fives grows exponentially even though
+\(F_n/L_n\to0\). The key step is to correct counts of fives by a single
+bit in each sufficiently deep row. The resulting array obeys Pascal
+addition with a new interval of ones at each generation \(t_k-2\).
+Weighting the same array by Fibonacci numbers gives the length.
+After exponential rescaling, a single binomial mass function describes
+the peaks of \(F_n\), and its cumulative sums describe the drops of \(L_n\).
+
+\input{stack}
+\input{counts}
+\input{profiles}
 \input{references}
 \end{document}

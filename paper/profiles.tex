@@ -1,0 +1,177 @@
+\section{Gaussian peaks and the length profile}\label{sec:profiles}
+
+Let \(\nd\) and \(\Phi\) be the density and distribution function
+of the standard normal law. Each generation belongs to at least one
+of the intervals
+\begin{equation}\label{eq:window}
+ m=2^k,\qquad 2.7m\le n\le5.5m,\qquad
+ y=\frac{n-cm-k-3}{\sigma\sqrt m}.
+\end{equation}
+Here and below interval coverage is understood for sufficiently large
+\(n\). We allow a small overlap, so the same scale can be used for
+any bounded number of consecutive generations.
+
+\begin{theorem}\label{thm:profiles}
+Uniformly in \eqref{eq:window}, as \(k\to\infty\),
+\begin{align}
+ \phi^{k-n} F_n &= \frac{\sqrt\phi}{\sqrt m}\nd(y)+O(m^{-1}),
+       \label{eq:Fprofile}\\
+ \phi^{k-n} L_n &= \frac{2}{\sqrt5}\bigl(\phi^2-\Phi(y)\bigr)+O(m^{-1/2}).
+       \label{eq:Lprofile}
+\end{align}
+\end{theorem}
+
+\subsection{The binomial probabilities}
+For nonnegative \(b,m\) put
+\[
+ p_b(u)=r^{b+u}\binom bu=\binom bu q^u r^{b-u},\qquad
+ A_b(m)=\sum_{u=0}^{m}p_b(u),\qquad
+ B_b(m)=r^{b+m+3}\sum_{u=0}^{m+1}\binom bu.
+\]
+In expressions with \(u>b\) the mass is zero. The identity \(r+q=1\)
+makes \(p_b\) a binomial probability mass function. Directly,
+\begin{equation}\label{eq:smooth}
+ B_b(m)=\sum_{u=0}^{m+1}r^{m+3-u}p_b(u),\qquad
+ r^n J(n,0)=\sum_{i=3}^{K(n)} r^i B_{n-a_i}(2^i).
+\end{equation}
+The other statistic involves cumulative probabilities. We claim
+\begin{equation}\label{eq:cdfL}
+ r^n L_n=\frac{2}{\sqrt5}\left(\phi r^{K(n)}
+      +\sum_{i=3}^{K(n)}r^i A_{n-a_i}(2^i)\right)
+       +O\bigl(r^n(J(n,0)+n^4)\bigr).
+\end{equation}
+Indeed in \eqref{eq:T}, the contribution to the sum at \(j=0\)
+from a scale \(i\), with \(M=2^i,\ b=n-a_i\), is
+\[
+ \sum_{u=0}^M \binom bu
+      \sum_{j=0}^{M+1-u}\fib_j
+   =\sum_{u=0}^M \binom bu\,(\fib_{M+3-u}-1).
+\]
+The omitted index \(M+1\) gives zero. Binet's formula gives
+\(\abs{\fib_j-\phi^j/\sqrt5}\le1\). Multiplication by \(r^n\)
+therefore gives \(r^i A_b(M)/\sqrt5\) up to twice the corresponding
+term in \eqref{eq:smooth}. The leading Fibonacci number in
+\eqref{eq:T} contributes \(\phi r^{K(n)}/\sqrt5+O(r^n)\) by
+\eqref{eq:height}. This proves \eqref{eq:cdfL} by \eqref{eq:Lexact}.
+
+\subsection{Reduction to a single scale}
+For \(z>0\) the generating polynomial of \(p_b\) is \((r+qz)^b\).
+Taking \(z=1/2\) on the left of a cutoff and \(z=2\) on its right gives
+\begin{align*}
+ A_b(M)&\le 2^M(r+q/2)^b\le 0.97^b && (4M\le b),\\
+ 1-A_b(M)&\le 2^{-M}(r+2q)^b\le 0.97^M && (b\le 2M).
+\end{align*}
+Also \(B_b(M)\le A_b(M+1)\), and for \(b\le 2M\) the full
+binomial sum gives \(B_b(M)\le r^{M+3}(2r)^b\le0.97^M\).
+
+For \(i<k\) in \eqref{eq:window}, \(b=n-a_i\ge4(2^i+1)\)
+and \(b\ge m\) when \(k\ge8\). For \(i>k\) already present,
+\(b\le 2\cdot2^i\). Thus in \eqref{eq:smooth} all scales other
+than \(k\) give exponentially small contributions. In \eqref{eq:cdfL}
+replace \(A_b(2^i)\) by zero for \(i<k\) and by one for \(i>k\).
+The latter terms combine with \(\phi r^{K(n)}\) to give
+\(\sum_{i>k}r^i=\phi r^k\). All replacement errors remain
+exponentially small after multiplication by \(\phi^k\le m\).
+With \(b=n-a_k\) we have reduced the problem to
+\begin{align}
+ \phi^{k-n}F_n &= B_b(m)+O(e^{-\delta m}),\nonumber\\
+ \phi^{k-n}L_n &=\frac{2}{\sqrt5}\bigl(\phi+A_b(m)\bigr)
+                     +O(B_b(m)+e^{-\delta m})\label{eq:single}
+\end{align}
+for some \(\delta>0\). Here \(1.6m\le b\le4.5m\) and
+\(y=(b-\phi^2 m)/(\sigma\sqrt m)\).
+
+\subsection{A weighted local limit estimate}
+We give the error with a weight that permits direct summation in \(b\).
+\begin{lemma}\label{lem:local}
+Write \(y_b=(b-\phi^2m)/(\sigma\sqrt m)\). Uniformly for
+\(3/2\le b/m\le6\) and \(m\ge1\),
+\begin{equation}\label{eq:local}
+ \left|\sqrt m\,p_b(m)-\sqrt\phi\,\nd(y_b)\right|
+      \le \frac{C}{\sqrt m(1+y_b^2)}
+\end{equation}
+for an absolute constant \(C\).
+\end{lemma}
+\begin{proof}
+For \(t=b/m,\ \tau=\phi^2\) put
+\[
+ I(t)=(t+1)\log\phi-t\log t+(t-1)\log(t-1),\qquad
+ H(t)=\tfrac12\log\frac{t}{2\pi(t-1)}.
+\]
+Stirling's estimate gives
+\begin{equation}\label{eq:stirling}
+ \log(\sqrt m\,p_b(m))=H(t)-mI(t)+O(1/m).
+\end{equation}
+For precision, the error in
+\(\log(n!)=(n+\tfrac12)\log n-n+\tfrac12\log(2\pi)+\epsilon_n\)
+satisfies \(0\le\epsilon_n\le1/(12n)\) for \(n\ge1\).
+In the formal proof we sum the bound
+\(\epsilon_n-\epsilon_{n+1}\le1/(12n(n+1))\) from the Stirling
+development in mathlib and use the limit \(\epsilon_n\to0\).
+
+Now \(I(\tau)=I'(\tau)=0\), \(I''(t)=1/(t(t-1))\), and
+\(I''(\tau)=\sigma^{-2}\). On the compact interval in the lemma,
+\(I(t)\ge(t-\tau)^2/81\) by the lower bound on \(I''\).
+Both \(I''\) and \(H\) are Lipschitz there. Thus, with
+\(z=\sqrt m(t-\tau)=\sigma y_b\),
+\[
+ |mI(t)-y_b^2/2|=O(|z|^3/\sqrt m),\qquad
+ |H(t)-H(\tau)|=O(|z|/\sqrt m).
+\]
+Since \(e^{H(\tau)}=\sqrt{\phi/(2\pi)}\), the two log masses in
+\eqref{eq:local} differ by \(O((1+|z|)^3/\sqrt m)\). Both are bounded
+above by a constant minus \(z^2/81\). Apply the mean value theorem to
+the exponential and use boundedness of
+\((1+|z|)^5\exp(-z^2/81)\).
+\end{proof}
+
+\subsection{Removing the smoothing}
+We first show that whenever \(3j\le2b,\ j\ge1\),
+\begin{equation}\label{eq:nearMass}
+ j\,|p_b(j)-p_b(j-1)|=O(1).
+\end{equation}
+For \(b\le6j\) the exact identity
+\[
+ (b-j+1)(p_b(j)-p_b(j-1))=(b-\phi^2 j+1)p_b(j)
+\]
+reduces this to Lemma~\ref{lem:local} with \(m=j\). For \(b>6j\)
+use \(A_b(j)\le0.97^b\). Let
+\(U_j=r^{b+j+2}\sum_{u=0}^j\binom bu\). Then
+\(U_j=rU_{j-1}+qp_b(j)\), with \(U_0=q p_b(0)\).
+Subtract \(p_b(j)\) and use \eqref{eq:nearMass} to get
+\[
+ j|U_j-p_b(j)|\le r\,\frac{j}{j-1}(j-1)|U_{j-1}-p_b(j-1)|+O(1)
+       \qquad(j\ge2).
+\]
+The coefficient is below \(0.8\) for \(j\ge5\), and both quantities
+inside the absolute value are in \([0,1]\) at the initial indices.
+Hence \(j|U_j-p_b(j)|=O(1)\).
+Applying this at \(m+1\) and using \eqref{eq:nearMass} again yields
+\[
+ B_b(m)=U_{m+1}=p_b(m)+O(1/m).
+\]
+This proves \eqref{eq:Fprofile}.
+
+\subsection{Summing in generation time}
+Pascal addition gives \(A_{b+1}(m)-A_b(m)=-q p_b(m)\). Write
+\(h=1/(\sigma\sqrt m)\), so \(y_{b+1}=y_b+h\). Since
+\(q\sqrt\phi=1/\sigma\), the main term in this difference is
+\(-h\nd(y_b)\). Also
+\[
+ |\Phi(x+h)-\Phi(x)-h\nd(x)|=O\left(\frac{h^2}{1+x^2}\right)
+\]
+because \((1+x^2)|\nd'(x)|\) is bounded and \(1+x^2\) changes by at
+most a factor of three over a unit interval. Consequently, for
+\(D_b=\sqrt m(A_b(m)+\Phi(y_b)-1)\), Lemma~\ref{lem:local} gives
+\[
+ |D_{b+1}-D_b|\le C\,\frac{h}{1+y_b^2}
+     \le 3C\bigl(\arctan y_{b+1}-\arctan y_b\bigr).
+\]
+For \(b\le2m\), \(1-A_b(m)\le0.97^m\) and
+\(y_b\le-\sqrt m/4\). The elementary inequality
+\((-x)\Phi(x)\le\nd(x)\) for \(x<0\), obtained by integrating
+\(\nd'(t)=-t\nd(t)\), gives \(D_b=O(1)\) there.
+Summing the last display from \(2m\) keeps \(D_b\) bounded up to
+\(6m\). Thus \(A_b(m)=1-\Phi(y_b)+O(m^{-1/2})\).
+Equation~\eqref{eq:single} and \(\phi+1=\phi^2\) prove
+\eqref{eq:Lprofile}, completing the proof of Theorem~\ref{thm:profiles}.

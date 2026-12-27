@@ -1,0 +1,192 @@
+\section{A closed family of stacks}\label{sec:stack}
+
+\subsection{The invariant}
+At generation \(n\ge12\) retain the rows \(X_j=R^j(W_n)\) for
+\(0\le j\le d\). Call every letter other than one a \emph{mark}.
+All rows have length at least ten and use only letters from one to five.
+In rows \(j\ge2\) no two marks are adjacent. From \(j=4\) on, a four
+may occur only at the end and the only two allowed is the initial
+letter of row five.
+
+The tag of a row specifies its last letter and the length of the
+last run. Write \(\btag a,\btag b,\btag c,\btag d,\btag e\) respectively
+for \((1,3),(3,1),(1,1),(1,4),(4,1)\). The following are the required
+prefixes and suffixes, with \(v\) any mark.
+\[
+\begin{array}{cc}
+\toprule
+ j&\text{prefix}\\\midrule
+ 0,1,2&\word{112},\,\word{221},\,\word{21}\\
+ 3,4,5&\word{14},\,\word{113},\,\word{215}\\
+ \text{even }j\ge6 &\word{1113}\\
+ \text{odd }j\ge7 &\word{313}\text{ or }\word{315}\\
+\bottomrule
+\end{array}
+\qquad
+\begin{array}{cc}
+\toprule
+ \text{tag}&\text{suffix}\\\midrule
+ \btag a& v\word{111}\\
+ \btag b&\word{13}\\
+ \btag c& v\word1\\
+ \btag d,\btag e& v\word{1111},\,\word{14}\\
+\bottomrule
+\end{array}
+\]
+Two nonnegative integer parameters \(u,s\) suffice to describe every
+stack. In the table below the tag string has length \(d\), and the final
+row is displayed in full. We call its type \(A,B,C,D\) or \(E\).
+The tags of the five final rows are, in order,
+\(\btag b,\btag a,\btag b,\btag c,\btag d\).
+\begin{equation}\label{eq:states}
+\begin{array}{lll}
+\toprule
+\text{state}& \text{tags of }X_0,\ldots,X_{d-1} & X_d\\\midrule
+ A(u,s)&(\btag{ab})^{u+1}\btag{cde}(\btag{ab})^s\btag a &\word{1113111313}\\
+ B(u,s)&\btag b(\btag{ab})^u\btag{cde}(\btag{ab})^{s+1} &\word{11131113131113111}\\
+ C(s)&\btag{cde}(\btag{ab})^{s+1}\btag a&\word{11131113131113111113111313}\\
+ D(s)&\btag{de}(\btag{ab})^{s+3}&\word{1113111115151}\\
+ E(s)&\btag e(\btag{ab})^{s+3}\btag c&\word{11131111151511151111}\\
+\bottomrule
+\end{array}
+\end{equation}
+All depths are even and at least six. Direct computation at \(n=12\)
+gives \(A(0,0)\), with row lengths \(260,156,91,52,27,16,10\).
+The row prefixes, suffixes, alphabet restrictions and isolation of marks
+are checked at the same time.
+
+\subsection{Moving the boundary}
+Write \(Y_j=R^j(W_{n+1})\). At level \(j\), a join \((i,k,w)\)
+constructs \(Y_j\) from \(X_j,X_{j+1}\) by deleting \(i\) letters from
+the end of the former and \(k\) from the beginning of the latter,
+then inserting \(w\) between the two pieces. We use
+\[
+\begin{array}{cccccc}
+ P&U(w)&X(w)&Z(w)&T(w)&V(w)\\
+ (0,0,\eps)&(0,1,w)&(1,1,w)&(1,0,w)&(1,2,w)&(0,2,w).
+\end{array}
+\]
+Here \(\eps\) is empty, as is any omitted argument.
+The operation \(X(w)\) has an argument in parentheses to distinguish
+it from a row \(X_j\).
+
+The join is \(P\) at levels 0, 1 and 2. Indeed the first two
+boundaries have a two on the right and a different letter on the left.
+At level 2 the tags \(\btag{a},\btag{c},\btag{d}\) give the next joins
+\(X(4),X(2),X(5)\), respectively, and either remaining tag gives \(P\).
+For the rest of the stack use Table~\ref{tab:joins}.
+\begin{table}[ht]
+\caption{Moving a join from level \(j\) to level \(j+1\).
+Multiple choices in a line are paired in order.}\label{tab:joins}
+\centering
+\begin{tabular}{@{}clll@{}}
+\toprule
+\(j\)&Join at \(j\)&Tag at \(j\)&Join at \(j+1\)\\\midrule
+\(3\)&\(P\)&\(\btag a,\btag c\)&\(X(5),X(3)\)\\
+ &\(X(2)\)&\(\btag d\)&\(X(311)\)\\
+ &\(X(4),X(5)\)&\(\btag b,\btag e\)&\(U(1)\)\\\midrule
+even \(\ge4\)&\(P\)&\(\btag a\)&\(P\)\\
+ &\(U(1)\)&\(\btag a,\btag c\)&\(T(5),T(3)\)\\
+ &\(X(5)\)&\(\btag b\)&\(U\)\\
+ &\(Z,X(3)\)&\(\btag d\)&\(Z(3)\)\\
+ &\(X(311),U(11)\)&\(\btag e,\btag b\)&\(V(3)\)\\\midrule
+odd \(\ge5\)&\(P\)&\(\btag b\)&\(P\)\\
+ &\(T(5)\)&\(\btag b\)&\(U(1)\)\\
+ &\(U\)&\(\btag a,\btag c\)&\(X(5),Z\)\\
+ &\(T(3)\)&\(\btag d\)&\(X(311)\)\\
+ &\(Z(3)\)&\(\btag e\)&\(P\)\\
+ &\(V(3)\)&\(\btag a\)&\(U(11)\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here is a finite test for the table. Write the specified suffix on
+the left as \(\ell S\), where \(S\) is the final run, and the specified
+prefix on the right as \(Tz\), where \(z\) is one letter. Apply the
+current join just to \(S,T\), obtaining \(w'\). Its ends differ from
+the adjacent letters \(\ell,z\). Taking \(R(w')\) gives exactly the
+result of the next join on \(R(S),R(T)\), since the two exterior runs
+are undisturbed. For example, at an even level with join \(U(1)\) and
+tag \(\btag a\), we have \(S=\word{111}\) and \(T=\word{21}\) or
+\(\word{31}\). The joined piece is \(\word{11111}\). Thus \(T(5)\)
+replaces the pieces \(\word{3}\) and \(\word{11}\) by \(\word5\).
+
+This test also checks the invariant. For \(j<d\) the original prefix
+on the left and suffix on the right survive since at most two letters
+are removed from either row. No join deletes a five, and the inserted
+words use only the permitted alphabet. From level four on the join
+removes any final four on the left, and at level four it removes the
+initial two on the right. To check isolation for levels \(j\ge2\),
+inspect adjacent letters of \(\ell w'z\) for each choice of
+\(\ell,S,T,z\) in the prefix and suffix lists. If both input pieces
+have isolated marks, so does the output. Equivalently, assign an
+adjacent pair of marks weight two when equal and one otherwise, all
+other pairs weight zero. The weight sum for \(\ell w'z\) never
+exceeds the sum for \(\ell S\) and \(Tz\) in these cases.
+
+\subsection{Closure}
+Let \(p\) be the zero-based index of the unique \(\btag e\)
+in \eqref{eq:states}. In the five states it is respectively
+\(2u+4,2u+3,2,1,0\). The following scan of Table~\ref{tab:joins}
+shows why no new cases are needed.
+\begin{itemize}
+\item In \(A\) with \(p>4\), levels \(4\) through \(p-2\)
+alternate \(U(1),T(5)\). The next two joins are \(T(3),X(311)\).
+When \(p=4\), start with \(X(311)\) there. After \(p\), alternate
+\(V(3),U(11)\).
+\item In \(B\) with \(p=5\), the joins at \(4,5\) are \(X(3),Z(3)\).
+For \(p\ge7\), levels \(4\) through \(p-2\) alternate \(X(5),U\),
+then \(p-1,p\) use \(Z,Z(3)\). All later joins are plain in both cases.
+\item In \(B\) with \(p=3\) and in \(D\), start at level four
+and alternate \(U(1),T(5)\). In \(C,E\) alternate \(X(5),U\)
+from level four, with \(Z\) replacing the final join in \(E\).
+\end{itemize}
+Each alternating part follows by iterating two lines of the table.
+At \(d\) apply the join to the explicit \(X_d,R(X_d)\). The resulting
+word is the new final row, or two more transforms give the final row.
+This gives the complete transition table
+\begin{equation}\label{eq:transitions}
+\begin{array}{lclcc}
+\toprule
+\text{old state}&\text{join at }d&\text{new state}&d_{\rm new}-d&
+\text{extra tags}\\\midrule
+ A(u,s)&U(11)&B(u,s)&0&-\\
+ B(u+1,s)&P&A(u,s+2)&2&\btag{ba}\\
+ B(0,s)&U(1)&C(s)&0&-\\
+ C(s)&X(5)&D(s)&2&\btag{ab}\\
+ D(s)&U(1)&E(s)&0&-\\
+ E(s)&Z&A(s+2,0)&2&\btag{ea}\\
+\bottomrule
+\end{array}
+\end{equation}
+The first \(d\) new tags are the old tags at \(1,\ldots,d\),
+including the tag of the old final word. For instance, in state \(A\)
+the final word has transform \(\word{313111}\). Appending
+\(\word{1113111}\) gives precisely the type \(B\) word. The six
+substitutions in \eqref{eq:transitions} also check all new row
+conditions at and beyond \(d\). This completes the induction.
+
+\begin{proof}[Proof of Theorem~\ref{thm:alphabet}]
+The invariant gives the bound, and nesting covers earlier generations.
+The join at zero is between different letters, as is checked directly
+for \(4\le n<12\). Hence
+\begin{equation}\label{eq:block}
+ R(W_{n+1})=R(W_n)R^2(W_n)\qquad(n\ge4).
+\end{equation}
+Every appended block from \(R(W_{11})\) on contains that entire block,
+which contains all five letters. These appended copies occupy disjoint
+positions. Reading the first 260 letters gives the asserted first
+positions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:end}]
+The last letter is three in \(B\), four in \(E\), and one otherwise.
+Each transition with \(p>0\) reduces \(p\) by one.
+From \(A(u,s)\) one reaches \(E(s+2u)\) in \(2u+4\) steps.
+The successor of \(E(s)\), of depth \(d=2s+8\), is \(A(s+2,0)\).
+The next return is therefore to \(E(2s+4)\) after \(d+1\) steps,
+with depth \(2d\). The first such state after generation 12 is \(E(0)\)
+at 16. Induction gives the claimed \(t_k\) and depth \(2^k\) there for
+\(k\ge3\). Reading the successive types gives the stated blocks.
+The first fifteen generations supply the remaining cases.
+\end{proof}
