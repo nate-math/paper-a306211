@@ -1,12 +1,11 @@
-import Std
+module
 
-def oddSum : Nat → Nat
-  | 0 => 0
-  | n + 1 => oddSum n + (2 * n + 1)
-
-theorem oddSum_square (n : Nat) : oddSum n = n * n := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    rw [oddSum, ih, Nat.succ_mul n (n+1), Nat.mul_succ n n]
-    omega
+public import Paper.Bits
+public import Paper.FourPosition
+public import Paper.GapLaw
+public import Paper.Opening
+public import Paper.PeakValue
+public import Paper.Series
+public import Paper.Singular
+public import Paper.Switch
+public import Paper.Sporadic

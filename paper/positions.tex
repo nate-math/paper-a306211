@@ -1,0 +1,250 @@
+\section{Positions within a generation}\label{sec:positions}
+
+The upper and lower growth rates for \(F_n\) describe the total count.
+To locate the fives we need the ratios in \eqref{eq:shift}. We will
+also track the first correction to the frequencies of the two common
+letters \(1,3\).
+
+\subsection{A family of distribution functions}
+Split the unit interval into two intervals of relative lengths \(r,q\).
+Give them masses \(w,1-w\), where \(0<w<1\), and repeat independently
+on each subinterval with the same proportions. Write \(Q_w\) for the
+distribution function. It satisfies
+\begin{equation}\label{eq:split}
+ Q_w(rx)=wQ_w(x),\qquad Q_w(r+qx)=w+(1-w)Q_w(x)
+ \qquad(0\le x\le1).
+\end{equation}
+\begin{lemma}\label{lem:law}
+There is a unique continuous distribution function satisfying
+\eqref{eq:split}. It is strictly increasing on \([0,1]\) and depends
+continuously on \(w\) in the uniform norm. We have \(Q_r(x)=x\) there.
+The measures for any two different weights are mutually singular.
+\end{lemma}
+
+\begin{proof}
+Start with \(x\mapsto x\) on \([0,1]\). At each step use the previous
+function on the right sides of \eqref{eq:split} to define the next
+one. This preserves continuity, monotonicity and the endpoints.
+The operator contracts uniform distances by a factor at most
+\(\max(w,1-w)\), giving existence and uniqueness. Changing \(w\) to
+\(v\) in one application costs at most \(|w-v|\), so
+\(\|Q_w-Q_v\|_\infty\le |w-v|/\min(w,1-w)\).
+At depth \(d\) the maximum interval length is \(r^d\), and every
+interval has positive mass. This proves strict increase. At \(w=r\)
+the initial function is fixed.
+
+Let a measure \(\mu\) be dominated by both laws for \(w,v\).
+On each depth-\(d\) interval its mass is at most the geometric mean
+of the two masses. The sum of the geometric means over the partition is
+\[
+ \left(\sqrt{wv}+\sqrt{(1-w)(1-v)}\right)^d .
+\]
+The base is less than one for \(w\ne v\) by strict Cauchy--Schwarz.
+Thus \(\mu=0\), proving mutual singularity. In particular every law
+except \(Q_r\) is singular with respect to Lebesgue measure.
+\end{proof}
+
+\subsection{Three profiles}
+We compare the counts of ones and threes with their limiting
+proportions \(1-r/2\) and \(r/2\), proved below. Write \(U\) for the
+excess of ones and \(V\) for the deficit of threes. The difference
+\(V-U\) counts the twos, fours and fives together. Among these,
+fives dominate, which suggests measuring both deviations in units
+of \(F_n\).
+Use \eqref{eq:bracket} and \eqref{eq:weights}. Put
+\[
+ \beta(w)=\frac{1-w}{1+rw},\quad
+ U(N)=C_1^*(N)-(1-r/2)N,\quad V(N)=rN/2-C_3^*(N).
+\]
+\begin{theorem}\label{thm:positions}
+Uniformly for \(0\le x\le1\), with \(N=\lf{x L_n}\),
+\begin{equation}\label{eq:position}
+ \frac1{F_n}
+ \begin{pmatrix} F^*(N)\\ U(N)\\ V(N)\end{pmatrix}
+ =\sum_{i=k}^{k+1} p_i Q_{w_i}(x)
+ \begin{pmatrix}1\\ \beta(w_i)\\ 1+\beta(w_i)\end{pmatrix}+o(1).
+\end{equation}
+\end{theorem}
+For instance, \(Q_w(r)=w\). At \(n=4m\) we have \(p_k\to1\) and
+\(w_k=2/3\), so the first fraction \(r\) of the positions contains
+asymptotically two thirds of all fives. At \(n=6m\) we have
+\(p_{k+1}\to1\) and \(w_{k+1}=1/2\), giving half instead.
+
+\subsection{A signed statistic}
+It suffices to track two additive quantities on a prefix. One is
+the number of fives. We choose the other so that, together with the
+even counts, it gives both \(U\) and \(V\). For each quantity we
+need its value on complete rows and a bound on what remains when
+the prefix cuts a row in two.
+
+We need a count that makes sense even when a prefix ends partway
+through a row. For any finite word \(s\), write \(C_i(s)=\#_i(s)\)
+for the number of letters equal to \(i\) in \(s\). Define the additive
+statistic
+\[
+ I(s)=\tfrac r2|s|-C_3(s)-C_5(s),\qquad I_n=I(W_n).
+\]
+On a prefix of length \(N\), \(V=I+F^*\) and
+\(U=I-C_2^*-C_4^*\). We first bound \(I\) on \emph{every} prefix of
+a row, including rows whose index grows with \(n\).
+
+Let \(M(s)\) count the marked letters (all letters except \(1\)).
+Let \(B(s)\) count adjacent pairs of marked letters, with equal pairs
+counted twice. Then
+\begin{equation}\label{eq:runs}
+ 2M(s)-B(s)-1\le |R(s)|\le 2M(s)+1 .
+\end{equation}
+Indeed, for nonempty \(s\), the run count is
+\(2M(s)-B(s)+1\) minus the number of marked endpoints, counting
+both endpoints in a one-letter word. This follows by summing the changes
+of letter along the word. The stack gives \(B(X_j)=0\) for \(j\ge2\).
+By the plain joins and a cost of at most two per join,
+\(B(X_1)=O(n)\) and \(B(X_0)=O(n^2)\).
+There are \(O(n^4)\) even letters on every row. This holds for
+\(j\ge4\) by the stack and for \(j\le3\) since the plain joins embed
+\(X_j\) in \(W_{n+j}\).
+
+For \(s\) a prefix of row \(j<d\) ending at a run boundary, put
+\(v=R(s)\), a prefix of row \(j+1\). The equality
+\(|s|=\sum_{\ell\in v}\ell\), with multiplicity, gives
+\[
+ 2\bigl(I(s)+rI(v)-rC_5(v)\bigr)=
+ |v|-2M(s)+2(C_2(s)+C_4(s))+r(C_2(v)+3C_4(v)).
+\]
+The right side is \(O(n^4)\) by \eqref{eq:runs}. For a general prefix
+discard its last run if cut in two. At most five letters are lost.
+By \eqref{eq:H} and monotonicity of \(J(n,j)\) in \(j\), every row
+\(j\ge6\) has at most \(J(n,0)\) fives. For \(j<6\) it has at most
+\(F_{n+6}\), since joins do not delete fives and the stack has at
+least six levels. Both bounds are \(O(F_n)\) by \eqref{eq:fiveexact}
+and \eqref{eq:shift}. Since \(n^4=o(F_n)\), the identity for \(I\)
+gives \(\abs{I(s)}\le r\abs{I(v)}+C F_n\) with \(C\) independent
+of the row. The errors accumulated on the way to the leaf sum to
+at most \(C F_n/(1-r)\). The leaf has length at most 26, so
+\begin{equation}\label{eq:partialI}
+ \abs{I(s)}+C_5(s)=O(F_n)
+\end{equation}
+uniformly on prefixes of all retained rows.
+
+On the whole word we have \(I(v)=I_{n+1}-I_n\).
+Since \(1-r=r^2\), the same identity gives
+\begin{equation}\label{eq:response}
+ I_{n+1}+r I_n=F_{n+1}-F_n+O(n^4).
+\end{equation}
+For fixed \(h\ge0\), this implies
+\begin{equation}\label{eq:lag}
+ \frac{I_{n-h}}{F_n}=\sum_{i=k}^{k+1}p_i\beta(w_i) w_i^h+o(1).
+\end{equation}
+Indeed, the errors after subtracting the proposed main terms at
+\(h\) and \(h+1\) satisfy \(e_h+r e_{h+1}=o(1)\) by
+\eqref{eq:shift}, \eqref{eq:response} and
+\(\beta(w)(1+rw)=1-w\). For each fixed number of iterations the
+polynomial remainder divided by \(F_n\) vanishes. The remaining term
+is bounded by an absolute constant times a power of \(r\), by
+\eqref{eq:partialI} and monotonicity of \(F_n\).
+
+\subsection{Passing from rows to positions}
+\begin{proof}[Proof of Theorem~\ref{thm:positions}]
+Split \(W_n\) repeatedly at the joins. For a fixed number of splits,
+we can compute the limiting share carried by each complete row.
+Only one row at that depth can contain the cut. We will use
+\eqref{eq:partialI} to make its contribution small by increasing
+the depth after taking the generation limit.
+
+Pass to a subsequence on which \(t\), the two weights \(p_i\), and
+the cut fraction converge. Use bars for limiting parameters.
+A left step from row \((n,j)\) leads to \((n-1,j)\), and a right
+step leads to \((n-1,j+1)\). For fixed depth \(h\) these splits
+are available for large \(n\) by \eqref{eq:height}.
+They involve bounded edits near the join. A path with \(j\)
+right steps gives row \((n-h,j)\). Write
+\(b_w(h,j)=w^{h-j}(1-w)^j\). The following are the limits on that row:
+\begin{align*}
+ |X_j(n-h)|/L_n &\longrightarrow b_r(h,j),\\
+ C_5(n-h,j)/F_n &\longrightarrow
+         \sum_i\bar p_i b_{\bar w_i}(h,j),\\
+ I(X_j(n-h))/F_n &\longrightarrow
+         \sum_i\bar p_i\beta(\bar w_i)b_{\bar w_i}(h,j).
+\end{align*}
+For \(j=0\) use \eqref{eq:lengthrange}, \eqref{eq:shift} and
+\eqref{eq:lag}. For the induction subtract the left child from the
+parent. Each edit has bounded cost for each statistic and
+\(b_w(h,j)-b_w(h+1,j)=b_w(h+1,j+1)\).
+
+For clarity, consider the proposed profile for \(I\). On the interval
+of each path give each summand its displayed limiting mass and use
+\(Q_{\bar w_i}\) in the local coordinate. This agrees with the parent
+by \eqref{eq:split}. A prefix of an edited join differs by at most
+six letter edits from a prefix of the unedited concatenation. This
+follows by matching everything before and after the edited segment,
+stopping at its start if the cut lies inside. Pass to a further
+subsequence on which the cut is in a single child. For a right child
+subtract the length and statistic of the full left child. Hence the
+difference between the limiting actual and predicted statistics is
+unchanged by descent, including at a common endpoint.
+
+Such a limiting actual statistic exists after passage to a subsequence
+by \eqref{eq:partialI}. After \(h\) steps its absolute value in the
+remaining partial row, normalized by \(F_n\), is at most
+\(C\lim F_{n-h}/F_n\le C(9/10)^h\) by \eqref{eq:shift}.
+Here \(1/2\le\bar w_i\le9/10\), and the same geometric bound holds
+for the predicted mass. Taking \(h\) arbitrarily large makes the
+original difference zero. The proof for \(C_5\) is identical.
+Since the even counts are \(O(n^4)=o(F_n)\), this proves all three
+claims along the subsequence. A violation of uniformity would give a
+sequence of choices with error bounded away from zero. Extracting the
+same limits and using Lemma~\ref{lem:law} gives a contradiction.
+\end{proof}
+
+\subsection{The largest frequency among arbitrary prefixes}
+Return to \eqref{eq:window}, now with \(L_{n-1}<N\le L_n\).
+Write \(h=\log_\phi N\) and put
+\[
+ B(y)=\frac{\sqrt{5\phi}}2\,\frac{\nd(y)}{\phi^2-\Phi(y)},\qquad
+ \beta_0=\beta(r)=\frac1{\phi\sqrt5}.
+\]
+\begin{theorem}\label{thm:sharp}
+Uniformly for these \(n,N,k\),
+\begin{equation}\label{eq:frequency}
+ \frac{\sqrt m}{N}
+ \begin{pmatrix} F^*(N)\\ U(N)\\ V(N)\end{pmatrix}
+ = B(y)\begin{pmatrix}1\\ \beta_0\\ 1+\beta_0\end{pmatrix}+o(1).
+\end{equation}
+One can replace \(\sqrt m\) by \(\sqrt h\) and \(B\) by \(\sqrt c\,B\).
+There is a unique positive solution \(y_*\) to
+\(y_*(\phi^2-\Phi(y_*))=\nd(y_*)\), and
+\begin{equation}\label{eq:sharp}
+ \Cl\left(\sqrt{\log_\phi N}\,\frac{F^*(N)}N\right)
+   =\left[0,\frac{\sqrt{5\phi c}}{2}y_*\right].
+\end{equation}
+The two endpoints are the limit inferior and limit superior.
+The limiting frequencies of \(1,2,3,4,5\) are
+\((1-r/2,0,r/2,0,0)\).
+\end{theorem}
+\begin{proof}
+We have \(1/2\le N/L_n\le1\) and \(h\sim n\).
+On a subsequence with \(y\) tending to a finite value we have
+\(n/m\to c\). By \eqref{eq:cost} the dominant weight is that for
+scale \(m\), with \(w(n/m)\to r\). The proof of
+Theorem~\ref{thm:positions} applies with \(t\to c\) from either
+side by the wider interval in Theorem~\ref{thm:trough}.
+Since \(Q_r(x)=x\), dividing \eqref{eq:Fprofile} by \eqref{eq:Lprofile}
+gives \eqref{eq:frequency}. If \(|y|\to\infty\), both sides tend to
+zero by those same estimates and \eqref{eq:partialI}. These two cases
+exhaust subsequences after further extraction and also prove the
+version with \(\sqrt h\).
+
+The function \(y(\phi^2-\Phi(y))-\nd(y)\) has derivative
+\(\phi^2-\Phi(y)>0\) and changes sign between zero and one.
+The derivative of \(B\) has the opposite sign to this function,
+so \(y_*\) uniquely maximizes \(B\). The maximum of \(\sqrt c\,B\)
+is the right endpoint of \eqref{eq:sharp}. Every positive value up
+to it occurs as a limit by rounding the center as in
+Theorem~\ref{thm:length} and taking \(N=L_n\). The value zero follows
+by closure. The scaled frequency is bounded by \eqref{eq:frequency},
+giving the asserted extrema. The letter densities follow from
+\eqref{eq:frequency} and the polynomial bound on the even counts.
+\end{proof}
+Numerically, \(y_*\simeq0.191809276\) and the sharp upper endpoint
+is about \(0.518865451\). The positive shift occurs because the
+normalized length is decreasing across the peak of the count.

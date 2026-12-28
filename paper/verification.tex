@@ -1,0 +1,69 @@
+\clearpage
+\section*{Formal verification and computation}
+
+The accompanying proof uses Lean 4.36.0 with mathlib at the matching
+release. The namespace is \texttt{RunAppend}. Words are lists of
+natural numbers. The run transform is an explicit scan, and
+\texttt{limit\_value} identifies a letter of any sufficiently long
+generation with the corresponding term of the infinite word.
+The proof of the alphabet bound in \texttt{Paper/Stack.lean} uses
+only the Lean standard library. The analytic development uses
+mathlib, including its results on Stirling's formula and the
+Gaussian integral.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Result & Selected declarations in \texttt{RunAppend}\\
+\midrule
+Alphabet and endings & \texttt{term\_bound}, \texttt{infinitely\_often\_iff}, \texttt{ending\_block}\\
+Exact counts & \texttt{H\_closed}, \texttt{five\_exact}, \texttt{length\_exact}, \texttt{GF.generating\_function}\\
+Executable counter & \texttt{Streaming.histogram\_correct}, \texttt{Streaming.resources}\\
+Profiles and growth & \texttt{fives\_profile}, \texttt{length\_profile}, \texttt{length\_spectrum}, \texttt{fives\_spectrum}\\
+Exchange of scales & \texttt{shift\_uniform}, \texttt{switch\_limit}\\
+Positions and densities & \texttt{uniform\_positions}, \texttt{sharp\_extremes}, \texttt{densities}\\
+Finite words & \texttt{fibInitial\_limit}, \texttt{fixed\_windows}, \texttt{uniform\_windows}\\
+Gap counts & \texttt{Gaps.gap\_sum}, \texttt{Gaps.hits\_probability}, \texttt{Gaps.updates\_le}\\
+Growing windows & \texttt{window\_transition}, \texttt{window\_threshold}, \texttt{supercritical\_at\_peak}\\
+Even letters & \texttt{prefix\_two}, \texttt{prefix\_four\_refined}, \texttt{fourPosition\_log}, \texttt{logarithmic\_law}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Run \texttt{lake build Paper} in the Lean project to check the proofs.
+The proof inventory gives the statements and axiom dependencies
+for the numbered results. Error terms are expressed as explicit bounds
+or limits. The formal series identity is checked in each degree
+after truncation beyond that degree. Lean checks the number of stored
+integer fields and row updates in Section~\ref{sec:counts}. The
+arithmetic cost per update is a written argument.
+
+\subsection*{Checking the constants}
+Lean checks rational bounds for the growth rates, the displacement
+\(y_*\) and the peak constant. For the logarithms we sum the series
+for \(\tfrac12\log((1+x)/(1-x))\) with a geometric tail bound.
+For \(0\le t\le1/5\) the degree-ten Taylor polynomial for
+\(e^{-t^2/2}\) has error at most \(2\cdot10^{-13}\). Integrating the
+error bound and testing the sign in the maximizing equation gives
+\(0.19180927585<y_*<0.19180927590\). The resulting bounds for the
+peak constant are \(0.5188654506\) and \(0.5188654508\).
+
+\subsection*{Reproducing a count}
+For example, \texttt{lake env lean --run Histograms.lean 65 65}
+prints the generation, length and five counts in order. In addition
+to the general correctness theorem, \texttt{Streaming.generation\_65}
+checks the specific values for Chaffin's generation in the Lean kernel.
+For Figure~\ref{fig:growth} the Python counter uses the same recurrences.
+For Figure~\ref{fig:cross} we compared the exact counts from
+Proposition~\ref{prop:gaps} with a second calculation applying \(R\)
+directly to shared subwords. The comparison with the normal curve
+uses floating-point arithmetic.
+
+\subsection*{Use of computational tools}
+OpenAI Codex assisted with the mathematical arguments, prepared
+the manuscript and Lean development, and ran the calculations.
+The formalization extends an earlier proof of the run-stack
+invariant and the fourth differences from the same project.
+Checking the formal statements does not check the correspondence
+between those statements and the prose.

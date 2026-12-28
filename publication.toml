@@ -1,6 +1,10 @@
 [paper]
-sources = ["main.tex", "references.tex"]
-ancillary = []
+sources = [
+  "main.tex", "stack.tex", "counts.tex", "computation.tex", "profiles.tex",
+  "limits.tex", "positions.tex", "patterns.tex", "crossover.tex", "even.tex",
+  "verification.tex", "references.tex", "growth.pdf", "crossover.pdf",
+]
+ancillary = ["anc/counts.py", "anc/observations.py", "anc/plots.py"]
 
 [licenses]
 manuscript = "CC-BY-4.0"
@@ -9,36 +13,411 @@ software = "Apache-2.0"
 [lean]
 module = "Paper"
 
-# Replace this example with the claims in your manuscript.
-# Use prose or computational for claims without a Lean proof.
-# Conditional claims also need assumptions = ["Unproved lemma"].
 [[claim]]
-result = "Sum of the first n odd numbers"
-scope = "All natural numbers n"
+result = "Theorem 1.1. Alphabet of A306211"
+scope = "Every positive index, all five infinite recurrence claims, first positions and nonmerging from generation 4. The run at positions 151–155 is checked in generation 11."
 status = "checked"
-declarations = ["oddSum_square"]
+declarations = [
+  "RunAppend.limit_value",
+  "RunAppend.term_bound",
+  "RunAppend.infinitely_often_iff",
+  "RunAppend.first_occurrences",
+  "RunAppend.no_merge",
+  "RunAppend.run_93",
+]
+
+[[claim]]
+result = "Theorem 1.2. Last letters of A306333"
+scope = "Generations 1–10 and every offset from 0 through 2^k in the block starting at 2^k+k+5, for k ≥ 2."
+status = "checked"
+declarations = [
+  "RunAppend.early_endings",
+  "RunAppend.four_iff",
+  "RunAppend.ending_block",
+]
+
+[[claim]]
+result = "Section 2. Closure of the stack and the local joins"
+scope = "The stack at every generation n ≥ 12. All retained rows are valid. Marks are isolated from row 2. The join preserves old fives and has bounded edits. Each transition checks the lookup table for the next cut."
+status = "checked"
+declarations = [
+  "RunAppend.phase_holds",
+  "RunAppend.all_trace",
+  "RunAppend.layer_valid",
+  "RunAppend.bonds_zero",
+  "RunAppend.layer_fuses",
+  "RunAppend.Fuses.patch",
+]
+
+[[claim]]
+result = "Proposition 3.1. Even counts"
+scope = "Fourth differences from n = 3, the finite sum for twos with any truncation beyond generation n, and both difference identities on every block starting at a_k, k ≥ 2."
+status = "checked"
+declarations = [
+  "RunAppend.even_differences",
+  "RunAppend.two_exact",
+  "RunAppend.even_block",
+]
+
+[[claim]]
+result = "Lemma 3.2. Corrected Pascal array"
+scope = "Every generation n ≥ 12, every row j ≥ 4 including the extension past the leaf, and identification of the birth times."
+status = "checked"
+declarations = [
+  "RunAppend.clock",
+  "RunAppend.birth_iff",
+  "RunAppend.birth_height",
+  "RunAppend.pascal",
+  "RunAppend.source_step",
+  "RunAppend.J_step",
+  "RunAppend.H_closed",
+  "RunAppend.fives_high",
+]
+
+[[claim]]
+result = "Lemma 3.3. Fibonacci formula for row lengths"
+scope = "Generation n ≥ 12, retained rows from row 4 through the leaf, with the correction in row 4."
+status = "checked"
+declarations = [
+  "RunAppend.tail_exact",
+]
+
+[[claim]]
+result = "Theorem 3.4. Exact formulas for fives and length"
+scope = "Fives from generation 8, length from generation 12, explicit polynomial error bounds from generation 14."
+status = "checked"
+declarations = [
+  "RunAppend.five_exact",
+  "RunAppend.length_exact",
+  "RunAppend.five_error",
+  "RunAppend.length_error",
+]
+
+[[claim]]
+result = "Corollary 3.5. Periodic oscillation and cancellation"
+scope = "For n ≥ 12, explicit error bounds for C₂, 48 C₄ + 72 C₂, and the increments of both counts. Periodicity and a Lipschitz bound for the wave."
+status = "checked"
+declarations = [
+  "RunAppend.wave_periodic",
+  "RunAppend.wave_lipschitz",
+  "RunAppend.two_oscillation",
+  "RunAppend.coupled_real",
+  "RunAppend.jump_two",
+  "RunAppend.jump_four",
+]
+
+[[claim]]
+result = "Proposition 3.6. Generating function for the fives"
+scope = "Coefficient of every degree n in integer formal power series with any truncation to at least n scale terms. Includes the finite difference filter."
+status = "checked"
+declarations = [
+  "RunAppend.filter5_identity",
+  "RunAppend.GF.generating_function",
+]
+
+[[claim]]
+result = "Proposition 3.7. Streaming the histogram"
+scope = "Partial binomial sum and edge updates, score and histogram identities, initial values, and updates from generation 12."
+status = "checked"
+declarations = [
+  "RunAppend.parts_stream",
+  "RunAppend.edge_stream",
+  "RunAppend.stream_seed",
+  "RunAppend.score_step",
+  "RunAppend.stream_step",
+  "RunAppend.histogram_eq",
+]
+
+[[claim]]
+result = "Section 3. Executable counter"
+scope = "The executable histogram agrees with the defining words at every generation. The streaming state at n ≥ 12 has exactly K(n)−2 active records. The integer fields in the state and the cumulative number of record updates satisfy explicit bounds. The binary length of L_n has an additive error bound and a limiting rate. Includes an exact evaluation of generation 65 and rational enclosures for the displayed percentage and the nearby center."
+status = "checked"
+declarations = [
+  "RunAppend.Streaming.advance_rows",
+  "RunAppend.Streaming.state_correct",
+  "RunAppend.Streaming.histogram_correct",
+  "RunAppend.Streaming.row_count",
+  "RunAppend.Streaming.resources",
+  "RunAppend.Streaming.generation_65",
+  "RunAppend.lengthBits_spec",
+  "RunAppend.lengthBits_error",
+  "RunAppend.lengthBits_rate",
+  "RunAppend.generation_65_fraction",
+  "RunAppend.center_65_tight",
+]
+
+[[claim]]
+result = "Theorem 4.1. Gaussian profiles for fives and length"
+scope = "Explicit uniform bounds throughout k ≥ 8 and 2.7 ≤ n/2^k ≤ 5.5. Includes the cumulative binomial estimate and the removal of smoothing."
+status = "checked"
+declarations = [
+  "RunAppend.select_scale",
+  "RunAppend.tip_approx",
+  "RunAppend.cdf_approx",
+  "RunAppend.fives_profile",
+  "RunAppend.length_profile",
+]
+
+[[claim]]
+result = "Lemma 4.2. Weighted local limit estimate"
+scope = "Binomial mass at m ≥ 1, 3/2 ≤ b/m ≤ 6, with a uniform error after multiplication by the quadratic weight."
+status = "checked"
+declarations = [
+  "RunAppend.local_limit",
+]
+
+[[claim]]
+result = "Theorem 5.1. Growth and inverse clock"
+scope = "Two-sided eventual bounds, every subsequential limit of the normalized generation length, both extrema, an effective ratio bound and the clock shift on all large prefixes. Rational enclosures for both endpoints of the length spectrum and the exponent α."
+status = "checked"
+declarations = [
+  "RunAppend.growth_bounds",
+  "RunAppend.length_spectrum",
+  "RunAppend.length_extremes",
+  "RunAppend.length_ratio_rate",
+  "RunAppend.length_ratio",
+  "RunAppend.clock_shift",
+  "RunAppend.time_loc",
+  "RunAppend.alpha_tight",
+  "RunAppend.endpoint_tight",
+  "RunAppend.upper_endpoint_tight",
+]
+
+[[claim]]
+result = "Theorem 5.2. Two dominant scales and exponential spectra"
+scope = "Unique exchange on [c,2c] with 5.4 < λ < 6. Uniform pair and logarithmic estimates, generation and prefix spectra, and eventual prefix lower bound N^0.9. The density statement is included in Theorem 6.3. Includes rational enclosures for λ, g*, exp(g*) and the lower prefix exponent."
+status = "checked"
+declarations = [
+  "RunAppend.crossing_formula",
+  "RunAppend.crossing_lower",
+  "RunAppend.crossing_bounds",
+  "RunAppend.crossing_unique",
+  "RunAppend.separation_pos",
+  "RunAppend.pair_error_eventually",
+  "RunAppend.F_log_bound",
+  "RunAppend.prefix_log_bound",
+  "RunAppend.fives_spectrum",
+  "RunAppend.fives_extremes",
+  "RunAppend.prefix_rate_spectrum",
+  "RunAppend.prefix_rate_extremes",
+  "RunAppend.prefix_growth_lower",
+  "RunAppend.crossing_tight",
+  "RunAppend.floor_tight",
+  "RunAppend.five_base_tight",
+  "RunAppend.five_exponent_tight",
+]
+
+[[claim]]
+result = "Lemma 5.3. Truncated binomial means"
+scope = "All positive integer upper arguments b and cutoffs J ≥ 0. Exact backward ratio and error at most √b/2."
+status = "checked"
+declarations = [
+  "RunAppend.mean_bounds",
+  "RunAppend.mean_distance",
+  "RunAppend.backwards",
+]
+
+[[claim]]
+result = "Section 5. Fixed shifts in generation"
+scope = "Uniform over bracketing scales for every fixed integer shift written as a forward and a backward offset. The limiting share is one or zero off the exchange point."
+status = "checked"
+declarations = [
+  "RunAppend.shift_uniform",
+  "RunAppend.Regime.left",
+  "RunAppend.Regime.right",
+]
+
+[[claim]]
+result = "Proposition 5.4. Transition of the two scales"
+scope = "Every sequence with k tending to infinity and displacement d = o(√(2^k)), including integer rounding. Multiplicative error tends to one."
+status = "checked"
+declarations = [
+  "RunAppend.switchRatio_pos",
+  "RunAppend.switch_limit",
+]
+
+[[claim]]
+result = "Lemma 6.1. Distribution functions for the split intervals"
+scope = "Weights strictly between zero and one. Existence, uniqueness on [0,1], continuity, strict increase, full support, the uniform law at 1/φ and pairwise mutual singularity of the other laws, including singularity to Lebesgue measure."
+status = "checked"
+declarations = [
+  "RunAppend.law_l",
+  "RunAppend.law_r",
+  "RunAppend.law_unique",
+  "RunAppend.law_cont",
+  "RunAppend.law_weights",
+  "RunAppend.law_strict",
+  "RunAppend.law_center",
+  "RunAppend.distribution_full",
+  "RunAppend.distribution_inside",
+  "RunAppend.distribution_support",
+  "RunAppend.distributions_singular",
+  "RunAppend.distribution_singular",
+]
+
+[[claim]]
+result = "Theorem 6.2. Positions within a generation"
+scope = "All cuts x in [0,1], uniformly over bracketing scales, for fives, the excess of ones and the deficit of threes. The two limiting shares at x = 1/φ are 2/3 and 1/2."
+status = "checked"
+declarations = [
+  "RunAppend.Regime.positions",
+  "RunAppend.uniform_positions",
+  "RunAppend.position_examples",
+]
+
+[[claim]]
+result = "Theorem 6.3. Peak frequency and limiting densities"
+scope = "Arbitrary prefixes and every active scale. Three estimates in both clocks, the maximizing equation, the complete spectrum with sharp extrema, and the five ordinary limiting frequencies. Certified decimal enclosures for the maximizing displacement and the sharp constant."
+status = "checked"
+declarations = [
+  "RunAppend.five_stat",
+  "RunAppend.three_stat",
+  "RunAppend.one_stat",
+  "RunAppend.LetterStat.uniform",
+  "RunAppend.response_rho",
+  "RunAppend.freq_corrections",
+  "RunAppend.yStar_eq",
+  "RunAppend.yStar_unique",
+  "RunAppend.scaledBump_lt",
+  "RunAppend.freq_spectrum",
+  "RunAppend.sharp_extremes",
+  "RunAppend.densities",
+  "RunAppend.yStar_tight",
+  "RunAppend.sharp_tight",
+]
+
+[[claim]]
+result = "Section 7. The coded Fibonacci model"
+scope = "Every positive s. Exact substitution and coding, consistency of prefixes, probability laws on length-s words and convergence of the empirical event probabilities in coded Fibonacci prefixes."
+status = "checked"
+declarations = [
+  "RunAppend.model_tiles",
+  "RunAppend.model_code",
+  "RunAppend.fibInitial_at",
+  "RunAppend.fibInitial_take",
+  "RunAppend.fibLaw_probability",
+  "RunAppend.empirical_law",
+  "RunAppend.fibInitial_limit",
+]
+
+[[claim]]
+result = "Theorem 7.1. Total variation for finite words"
+scope = "All overlapping starts. Two-sided bounds for every fixed s ≥ 1, a relative upper bound for 2s ≤ N and a uniform bound for all 1 ≤ s ≤ N on every sufficiently long prefix."
+status = "checked"
+declarations = [
+  "RunAppend.coded_step",
+  "RunAppend.initial_windows",
+  "RunAppend.TV_relative",
+  "RunAppend.fixed_windows",
+  "RunAppend.uniform_windows",
+]
+
+[[claim]]
+result = "Theorem 8.1. Transition for growing windows"
+scope = "Every bounded normalized logarithmic width, uniformly over active scales and all prefixes, for both total variation and the probability of seeing a five. Includes monotonicity and endpoint limits of the transition curve."
+status = "checked"
+declarations = [
+  "RunAppend.event_passage",
+  "RunAppend.far_passage",
+  "RunAppend.window_transition",
+  "RunAppend.seeFive_le",
+  "RunAppend.mismatch_zero",
+  "RunAppend.mismatch_strict",
+  "RunAppend.mismatch_top",
+]
+
+[[claim]]
+result = "Corollary 8.2. Sharp convergence criterion"
+scope = "Sufficiency for all eventually valid schedules and necessity for nondecreasing schedules. Finite and infinite normalized widths at any limiting peak coordinate, explicit integer examples and a nonmonotone counterexample to necessity."
+status = "checked"
+declarations = [
+  "RunAppend.seeFive_mono",
+  "RunAppend.growing_windows_sharp",
+  "RunAppend.window_threshold",
+  "RunAppend.critical_at_peak",
+  "RunAppend.critical_example",
+  "RunAppend.supercritical_at_peak",
+  "RunAppend.sporadic_windows",
+]
+
+[[claim]]
+result = "Proposition 8.3. Counting windows that contain a five"
+scope = "All positive widths up to the length of the generation. The exact five-free gap sum, preservation under the cuts, output of the stack algorithm and its relation to the empirical probability. For n ≥ 12 the size of the current stack and cumulative number of joins have explicit bounds. Includes one kernel computation at generation 65."
+status = "checked"
+declarations = [
+  "RunAppend.Gaps.gap_sum",
+  "RunAppend.Gaps.glue_correct",
+  "RunAppend.Gaps.advance_correct",
+  "RunAppend.Gaps.run_spec",
+  "RunAppend.Gaps.count_correct",
+  "RunAppend.Gaps.count_zero",
+  "RunAppend.Gaps.hits_probability",
+  "RunAppend.Gaps.stack_size",
+  "RunAppend.Gaps.updates_le",
+  "RunAppend.Gaps.example_65",
+]
+
+[[claim]]
+result = "Theorem 9.1. Refined even counts on prefixes"
+scope = "Every sufficiently long prefix, including the term in the logarithm of its offset from the preceding generation, and cancellation in the combined even count."
+status = "checked"
+declarations = [
+  "RunAppend.offset_four",
+  "RunAppend.prefix_two",
+  "RunAppend.prefix_four_refined",
+  "RunAppend.prefix_even_sum",
+]
+
+[[claim]]
+result = "Corollary 9.2. Position of the j-th four in A306222"
+scope = "Definition of the j-th occurrence for positive j, logarithmic estimate with bounded remainder, and a two-sided position bound for all sufficiently large j."
+status = "checked"
+declarations = [
+  "RunAppend.fourPosition_spec",
+  "RunAppend.fourPosition_first",
+  "RunAppend.fourPosition_log",
+  "RunAppend.model4_eq",
+  "RunAppend.fourPosition_order",
+]
+
+[[claim]]
+result = "Corollary 9.3. Distribution of even positions"
+scope = "The two limiting distribution functions on [0,1] for log I / log N and convergence in probability of I / N to zero for symbols 2 and 4."
+status = "checked"
+declarations = [
+  "RunAppend.logarithmic_law",
+  "RunAppend.linear_law",
+]
+
+[[claim]]
+result = "Cost of arithmetic in the recurrence"
+scope = "The passage from record counts to arithmetic operations following Proposition 3.7 is a written argument. Lean checks the state and record counts and the bit length estimate."
+status = "prose"
+
+[[claim]]
+result = "Illustrations and numerical evaluations"
+scope = "The figures, rounded probabilities for generation 937 and finite comparisons with the limiting curve in Section 8 are computational. The counting formula and the executable Lean algorithm are covered by Proposition 8.3."
+status = "computational"
 
 [hexagon]
-title = "Paper A306211"
-abstract = ""
-subject = ""
-mscCodes = []
+title = "Growth and frequencies of the five symbols in OEIS A306211"
+abstract = """Start with 1. At each step append the lengths of all maximal constant runs of the current word, in order. We prove that precisely 1, 2, 3, 4, 5 occur in the resulting sequence, settling a conjecture of Peter Kagey. Each occurs infinitely often, but only 1 and 3 have positive limiting frequency. By iterating the run transform on each generation we obtain exact formulas for its length and all five letter counts. Generation n has length of order φ^n n^(-log₂ φ), where φ is the golden ratio. After division by this scale the lengths have an interval of limit points whose endpoints differ by a factor of φ. The same array of binomial sums explains the drops in normalized length and the Gaussian peaks in the rescaled number of fives. We determine the growth rates between peaks and the distribution of positions of fives. For a block of length s chosen uniformly from the first N letters, we compare its distribution with that of the Fibonacci word coded by 0 → 13, 1 → 11. For nondecreasing s=s(N), the total variation distance tends to zero exactly when log s = o(√(log N)). Near a peak we give the transition profile both for this distance and for the probability that the block contains a five. We formalize the results in Lean 4."""
+subject = "math.CO"
+mscCodes = ["68R15", "05A16"]
 crossListSubjects = []
-tags = []
-authors = [{name = "Nathan M. Nichols" }]
+tags = ["combinatorics on words", "run lengths", "Fibonacci word", "OEIS A306211", "Lean 4"]
+authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
 license = "CC BY 4.0"
-# Text origin options are human, mixed and no-human-author-claimed.
+# Text origin and human review remain for the contributor to declare.
 authorshipMode = ""
-# Set all, some or none based on what a human has checked and understood.
 humanUnderstanding = ""
-provenance = ""
-aiSystems = []
-# Record changes and the version-specific proof URL here.
-comments = ""
+provenance = """The original run-stack argument and Lean core come from the A306211 project in proj-oeis. OpenAI Codex helped develop the mathematics, including the growing-window criterion, wrote the present TeX draft and Lean extension, and prepared and ran the numerical checks. Lean 4 and mathlib check the statements recorded in the proof inventory. The plots and the interpretation of record counts as arithmetic costs are separate from those checks."""
+aiSystems = [{name = "OpenAI Codex"}]
+comments = "Includes a Lean 4.36.0 formalization and reproducible calculations."
 formalizations = []
-# Review afresh before each submission.
+# Retain these defaults pending version-specific contributor review.
 correctnessConfirmed = false
 communityInterestConfirmed = false
 citationsConfirmed = false

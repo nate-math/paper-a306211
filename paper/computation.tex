@@ -1,0 +1,118 @@
+\subsection{A generating function for the fives}
+An alternative form of \eqref{eq:fiveexact} eliminates the even counts.
+Put \(y=z/(1-z)\) and
+\[
+ D_0(z)=\frac{z^{12}(1-z+z^2+z^3)}{(1-z)^6(1+z)},\qquad
+ P_0(z)=\frac{z^4(1+z^2+z^3)}{(1-z)^4(1+z)}.
+\]
+\begin{proposition}\label{prop:gf}
+In the ring of formal power series over the integers,
+\begin{equation}\label{eq:gf}
+ \sum_{n\ge1}F_nz^n
+ =D_0(z)+\sum_{k\ge3}z^{2^k+k}
+   \left(P_0(z)+\frac{z^5}{(1-z)^3}\sum_{i=0}^{2^k-1}y^i\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let \(f_n=F_n-J(n,0)\), extending both sequences by zero for \(n\le0\),
+and put \(Z(z)=\sum_{k\ge3}z^{a_k}\).
+We first verify
+\begin{equation}\label{eq:filter}
+ (1-z)^4(1+z)\sum_{n\ge1}f_n z^n
+ =\frac{z^{12}(1-z+z^2+z^3)}{(1-z)^2}
+      +(-1+2z+z^2+z^4)Z(z).
+\end{equation}
+For \(n\ge17\) the coefficient on the left is
+\(\Delta^4 f_{n-4}+\Delta^4 f_{n-5}\). The proof of
+Theorem~\ref{thm:exact} gives
+\[
+ \Delta^4 f_i=i-8-E_3(i+4)+E_4(i+3)
+              -2E_4(i+4)+2E_4(i+5)-E_4(i+6).
+\]
+By the last-letter blocks,
+\(E_3(n-1)+E_3(n)+E_4(n-1)+E_4(n)+E_4(n+1)=1\).
+Hence the sum of the differences is
+\[
+ 2n-26-E_4(n+2)+2E_4(n+1)+E_4(n)+E_4(n-2),
+\]
+as on the right of \eqref{eq:filter}. The coefficients below degree
+17 agree by direct calculation.
+
+For a single scale \(m=2^k\) in \(J(n,0)\), the series is
+\(z^{a_k}\sum_{i=0}^{m+1}y^i/(1-z)\) by the binomial series.
+The first two terms give \(z^{a_k}/(1-z)^2\). Add this to the
+contribution of \(z^{a_k}\) from \eqref{eq:filter} after division
+by \((1-z)^4(1+z)\). The result is \(z^{m+k}P_0(z)\).
+The remaining \(m\) terms give the inner sum in \eqref{eq:gf}.
+\end{proof}
+
+\subsection{Computing all five counts}
+There is no need to construct \(W_n\) or to retain a whole column of
+the stack. When the scale \(2^k\) first contributes at \(a_k\),
+start a partial sum \(S_b=\sum_{i=0}^J\binom bi\) with \(b=0\).
+Here \(J=2^k+1\) is the cutoff for this one scale. Its sum \(S_b\)
+at \(b=n-a_k\) is one summand of \(J(n,0)\) in \eqref{eq:J}.
+Maintain \(S_b\) and its last term using
+\[
+ S_{b+1}=2S_b-\binom bJ,\qquad
+ (b+1-J)\binom{b+1}J=(b+1)\binom bJ.
+\]
+The last term is zero below \(J\) and one at \(J\).
+Summing over the active scales gives \(J(n,0)\). The polynomial
+\((1-z)^4(1+z)\) in \eqref{eq:filter} has constant term one.
+Thus its coefficient equation in degree \(n\) determines the residual
+\(f_n\) from the five preceding residuals and the right side.
+Add \(f_n\) to \(J(n,0)\) to recover \(F_n\).
+Use \eqref{eq:even} for twos and fours. To recover the length and
+the remaining counts, let \(p_n\) count adjacent pairs of non-ones
+in \(X_1\), with equal pairs counted twice.
+
+\begin{proposition}\label{prop:stream}
+For \(n\ge12\), writing \(D_i=\Delta C_i(n)\), we have
+\begin{align*}
+ p_{n+1}&=p_n+\ind{e_{n+1}\ne1},\\
+ L_{n+2}&=L_{n+1}+L_n-2D_5+D_2-D_4-p_{n+1},\\
+ 2D_3&=2L_n-L_{n+1}-D_2-3D_4-4D_5.
+\end{align*}
+\end{proposition}
+\begin{proof}
+The first two transformed rows begin with a two. The second has
+isolated non-ones. The first ends in \(e_{n+1}\in\{1,3,4\}\).
+Their plain join therefore gives the first equality.
+In \(X_1\) there are \(M=D_2+D_3+D_4+D_5\) non-ones.
+Count two potential changes for each non-one, one on either side.
+An adjacent pair of non-ones contributes only one change if the
+letters differ and none if they agree. This subtracts \(p_n\).
+The initial two has no left neighbor, and a final non-one has no
+right neighbor. Adding one to the number of changes gives the
+number of runs, so
+\[
+ |X_2|=1+2M-p_n-1-\ind{e_{n+1}\ne1}=2M-p_{n+1}.
+\]
+Summing the run lengths gives
+\(L_n=|X_1|+D_2+2D_3+3D_4+4D_5\).
+Use \(|X_1|=\Delta L_n,\ |X_2|=\Delta^2 L_n\) to conclude.
+\end{proof}
+
+The starting values are \(p_{12}=4,\ L_{12}=260,\ L_{13}=416\),
+\(C_3(12)=16\). The first four differences, starting at order zero,
+at \(n=12\) are \((50,16,5,1)\) for twos and \((23,18,8,2)\)
+for fours. Subtract the other four counts from \(L_n\) to get
+\(C_1(n)\).
+
+The Lean function \texttt{RunAppend.Streaming.histogram} implements
+this recurrence. Starting at generation 12, its state consists of
+25 integers and one record of four integers for each active scale.
+Each record stores \(b,J,S_b,\binom bJ\). To track births we store the
+current \(2^K\) and \(x=n-a_K\), incrementing \(x\) or doubling
+\(2^K\) and resetting \(x\) to zero. This avoids a search for the
+latest birth. At generation \(n\ge12\) the number of records is
+\(K(n)-2\le\lf{\log_2 n}\). Through that generation the counter
+updates at most \((n-12)\lf{\log_2 n}\) existing records.
+Each update and each summand in the readout take a bounded number of
+arithmetic operations. This gives \(O(n\log n)\) operations and
+\(O(\log n)\) live integers. These are not fixed-width registers.
+In particular, by Theorem~\ref{thm:length}, the number of binary
+digits of \(L_n\) is \(1+\lf{\log_2 L_n}
+=\alpha(n-\log_2 n)+O(1)\).
