@@ -410,15 +410,14 @@ authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
 license = "CC BY 4.0"
-# Text origin and human review remain for the contributor to declare.
-authorshipMode = ""
-humanUnderstanding = ""
-provenance = """The original run-stack argument and Lean core come from the A306211 project in proj-oeis. OpenAI Codex helped develop the mathematics, including the growing-window criterion, wrote the present TeX draft and Lean extension, and prepared and ran the numerical checks. Lean 4 and mathlib check the statements recorded in the proof inventory. The plots and the interpretation of record counts as arithmetic costs are separate from those checks."""
+# These declarations apply only to the first Hexagon submission candidate.
+authorshipMode = "no-human-author-claimed"
+humanUnderstanding = "some"
+provenance = """The manuscript text was primarily AI-generated. A human has checked and understood part of the work. OpenAI Codex assisted with the mathematical arguments, including the criterion for growing windows, and prepared the manuscript, Lean proofs and numerical checks. The run-stack argument and the initial Lean formalization grew out of earlier work on A306211 in the same research project. Lean 4 and mathlib check the formal statements. The correspondence between those statements and the exposition, the arithmetic cost per update and the numerical illustrations require separate review."""
 aiSystems = [{name = "OpenAI Codex"}]
-comments = "Includes a Lean 4.36.0 formalization and reproducible calculations."
+comments = """27 pages, 2 figures. The ancillary files include the Lean 4.36.0 project with pinned dependencies and Python scripts for the numerical examples and figures. Run lake build Paper in anc/lean to check the proofs."""
 formalizations = []
-# Retain these defaults pending version-specific contributor review.
-correctnessConfirmed = false
-communityInterestConfirmed = false
-citationsConfirmed = false
-rightsConfirmed = false
+correctnessConfirmed = true
+communityInterestConfirmed = true
+citationsConfirmed = true
+rightsConfirmed = true

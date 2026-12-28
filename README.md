@@ -98,12 +98,12 @@ against the release commit. It adds the verifier and checked statements
 to `hexagon-lean.zip` and also produces a standalone `lean.zip`.
 The stock `math-publish hexagon plan` targets `hexagon.zip`.
 
-This is a draft. The contributor must review the mathematics, sources,
-[tool contributions](provenance/README.md), rights and
-[deposit terms](https://hexagonmath.org/about), confirm the license,
-text origin and human understanding fields, and complete the declarations
-in `publication.toml`. Record any published version and proof commit in
-[the version history](CHANGELOG.md).
+This branch prepares the first Hexagon submission. The [contributor
+declarations](publication.toml) and [review statement](provenance/README.md)
+apply to this version only. Run `make plan` at a clean checkout to verify
+the proofs, build the source archive and inspect the local submission plan.
+After publication, record the identifier and proof commit in the
+[version history](CHANGELOG.md).
 
 ## Licensing
 

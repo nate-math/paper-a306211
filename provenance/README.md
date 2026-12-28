@@ -1,8 +1,8 @@
 # Contributions and review
 
-Nathan M. Nichols is the contributor named in the project template.
-The manuscript is a draft for the contributor to review. It makes no
-claim about the extent of completed human checking.
+Nathan M. Nichols is the submitting contributor. The text was primarily
+AI-generated. A human has checked and understood part of the work.
+The submission declarations in this branch apply only to this version.
 
 ## Mathematical sources
 
@@ -42,7 +42,6 @@ The arithmetic cost interpretation, plots, reported percentages in
 Section 8, historical attribution and correspondence between mathematical
 prose and Lean require separate review.
 
-Before a public deposit the contributor should confirm the byline and
-rights, review the mathematics and references, and complete the
-version-specific license, authorship, human understanding and confirmation
-fields in `publication.toml`. A successful build records no such decision.
+The contributor confirmed the four Hexagon declarations for this version.
+Review the text origin, human understanding, licensing and confirmations
+again before preparing a different version.
