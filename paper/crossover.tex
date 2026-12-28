@@ -32,7 +32,8 @@ For every nondecreasing integer function \(s=s(N)\) with
  \qquad\Longleftrightarrow\qquad
  \log s=o(\sqrt{\log N}).
 \end{equation}
-Sufficiency holds without monotonicity. Suppose that
+Sufficiency holds without monotonicity. Necessity can fail for
+nonmonotone choices of \(s\). Suppose that
 \(y\to y_0\in\R\). If \(\log_\phi s/\sqrt{\log_\phi N}\to u\),
 then \(V_{N,s}\) and the total variation distance tend to
 \(\mathcal D(y_0,u\sqrt c)\) for finite \(u\), and to one
@@ -243,4 +244,11 @@ of \(s(N)\) gives
 The latter window has limiting probability
 \(\mathcal D(0,\eps\sqrt c/5)>0\) of containing a five.
 This precludes convergence to zero.
+
+To see why monotonicity matters, take
+\(s(N)=\lf{\phi^{\sqrt{\log_\phi N}}}\) at \(N=L_{4\cdot 2^k}\)
+and \(s(N)=1\) elsewhere. At the exceptional prefixes the normalized
+logarithmic width tends to one. There \(z\to2\) and \(y\to+\infty\),
+so Theorem~\ref{thm:cross} gives convergence to zero. At all other
+prefixes apply Theorem~\ref{thm:windows} with \(s=1\).
 \end{proof}

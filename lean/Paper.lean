@@ -5,4 +5,4 @@ public import Paper.Opening
 public import Paper.Series
 public import Paper.Singular
 public import Paper.Switch
-public import Paper.Threshold
+public import Paper.Sporadic

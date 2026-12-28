@@ -297,7 +297,7 @@ declarations = [
 
 [[claim]]
 result = "Corollary 8.2. Sharp convergence criterion"
-scope = "Sufficiency for all eventually valid schedules and necessity for nondecreasing schedules. Finite and infinite normalized widths at any limiting peak coordinate, and explicit integer examples."
+scope = "Sufficiency for all eventually valid schedules and necessity for nondecreasing schedules. Finite and infinite normalized widths at any limiting peak coordinate, explicit integer examples and a nonmonotone counterexample to necessity."
 status = "checked"
 declarations = [
   "RunAppend.seeFive_mono",
@@ -306,6 +306,7 @@ declarations = [
   "RunAppend.critical_at_peak",
   "RunAppend.critical_example",
   "RunAppend.supercritical_at_peak",
+  "RunAppend.sporadic_windows",
 ]
 
 [[claim]]
