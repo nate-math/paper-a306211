@@ -2,4 +2,14 @@ cff-version: 1.2.0
 message: "Please cite the paper version corresponding to this release."
 title: "Paper A306211"
 authors:
-  - name: "Nathan M. Nichols"
+  - given-names: "Nathan M."
+    family-names: "Nichols"
+type: software
+license: Apache-2.0
+preferred-citation:
+  type: unpublished
+  license: CC-BY-4.0
+  title: "Paper A306211"
+  authors:
+    - given-names: "Nathan M."
+      family-names: "Nichols"
