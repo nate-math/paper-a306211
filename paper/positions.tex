@@ -45,6 +45,12 @@ except \(Q_r\) is singular with respect to Lebesgue measure.
 \end{proof}
 
 \subsection{Three profiles}
+We compare the counts of ones and threes with their limiting
+proportions \(1-r/2\) and \(r/2\), proved below. Write \(U\) for the
+excess of ones and \(V\) for the deficit of threes. The difference
+\(V-U\) counts the twos, fours and fives together. Among these,
+fives dominate, which suggests measuring both deviations in units
+of \(F_n\).
 Use \eqref{eq:bracket} and \eqref{eq:weights}. Put
 \[
  \beta(w)=\frac{1-w}{1+rw},\quad
@@ -65,7 +71,16 @@ asymptotically two thirds of all fives. At \(n=6m\) we have
 \(p_{k+1}\to1\) and \(w_{k+1}=1/2\), giving half instead.
 
 \subsection{A signed statistic}
-For a word \(s\) write \(C_i(s)=\#_i(s)\). Define the additive statistic
+It suffices to track two additive quantities on a prefix. One is
+the number of fives. We choose the other so that, together with the
+even counts, it gives both \(U\) and \(V\). For each quantity we
+need its value on complete rows and a bound on what remains when
+the prefix cuts a row in two.
+
+We need a count that makes sense even when a prefix ends partway
+through a row. For any finite word \(s\), write \(C_i(s)=\#_i(s)\)
+for the number of letters equal to \(i\) in \(s\). Define the additive
+statistic
 \[
  I(s)=\tfrac r2|s|-C_3(s)-C_5(s),\qquad I_n=I(W_n).
 \]
@@ -101,8 +116,11 @@ discard its last run if cut in two. At most five letters are lost.
 By \eqref{eq:H} and monotonicity of \(J(n,j)\) in \(j\), every row
 \(j\ge6\) has at most \(J(n,0)\) fives. For \(j<6\) it has at most
 \(F_{n+6}\), since joins do not delete fives and the stack has at
-least six levels. Both bounds are \(O(F_n)\). Iterating up to the leaf
-of length at most 26 and using \(r<1\) therefore gives
+least six levels. Both bounds are \(O(F_n)\) by \eqref{eq:fiveexact}
+and \eqref{eq:shift}. Since \(n^4=o(F_n)\), the identity for \(I\)
+gives \(\abs{I(s)}\le r\abs{I(v)}+C F_n\) with \(C\) independent
+of the row. The errors accumulated on the way to the leaf sum to
+at most \(C F_n/(1-r)\). The leaf has length at most 26, so
 \begin{equation}\label{eq:partialI}
  \abs{I(s)}+C_5(s)=O(F_n)
 \end{equation}
@@ -127,6 +145,12 @@ is bounded by an absolute constant times a power of \(r\), by
 
 \subsection{Passing from rows to positions}
 \begin{proof}[Proof of Theorem~\ref{thm:positions}]
+Split \(W_n\) repeatedly at the joins. For a fixed number of splits,
+we can compute the limiting share carried by each complete row.
+Only one row at that depth can contain the cut. We will use
+\eqref{eq:partialI} to make its contribution small by increasing
+the depth after taking the generation limit.
+
 Pass to a subsequence on which \(t\), the two weights \(p_i\), and
 the cut fraction converge. Use bars for limiting parameters.
 A left step from row \((n,j)\) leads to \((n-1,j)\), and a right

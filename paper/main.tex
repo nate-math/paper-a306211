@@ -41,22 +41,28 @@ Accompanying software under
 \begin{document}
 \raggedbottom
 \begin{abstract}
-Starting with a single \(1\), repeatedly append the list of lengths of
-all maximal constant runs of the word so far. We prove that exactly
-\(1,2,3,4,5\) occur, settling a conjecture of Peter Kagey.
-A finite set of rules for a stack of successive run transforms gives
-exact formulas for the length and the symbol counts. The length of
-generation \(n\) has order \(\phi^n n^{-\log_2\phi}\), where \(\phi\)
-is the golden ratio. The normalized lengths have an interval of limit
-points whose endpoints differ by a factor of \(\phi\).
-The frequency of \(5\) tends to zero, with Gaussian peaks in the counts
-at the same scales as the drops in normalized length. We determine the
-exponential growth rates between peaks, the distribution of positions
-within a generation and the limiting frequencies of finite words.
-For nondecreasing window lengths \(s=s(N)\), the empirical distribution
-on a prefix of length \(N\) approaches that of a coded Fibonacci word
-in total variation exactly when \(\log s=o(\sqrt{\log N})\).
-We give the transition profile and formalize the results in Lean 4.
+Start with \(1\). At each step append the lengths of all maximal
+constant runs of the current word, in order. We prove that precisely
+\(1,2,3,4,5\) occur in the resulting sequence, settling a conjecture
+of Peter Kagey. Each occurs infinitely often, but only \(1\) and \(3\)
+have positive limiting frequency.
+
+By iterating the run transform on each generation we obtain exact
+formulas for its length and all five letter counts. Generation \(n\)
+has length of order \(\phi^n n^{-\log_2\phi}\), where \(\phi\) is the
+golden ratio. After division by this scale the lengths have an interval
+of limit points whose endpoints differ by a factor of \(\phi\). The same
+array of binomial sums explains the drops in normalized length and
+the Gaussian peaks in the rescaled number of fives. We determine the
+growth rates between peaks and the distribution of positions of fives.
+
+For a block of length \(s\) chosen uniformly from the first \(N\)
+letters, we compare its distribution with that of the Fibonacci word
+coded by \(0\mapsto13,\ 1\mapsto11\). For nondecreasing \(s=s(N)\),
+the total variation distance tends to zero exactly when
+\(\log s=o(\sqrt{\log N})\). Near a peak we give the transition
+profile both for this distance and for the probability that the
+block contains a five. We formalize the results in Lean~4.
 \end{abstract}
 \maketitle
 
@@ -92,10 +98,15 @@ terms from the sixth onward are all \(-1\). The first \(5\) is easy
 to locate. Run 93 in \(W_{11}\) comprises five
 ones at positions 151 through 155. As \(|W_{11}|=162\), its length
 appears at position \(162+93=255\). Ruling out a six requires more
-information. Even a word having only runs of length one can give rise
-to a six two steps later, as \(R(R(\word{121212}))=\word{6}\).
-Our proof tracks the boundaries through a stack of successive transforms.
-One special position moves up the stack and determines all the last letters.
+information. A bound on the runs of the current word alone will not
+propagate through successive run transforms. For instance, every
+run of \(\word{121212}\) has length one, but applying \(R\) twice
+gives \(R(\word{111111})=\word6\).
+
+Our proof tracks the boundaries through a stack of successive
+transforms of \(W_n\). From generation 12 on, exactly one row of
+this stack ends in a four. Following that row until it reaches
+the top tells us when \(W_n\) itself ends in a four.
 
 \begin{theorem}\label{thm:end}
 Let \(e_n\) denote the last letter of \(W_n\) and put
@@ -118,37 +129,32 @@ Unless a base is displayed, logarithms are natural. Throughout, put
  \alpha=\log_2\phi,\qquad c=1+\phi^2,\qquad \sigma=\phi^{3/2}.
 \end{equation}
 
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{growth.pdf}
-\caption{The length drops and peaks of fives coincide.
-Panels (a) and (b) use integer counts for \(200\le n\le16384\).
-Dashed horizontal lines show the limiting extrema.
-Panel (c) compares two doubling cycles with the limiting exponent.
-Panel (d) shows three limiting distributions of positions of fives.}
-\label{fig:growth}
-\end{figure}
-
-\subsection*{Two statistics from one array}
-The stack also explains a marked difference in growth between the
-letters. Counts of twos and fours are polynomial up to a logarithm.
-The number of fives grows exponentially even though
-\(F_n/L_n\to0\). The key step is to correct counts of fives by a single
-bit in each sufficiently deep row. The resulting array obeys Pascal
-addition with a new interval of ones at each generation \(t_k-2\).
-Weighting the same array by Fibonacci numbers gives the length.
-After exponential rescaling, a single binomial mass function describes
-the peaks of \(F_n\), and its cumulative sums describe the drops of \(L_n\).
-
-Chaffin found that about \(6.1\%\) of the letters at generation 65
-were fives \cite{oeis}. Why so many for a letter of density zero?
-The centers of the peaks are \(c\,2^k+k+3\). For \(k=4\) this is
-\(64.89\) to two decimal places. The computation landed almost exactly
-at a peak. Our exact counts give
+\subsection*{Why were there so many fives in generation 65?}
+Chaffin found that about \(6.1\%\) of the letters in \(W_{65}\)
+were fives \cite{oeis}. Our exact counts give
 \(F_{65}=619\,483\,393\,941\) and \(L_{65}=10\,228\,800\,161\,220\).
+The proportion \(F_n/L_n\) tends to zero, even though
+\(F_n\) grows exponentially. The choice of generation helps explain
+the observation.
 
-Figure~\ref{fig:growth} shows what is lost by retaining only the growth
-order. The normalized lengths oscillate between limiting extremes
+To see why, count the fives in each row of the stack of run transforms.
+Adding a single correction bit to each count in the deeper rows gives
+an array governed by Pascal's rule. For each \(k\ge3\), a new
+interval of ones enters the array at generation \(t_k-2\), two
+steps before the last letter of the word is a four.
+Summing the resulting binomial coefficients gives the main term of
+\(F_n\). Weighting the same array by Fibonacci numbers gives the main
+term of \(L_n\).
+
+After rescaling, the count of fives follows a binomial mass function
+and the length follows its cumulative distribution. The centers of the
+resulting Gaussian peaks are \(c\,2^k+k+3\). For \(k=4\) the center
+is \(64.89\) to two decimal places. Chaffin's computation landed
+almost exactly at a peak.
+
+Figure~\ref{fig:growth} shows why the growth order alone misses
+these peaks. The normalized lengths \(n^\alpha L_n/\phi^n\)
+oscillate between limiting extremes
 \(3.533847\ldots\) and \(5.717884\ldots\).
 Near each drop the fives are distributed uniformly on the scale
 of the whole word. At other phases their limiting distribution can
@@ -157,20 +163,41 @@ asymptotically contains two thirds of its fives at \(n=4\cdot2^k\)
 and half at \(n=6\cdot2^k\). Even at the peaks, their frequency is
 only of order \(1/\sqrt n\).
 
-The local picture is different. Nearly every short window looks like
-part of a Fibonacci word coded by \(0\mapsto13,\ 1\mapsto11\).
-A random window first has a substantial chance of seeing a five
-near a peak when its \emph{logarithm} is of order \(\sqrt n\).
-The same two binomial tails give the probability of this event
-and the largest discrepancy over all events on windows.
+\suppressfloats[t]
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{growth.pdf}
+\caption{Each drop in normalized length in (a) occurs near a peak in
+the scaled frequency of fives in (b).
+Panels (a) and (b) use integer counts for \(200\le n\le16384\).
+Dashed horizontal lines show the limiting extrema.
+Panel (c) compares two doubling cycles with the limiting exponent.
+Panel (d) shows three limiting distributions of positions of fives.}
+\label{fig:growth}
+\end{figure}
 
-Sections~\ref{sec:counts}--\ref{sec:limits} derive the counts and their
-growth from the stack. Sections~\ref{sec:positions}--\ref{sec:cross}
-treat positions, window frequencies and their threshold.
-Section~\ref{sec:evenprefix} describes the even letters, including
-the position of the \(j\)-th four. The accompanying Lean project
-starts with lists of natural numbers and the run operation.
+\subsection*{What does a typical block look like?}
+Choose a starting position uniformly among the \(N-s+1\) positions
+where a block of \(s\) letters fits in the first \(N\) letters of \(W\).
+At a peak, the fives are spread uniformly on the scale of the whole
+generation. Yet a short block almost always misses them. In fact, for
+each fixed \(s\) the entire distribution of the block approaches that
+of a Fibonacci word coded by \(0\mapsto13,\ 1\mapsto11\).
 
+How far can \(s\) grow with \(N\) before the difference becomes visible?
+Near a peak, a block has an appreciable chance of containing a five
+once \(\log s\) is of order \(\sqrt{\log N}\). In this range the
+probability of seeing a five and the largest discrepancy over all
+events on blocks have the same asymptotic profile.
+
+Sections~\ref{sec:stack}--\ref{sec:limits} derive the counts and their
+growth. Section~\ref{sec:positions} locates the fives and gives the
+limiting frequencies of all five letters.
+Sections~\ref{sec:windows} and~\ref{sec:cross} study blocks of fixed and
+growing length. Section~\ref{sec:evenprefix} returns to the rarer even
+letters and locates the \(j\)-th four.
+
+\newpage
 \input{stack}
 \input{counts}
 \input{computation}

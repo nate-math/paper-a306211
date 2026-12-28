@@ -2,14 +2,23 @@
 
 Let \(\nd(y)=e^{-y^2/2}/\sqrt{2\pi}\) and
 \(\Phi(y)=\int_{-\infty}^y\nd(t)\,\dd t\) be the density and
-distribution function of the standard normal law. Each sufficiently
-large generation belongs to at least one of the intervals
+distribution function of the standard normal law. We shall see why
+the curves in Figure~\ref{fig:growth}(a) and (b) change together. The contribution of a scale \(m=2^k\) involves a binomial
+variable with \(b=n-a_k\) trials and success probability \(q=\phi^{-2}\).
+Its mean reaches the cutoff \(m\) when \(b=\phi^2m\), that is, at
+\(n=cm+k+3\). We measure distance from this center in units of
+\(\sigma\sqrt m\).
+
+Each sufficiently large generation belongs to at least one of the intervals
 \begin{equation}\label{eq:window}
  m=2^k,\qquad 2.7m\le n\le5.5m,\qquad
  y=\frac{n-cm-k-3}{\sigma\sqrt m}.
 \end{equation}
 We allow a small overlap, so the same scale can be used for
-any bounded number of consecutive generations.
+any bounded number of consecutive generations. In this range we
+divide both counts by \(\phi^{n-k}\). Since \(m^\alpha=\phi^k\),
+multiplying the resulting length by \((n/m)^\alpha\) gives the
+normalization in Figure~\ref{fig:growth}(a).
 
 \begin{theorem}\label{thm:profiles}
 Uniformly in \eqref{eq:window}, as \(k\to\infty\),
@@ -22,6 +31,11 @@ Uniformly in \eqref{eq:window}, as \(k\to\infty\),
 \end{theorem}
 
 \subsection{The binomial probabilities}
+For the first estimate in Theorem~\ref{thm:profiles} we need the
+probability of a single value. For the second we need a cumulative
+probability. We reduce both to the same scale and estimate the mass
+there. We can then sum the estimate over the number of trials to
+obtain the cumulative probability.
 For nonnegative \(b,m\) put
 \[
  p_b(u)=r^{b+u}\binom bu=\binom bu q^u r^{b-u},\qquad
@@ -41,7 +55,7 @@ The other statistic involves cumulative probabilities. We claim
        +O\bigl(r^n(J(n,0)+n^4)\bigr).
 \end{equation}
 Indeed in \eqref{eq:T}, the contribution to the sum at \(j=0\)
-from a scale \(i\), with \(M=2^i,\ b=n-a_i\), is
+from the scale \(M=2^i\), with \(b=n-a_i\), is
 \[
  \sum_{u=0}^M \binom bu
       \sum_{j=0}^{M+1-u}\fib_j
@@ -69,8 +83,10 @@ and \(b\ge m\) when \(k\ge8\). For \(i>k\) already present,
 \(b\le 2\cdot2^i\). Thus in \eqref{eq:smooth} all scales other
 than \(k\) give exponentially small contributions. In \eqref{eq:cdfL}
 replace \(A_b(2^i)\) by zero for \(i<k\) and by one for \(i>k\).
-The latter terms combine with \(\phi r^{K(n)}\) to give
-\(\sum_{i>k}r^i=\phi r^k\). All replacement errors remain
+Since \(1-r=r^2\), the leading term \(\phi r^{K(n)}\) equals
+\(\sum_{i>K(n)}r^i\). It supplies exactly the missing tail after
+the terms \(r^i\) with \(k<i\le K(n)\). Their combined contribution
+is \(\sum_{i>k}r^i=\phi r^k\). All replacement errors remain
 exponentially small after multiplication by \(\phi^k\le m\).
 With \(b=n-a_k\) we have reduced the problem to
 \begin{align}
@@ -82,7 +98,9 @@ for some \(\delta>0\). Here \(1.6m\le b\le4.5m\) and
 \(y=(b-\phi^2 m)/(\sigma\sqrt m)\).
 
 \subsection{A weighted local limit estimate}
-We give the error with a weight that permits direct summation in \(b\).
+We will sum errors as \(b\) varies over an interval of length
+comparable to \(m\). The weight \(1/(1+y_b^2)\) makes their sum
+comparable to a sum over just \(O(\sqrt m)\) central terms.
 \begin{lemma}\label{lem:local}
 Write \(y_b=(b-\phi^2m)/(\sigma\sqrt m)\). Uniformly for
 \(3/2\le b/m\le6\) and \(m\ge1\),

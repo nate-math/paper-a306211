@@ -1,7 +1,10 @@
 \section{Twos and fours in arbitrary prefixes}\label{sec:evenprefix}
 
-The rare even letters retain a trace of the doubling of the gaps in
-the sequence of last letters. Use \(P\) from \eqref{eq:osc} and
+We return to the counts of twos and fours in Corollary~\ref{cor:even}.
+A prefix may stop just after a complete generation or near the end
+of the next one. The new part contributes only to the error term for
+twos. For fours it can change the term of order \((\log N)^3\), so
+we keep its length \(B\) explicitly. Use \(P\) from \eqref{eq:osc} and
 \(L_{n-1}<N\le L_n\), and write
 \[
  h=\log_\phi N,\qquad \ell=\log_2 h,\qquad u=n-h-\ell,
@@ -40,9 +43,13 @@ For \(B\) sufficiently large we have
  |R(W_{t-1})|\le L_{t-1}<B\le L_t\le |R(W_{t+2})|.
 \]
 The last inequality follows from \(L_{i+1}\ge3L_i/2\) eventually.
-The words \(R(W_i)\) are nested for \(i\ge4\) by
-Theorem~\ref{thm:alphabet}. Thus the first \(B\) letters of \(R(W_a)\)
-contain between \(\Delta C_4(t-1)\) and \(\Delta C_4(t+2)\) fours.
+The words \(R(W_i)\) are nested for \(i\ge4\) by \eqref{eq:block}.
+Consequently the first \(B\) letters of \(R(W_a)\) contain all
+of \(R(W_{t-1})\) and form a prefix of \(R(W_{t+2})\), even if
+\(t+2>a\). Since \(R(W_i)\) is precisely the block appended to
+\(W_i\), it contains \(\Delta C_4(i)\) fours. This bounds the
+number in the new part between \(\Delta C_4(t-1)\) and
+\(\Delta C_4(t+2)\).
 Both counts are
 \[
  \frac{(\log_\phi B)^3}{12}

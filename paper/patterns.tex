@@ -1,9 +1,16 @@
 \section{Frequencies of finite words}\label{sec:windows}
+By Theorem~\ref{thm:sharp}, the probability that a letter chosen
+uniformly from the first \(N\) letters is a one or a three tends to one. The frequencies alone
+tell us little about their order. We now choose several consecutive
+letters and compare their joint distribution with that of a specific
+word on \(1,3\). Any block containing a five witnesses a difference
+between the two distributions.
 
 Let \(\xi\) be the Fibonacci word \seq{003849}, the fixed point
 beginning with \(0\) of the substitution
 \(\eta\colon 0\mapsto01,\ 1\mapsto0\).
 Code it by \(\pi\colon 0\mapsto13,\ 1\mapsto11\).
+A \emph{window} of length \(s\) is a block of \(s\) consecutive letters.
 Let \(\mu_s\) be the limiting distribution of length-\(s\) windows
 in \(\pi(\xi)\), whose existence we prove below. Write \(\nu_{N,s}\)
 for the distribution from the \(N-s+1\) overlapping windows in
@@ -24,13 +31,23 @@ Thus the distributions approach one another even for
 \(s=o(\sqrt{\log N})\).
 \end{theorem}
 
+We will count how often a window belongs to an arbitrary set \(A\)
+of words. We first compute the model probability of \(A\) and bound
+the error in counts on finite Fibonacci words. We then show how
+to obtain a row of the stack from the next row by a substitution
+and a controlled number of edits. Each edit affects some window
+starts. Summing their contributions gives the discrepancy for \(W\).
+
 \subsection{An exact formula for the model}
 Put \(G_i=\pi\eta^i(0)\). Then \(G_0=\word{13},\,G_1=\word{1311}\)
 and \(G_{i+2}=G_{i+1}G_i\). Let \(b\) be least with \(|G_b|\ge s\)
 and put \(T=G_b\). We have \(|T|\le2s\) and \(b=O(\log(2s))\).
-Fix \(A\) and write \(H_A(x)\) for the number of windows in \(A\)
-starting in \(x\) when we read \(xT\). There is one window per
-letter of \(x\). Set
+To count starts in a finite word \(x\), temporarily pad it on the
+right with \(T\). For a set \(A\) of length-\(s\) words, let \(H_A(x)\)
+count starts in \(x\) for which the window in \(xT\) belongs to \(A\).
+This convention gives one window per letter of \(x\). When
+\(|x|\ge s\), the last \(s-1\) starts use the padding and must be
+discarded to obtain the empirical distribution on \(x\). Set
 \begin{equation}\label{eq:mu}
  \mu_s(A)=\frac{H_A(G_{b+1})+rH_A(T)}{|G_{b+1}|+r|T|},
  \qquad D(x)=H_A(x)-|x|\mu_s(A).
@@ -74,6 +91,12 @@ additivity. In either case \(|D_i(z)|\le 2sf_i|z|\).
 For a word \(u\), pair consecutive letters from the beginning,
 ignoring a final singleton. Write \(z(u)\) for the binary word recording
 a \(0\) for each pair containing a mark and a \(1\) for \(\word{11}\).
+Thus \(z(u)\) remembers which pairs are marked. Decoding by \(\pi\)
+puts a three in the second position of every marked pair, regardless
+of the original mark and its position. We compare \(u\) with this
+decoding and compare the binary pair labels of successive rows
+using \(\eta\).
+
 Suppose \(u\) is a prefix of \(X_j\) with \(6\le j<d\).
 Drop a possible cut run, giving a prefix with run lengths \(v\)
 in \(X_{j+1}\). Marks in \(X_j\) are isolated and the run lengths
@@ -88,14 +111,22 @@ possibilities are
 \end{array}
 \]
 The first run decides between the first two columns and the last
-two throughout. A length five in place of three adds one unmarked
-pair. A terminal four, an unpaired run or a cut run costs \(O(1)\)
+two throughout. For example, the pair \(\word{31}\) in \(v\) has
+label \(0\). In \(u\) it produces the pairs \(11,1*\), with labels
+\(\word{10}\). With the opposite orientation, \(\word{13}\) has the
+same label \(0\) but produces \(*1,11\), with labels \(\word{01}\).
+In either orientation \(\word{11}\) in \(v\) has label \(1\) and
+produces a single marked pair, with label \(0\). Replacing a run of
+three ones by five ones adds just one unmarked pair. A terminal four, an unpaired run or a cut run costs \(O(1)\)
 edits. The alternative substitution
 \(\eta'(0)=10,\ \eta'(1)=0\) satisfies
 \(\eta(z)0=0\eta'(z)\), so changing orientation needs at most
-two edits of the binary word. Likewise the two codings with marked
-pairs \(\word{13}\) and \(\word{31}\) differ by moving a single one.
-Converting marks to threes costs at most \(2(C_5(n,j)+1)\) edits.
+two edits of the binary word. Likewise, moving the initial one of a word of pairs
+\(\word{13},\word{11}\) to its end converts those pairs into
+\(\word{31},\word{11}\) in the same order. Converting marks to
+threes in \(u\) costs at most \(2(C_5(n,j)+1)\) edits. Thus fives
+in row \(j\) affect the decoding of \(u\), while fives among the
+run lengths in row \(j+1\) affect the substitution.
 By \eqref{eq:H}, the resulting bounds in insertion and deletion
 distance are
 \begin{align*}
@@ -136,7 +167,10 @@ The event that the first letter of a window is a five has model
 probability zero. It accounts for at least \(F^*(N)-s+1\) valid starts,
 giving the lower bound in \eqref{eq:relative}.
 
-For a bound independent of \(b\), six steps of Pascal addition give
+For fixed \(s\) these bounds prove \eqref{eq:relative}. When \(s\)
+grows, the factor \(b+4\) in the upper bound costs us a factor of
+order \(\log s\). To remove it, we use decay in the row index \(j\).
+Six steps of Pascal addition give
 \[
  20J(n,j+3)\le J(n+6,j).
 \]

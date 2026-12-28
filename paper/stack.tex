@@ -1,8 +1,17 @@
 \section{A closed family of stacks}\label{sec:stack}
+To bound the letters of \(W_{n+1}\), we must control the run lengths
+of \(W_n\). To repeat the argument we also need the run lengths of
+the appended block \(R(W_n)\). We therefore keep several successive
+transforms of \(W_n\) as rows of a stack. The first row is the word
+we want. In the last row the word is short enough to write out in full.
+This lets us end the induction step without assuming anything about
+an infinite list of transforms.
 
 \subsection{The invariant}
-At generation \(n\ge12\) retain the rows \(X_j=R^j(W_n)\) for
-\(0\le j\le d\). Call every letter other than one a \emph{mark}.
+At generation \(n\ge12\) we retain \(d+1\) rows,
+\(X_j=R^j(W_n)\) for \(0\le j\le d\). We call \(d\) the depth.
+The row \(X_0\) is \(W_n\) itself. Call every letter other than
+one a \emph{mark}.
 All rows have length at least ten and use only letters from one to five.
 In rows \(j\ge2\) no two marks are adjacent. From \(j=4\) on, a four
 may occur only at the end and the only two allowed is the initial
@@ -33,9 +42,10 @@ prefixes and suffixes, with \(v\) any mark.
 \bottomrule
 \end{array}
 \]
-We describe the tag pattern and the final row by a state with
-at most two nonnegative integer parameters \(u,s\). In the table below the tag string has length \(d\), and the final
-row is displayed in full. We call its type \(A,B,C,D\) or \(E\).
+A state records the tags of the first \(d\) rows and the entire
+last row \(X_d\). Its tag can be read from the word itself.
+The states in the table have at most two nonnegative integer
+parameters \(u,s\). We call its type \(A,B,C,D\) or \(E\).
 The tags of the five final rows are, in order,
 \(\btag b,\btag a,\btag b,\btag c,\btag d\).
 \begin{equation}\label{eq:states}
@@ -69,6 +79,13 @@ then inserting \(w\) between the two pieces. We use
 Here \(\eps\) is empty, as is any omitted argument.
 The operation \(X(w)\) has an argument in parentheses to distinguish
 it from a row \(X_j\).
+
+At level zero we concatenate \(X_0\) and \(X_1\), so the join is
+\(P\) by definition. Applying \(R\) to the result gives \(Y_1\).
+If the two runs at the boundary merge, their combined length
+replaces two entries in \(X_1X_2\). Otherwise the join stays plain.
+We repeat this calculation at successive levels, keeping track of
+the few entries changed at the preceding boundary.
 
 The join is \(P\) at levels 0, 1 and 2. Indeed the first two
 boundaries have a two on the right and a different letter on the left.
@@ -108,8 +125,11 @@ the adjacent letters \(\ell,z\). Taking \(R(w')\) gives exactly the
 result of the next join on \(R(S),R(T)\), since the two exterior runs
 are undisturbed. For example, at an even level with join \(U(1)\) and
 tag \(\btag a\), we have \(S=\word{111}\) and \(T=\word{21}\) or
-\(\word{31}\). The joined piece is \(\word{11111}\). Thus \(T(5)\)
-replaces the pieces \(\word{3}\) and \(\word{11}\) by \(\word5\).
+\(\word{31}\). The join \(U(1)\) deletes the first letter of \(T\) and inserts a
+one, giving \(\word{11111}\). Its transform is \(\word5\).
+On the next level the old pieces are \(R(S)=\word3\) and
+\(R(T)=\word{11}\). Replacing these by \(\word5\) deletes one
+entry on the left and two on the right, exactly the join \(T(5)\).
 
 This test also checks the invariant. For \(j<d\) the original prefix
 on the left and suffix on the right survive since at most two letters
@@ -161,8 +181,11 @@ This gives the complete transition table
 \end{equation}
 The first \(d\) new tags are the old tags at \(1,\ldots,d\),
 including the tag of the old final word. For instance, in state \(A\)
-the final word has transform \(\word{313111}\). Appending
-\(\word{1113111}\) gives precisely the type \(B\) word. The six
+the final word has transform \(\word{313111}\). At depth \(d\)
+the join \(U(11)\) deletes the initial three of this transform and
+inserts \(\word{11}\). Thus the block appended to the final word
+is \(\word{11}\,\word{13111}=\word{1113111}\), giving the type \(B\)
+word. The six
 substitutions in \eqref{eq:transitions} also check all new row
 conditions at and beyond \(d\). This completes the induction.
 
@@ -186,7 +209,8 @@ From \(A(u,s)\) one reaches \(E(s+2u)\) in \(2u+4\) steps.
 The successor of \(E(s)\), of depth \(d=2s+8\), is \(A(s+2,0)\).
 The next return is therefore to \(E(2s+4)\) after \(d+1\) steps,
 with depth \(2d\). The first such state after generation 12 is \(E(0)\)
-at 16. Induction gives the claimed \(t_k\) and depth \(2^k\) there for
-\(k\ge3\). Reading the successive types gives the stated blocks.
+at 16. This is \(t_3\), with depth \(8\). A visit at \(t_k\) with
+depth \(2^k\) therefore gives another at
+\(t_k+2^k+1=t_{k+1}\) with depth \(2^{k+1}\). Reading the successive types gives the stated blocks.
 The first fifteen generations supply the remaining cases.
 \end{proof}

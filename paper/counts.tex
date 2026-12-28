@@ -5,6 +5,12 @@ Put \(\Delta f(n)=f(n+1)-f(n)\), \(E_i(n)=\ind{e_n=i}\) and
 including negative \(b\). In this section a row statistic with
 arguments \(n,j\) is taken on \(X_j\) at generation \(n\).
 
+The first three joins are plain, so taking three forward differences
+of a letter count takes us to row three. The next join can change
+that count. We first compute the corrections for twos and fours.
+They will also account for the low rows in the formulas for \(F_n\)
+and \(L_n\) in Theorem~\ref{thm:exact}.
+
 \subsection{Even letters}
 \begin{proposition}\label{prop:even}
 For \(n\ge3\) we have
@@ -67,7 +73,10 @@ Then
 Indeed \(s_{12}=10\), and \(s_n\) increases by one except at a
 transition to \(C\), when it stays constant. Such a transition lands
 two steps before a visit to \(E\), precisely at \(a_k\) for \(k\ge3\).
-At the birth of this new scale the depth is \(2^k-2\).
+For \(k\ge3\) we call \(2^k\) a \emph{scale} and \(a_k\) its
+\emph{birth}, the generation when that scale first contributes to
+the sum below. The depth at \(a_k\) is \(2^k-2\). Thus the active
+scales at generation \(n\) have indices \(3\le k\le K(n)\).
 
 For \(4\le j\le d\) define \(\beta(n,j)\) to be one exactly when
 the tag is \(\btag b\) and \(j\) is odd for types \(A,D\) or even for
@@ -195,6 +204,12 @@ The exact counts and lengths satisfy
 Consequently \(F_n=J(n,0)+O(n^5)\) and \(L_n=2T(n,0)+O(n^4)\).
 \end{theorem}
 \begin{proof}
+We compare \(F_n\) with \(J(n,0)\) and \(L_n\) with \(2T(n,0)\).
+In each case four forward differences bring the comparison down to
+the rows covered by Lemmas~\ref{lem:pascal} and~\ref{lem:fib}.
+Once the fourth differences agree, four consecutive values fix the
+sequence. We check the earlier generations separately.
+
 Take \(n\ge12\). At level four \(\beta(n,4)=E_3(n+4)\),
 as the five tag strings show. At level three we insert a five exactly
 when \(e_{n+3}=4\). Thus
@@ -219,7 +234,12 @@ Proposition~\ref{prop:even} give
  \Delta B(n,3)={}&1+E_3(n+4)-E_4(n+4)+E_4(n+5)\\
   &+E_3(n+2)+E_4(n+2)+2E_4(n+3).
 \end{align*}
-Eliminating the intervening rows gives
+Each of the three preceding rows contributes the same correction
+\(g(n)=2E_4(n+3)\). Substituting successively for those rows gives
+\[
+ \Delta^4 B(n,0)=\Delta B(n,3)+(\Delta+\Delta^2+\Delta^3)g(n).
+\]
+Expanding \(\Delta=S-1\) now gives
 \[
  \Delta^4 B(n,0)=1+(S^4+S^2)E_3+(S^2+3S^4-3S^5+2S^6)E_4
 \]

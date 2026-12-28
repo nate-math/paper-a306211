@@ -1,4 +1,10 @@
 \section{The range of growth rates}\label{sec:limits}
+For the length, the main term in Theorem~\ref{thm:profiles}
+stays bounded away from zero after rescaling. We can therefore read
+off the growth of \(L_n\) throughout a doubling cycle. For the fives,
+the Gaussian term becomes too small between peaks to determine even
+the exponential rate there.
+
 Write \(\Cl(u_n)\) for the set of subsequential limits of \(u_n\).
 
 \begin{theorem}\label{thm:length}
@@ -35,8 +41,12 @@ limits fill the open interval. The set of limits is closed.
 \end{proof}
 
 \subsection{Between consecutive peaks}
-The error in \eqref{eq:Fprofile} can exceed the main term by an
-exponential factor in a trough. Here we work with two scales. Write
+In a trough the error bound in \eqref{eq:Fprofile} can exceed the
+main term by an exponential factor. We return to the exact count
+and compare the contributions from the two neighboring peaks.
+Here we choose \(k\) so that \(n\) lies between the leading terms
+\(c\,2^k\) and \(c\,2^{k+1}\) of their centers. This choice may
+differ from the one in \eqref{eq:window}. Write
 \begin{equation}\label{eq:bracket}
  m=2^k,\qquad t=n/m,\qquad c\le t<2c,\qquad
  B_{n,i}=\sum_{j=0}^{2^i+1}\binom{n-a_i}{j}.
@@ -98,8 +108,10 @@ a factor at most \(n+1\) by the ratio of adjacent terms.
 
 In fact \eqref{eq:pair} and \eqref{eq:rate} hold on the wider interval
 \(3.5\le t\le7.5\). The selected scales are both present there for
-large \(k\). Every other scale has rate at most
-\(\max\{G(2),G(7)\}<G(6)\), using \(2^{11}<5^5\).
+large \(k\). For \(i<k\) we have \(n/2^i\ge2t\ge7\).
+For \(i>k+1\) we have \(n/2^i\le t/4<2\). By the monotonicity
+of \(G\) on either side of \(c\), every other active scale has
+rate at most \(\max\{G(2),G(7)\}<G(6)\), using \(2^{11}<5^5\).
 One of \(t,t/2\) belongs to \([3,6]\), where \(G\ge G(6)>0\).
 This uniform gap absorbs all polynomial factors in \eqref{eq:cost}
 and the error in \eqref{eq:fiveexact}. It also shows that \(F_n\)
@@ -120,6 +132,10 @@ For orientation, \(\lambda\simeq5.403497879\),
 \(e^{g_*}\simeq1.547424889\) and \(g_*/\log\phi\simeq0.907276515\).
 
 \subsection{The local growth ratio}
+An exponential rate alone cannot determine what fraction of the
+fives in \(W_n\) were already in its prefix \(W_{n-1}\). For that
+we need \(F_{n-1}/F_n\). We first compute the ratio for each of
+the two binomial sums, then combine them with their actual weights.
 For \(b,J\ge0\) let \(S(b,J)=\sum_{j=0}^J\binom bj\).
 Give \(X\) the distribution \(\Pr(X=j)=\binom bj/S(b,J)\) on
 \(0\le j\le J\), and put \(\mu=\mathbb EX\).

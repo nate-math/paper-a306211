@@ -40,6 +40,30 @@ then \(V_{N,s}\) and the total variation distance tend to
 when \(u=+\infty\).
 \end{corollary}
 
+\subsection*{One five on average}
+Consider the center of a peak. Take \(m=2^k\),
+\(n=\lf{cm+k+3}\) and \(N=L_n\), so that \(y\to0\).
+Choose the window length to be the reciprocal of the frequency of
+fives, rounded down,
+\[
+ s=\lf{N/F_n}.
+\]
+By Theorem~\ref{thm:sharp}, \(s\asymp\sqrt{\log N}\).
+A uniformly chosen window of this length contains one five on
+average in the limit. Indeed, each five contributes to \(s\)
+windows unless it lies within \(s-1\) letters of an end. Thus the
+expected number of fives is
+\[
+ \frac{sF_n+O(s^2)}{N-s+1}\longrightarrow1.
+\]
+Yet the probability of seeing even one five tends to zero.
+Here \(\log s=o(\sqrt{\log N})\), so Theorem~\ref{thm:cross}
+gives \(V_{N,s}\to\mathcal D(0,0)=0\). The few windows that meet
+a cluster of fives account for the mean. This is compatible with
+the uniform distribution in Theorem~\ref{thm:positions}, which
+measures positions on the scale of the entire generation.
+
+\subsection*{Counting windows in a finite generation}
 \begin{figure}[tbp]
 \centering
 \includegraphics[width=\linewidth]{crossover.pdf}
@@ -55,6 +79,11 @@ For example, in \(W_{937}\) windows of length \(47\) contain a five
 in \(27.24\%\) of cases, compared with \(36.71\%\) from
 \eqref{eq:cross}. At length \(4\,870\,847\), these figures are
 \(87.08\%\) and \(86.80\%\). These counts do not require expanding \(W_n\).
+
+For the finite curves we count the starts that avoid all fives.
+The gaps between consecutive fives suffice for this calculation
+once we also include the two end gaps. The proof of the limiting
+profile below instead estimates whole rows of the stack.
 
 \begin{proposition}\label{prop:gaps}
 Let \(g_i\) be the lengths of the gaps free of fives in \(W_n\),
@@ -83,6 +112,15 @@ by \eqref{eq:height}, giving the bounds.
 \end{proof}
 
 \subsection{Cutting the tree of rows}
+To prove Theorem~\ref{thm:cross} we need two bounds. An upper bound
+on the discrepancy must hold for every event on windows. For the
+lower bound it suffices to show that few windows avoid fives, since
+the model avoids them with probability one. We split the word into
+rows until we can obtain one of two useful descriptions of a row.
+On one part of the boundary its windows follow the Fibonacci model
+up to a small error. On another part it contains a five and is short
+enough for that five to affect nearby windows.
+
 Write \(X_j(a)=R^j(W_a)\), and abbreviate
 \[
  v=a_k=m+k+3,\qquad b=m+1,\qquad
@@ -90,9 +128,12 @@ Write \(X_j(a)=R^j(W_a)\), and abbreviate
 \]
 Each descent from \((a,j)\) produces a left child \((a-1,j)\)
 and a right child \((a-1,j+1)\), with a bounded edit at the join.
-After multiplication by \(\omega\), additive statistics obey a
-weighted average with weights \(r,q\). Thus we can follow a path
-by choosing left or right with these probabilities.
+The ratio of \(\omega(a,j)\) to the weight of the left child is
+\(\phi^{-1}=r\). For the right child the ratio is \(\phi^{-2}=q\).
+Thus a scaled additive statistic is the weighted average of its two
+scaled child values, up to the scaled cost of the edit. Since
+\(r+q=1\), we may follow a path by choosing left or right with these
+probabilities.
 
 For an integer \(8\le t\le m/2\) start in the region
 \[
@@ -100,11 +141,13 @@ For an integer \(8\le t\le m/2\) start in the region
 \]
 Stop on either side \(a=v\) or \(j=b\), or, in the interior,
 on reaching the two diagonals \(a-j=k+t,k+t+1\).
-All rows used here are retained, since \(K(a)\le k+2\)
+A left step decreases \(a-j\) by one and a right step by two.
+Stopping on both diagonals prevents a path from jumping past the
+lower boundary. All rows used here are retained, since \(K(a)\le k+2\)
 and \eqref{eq:height} gives depth at least \(a-k-7\).
 
 The two sides have very few fives, except on two outer parts
-specified below. On \(a=v,\ j\ge m/2+2\), only scale \(k\)
+specified below. On \(a=v,\ j\ge m/2+2\), only the scale \(2^k\)
 can contribute to \eqref{eq:J}, with \(J(v,j+i)=1\) up to
 \(j+i=b\) and zero beyond. On \(j=b,\ a<a_{k+1}\) the same holds
 only at \(i=0\). Hence by \eqref{eq:T}, respectively,
@@ -119,8 +162,11 @@ deep-row edit estimate of Section~\ref{sec:windows}, since
 \(J(a,j+i)\le1\).
 
 On the interior diagonals the situation is different.
-There \(j\ge6\) for large \(k\). The first two terms from scale
-\(k\) give \(J(a,j)\ge2\), hence at least one five by \eqref{eq:H}.
+There \(j\ge6\) for large \(k\). Since \(a>v=a_k\) and
+\(j<b=m+1\), the contribution of the scale \(2^k\) to \(J(a,j)\)
+includes both \(\binom{a-v}{0}\) and \(\binom{a-v}{1}\).
+Thus \(J(a,j)\ge2\). The correction bit can remove at most one
+from this count, leaving at least one five by \eqref{eq:H}.
 Also every retained row satisfies
 \begin{equation}\label{eq:rough}
  |X_j(a)|+18\le1000\phi^{a-j}.
@@ -131,10 +177,13 @@ If a split is unavailable, the row is at most two levels above
 the leaf by the depth transitions. Its length is at most
 \(26\cdot5^2\), since each run has length at most five.
 
-\subsection{Two exit probabilities}
+\subsection{The contributions from the two sides}
 Recall the binomial distribution function \(A_d(l)\) of
 Section~\ref{sec:profiles}. Set \(A_d(l)=0\) for \(l<0\).
-For the starting point \((a,j)\) put
+We need two quantities at a starting point \((a,j)\).
+The first weights each probability of reaching a side by the scaled
+row length there. The second bounds the probability of reaching the
+exceptional parts of the sides. Put
 \begin{align*}
  P_t(a,j)&=\frac2{\sqrt5}\left\{
  \tau A_{a-v}(m+3-t-j)+
@@ -214,13 +263,20 @@ The two normal coordinates in \(P_t\) are
  \frac{a-b-k-t-\tau(m-j)}{\sigma\sqrt{m-j}}
     =y-\frac{z_0}{\sigma}+o(1).
 \]
-These estimates use only \(y=o(\sqrt m)\). Apply the uniform CDF
+Indeed, relative to \(n-cm-k-3\), the first numerator changes
+by \(\tau t+O_l(1)\) because the cutoff decreases by \(t+O_l(1)\).
+The second changes by \(-t+O_l(1)\) because the number of trials
+decreases instead. Each denominator is \(\sigma\sqrt m\) times
+\(1+O_l(m^{-1/2})\). The resulting error in the term involving \(y\)
+tends to zero since \(y=o(\sqrt m)\). Apply the uniform CDF
 estimate of Section~\ref{sec:profiles}. Also
 \(|X|/L_n\to r^{l+j}\) by Section~\ref{sec:positions}, so
 \(\omega(a,j)|X|=2(\tau-\Phi(y))/\sqrt5+o(1)\).
 Thus \(P_t(a,j)/(\omega(a,j)|X|)=1-\mathcal D(y,z_0)+o(1)\).
-Putting \(D_0=\mathcal D(y,z_0)\) gives, for every event \(A\)
-and for the particular event \(A_0\) of avoiding fives,
+Put \(D_0=\mathcal D(y,z_0)\). The upper comparison
+\eqref{eq:cutU} controls the discrepancy for every event \(A\).
+For the single event \(A_0\) of avoiding fives, use
+\(H_{A_0}(X)\le Z_d(X)+s\) with \eqref{eq:cutL}. We obtain
 \[
  |H_A(X)-|X|\mu_s(A)|\le D_0|X|+o(L_n),\qquad
  H_{A_0}(X)\le(1-D_0)|X|+o(L_n).
@@ -233,7 +289,12 @@ edits, at a cost \(O_l(s)=o(L_n)\) for either estimate.
 The remaining block has length at most \((r^l+o(1))L_n\).
 Let \(l\to\infty\) after \(n\to\infty\). Since \(N\ge L_n/2\),
 discarding the padded starts and normalizing by \(N-s+1\)
-gives \(\TV\le D_0+o(1)\) and \(V_{N,s}\ge D_0-o(1)\).
+gives an upper bound on the discrepancy for all events and a lower
+bound on the probability of seeing a five. Since the model contains
+no five, these bounds give
+\[
+ D_0-o(1)\le V_{N,s}\le\TV(\nu_{N,s},\mu_s)\le D_0+o(1).
+\]
 Finally \(\mathcal D\) is uniformly Lipschitz in \(z\)
 by \(\Phi'\le1\) and \(\tau-\Phi\ge\phi\).
 This proves uniformity by subsequence extraction. The stated
@@ -241,11 +302,20 @@ properties of the curve follow directly from \eqref{eq:cross}.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:threshold}]
+We use two monotonicity properties. The first concerns a single
+prefix and holds for any choice of the function \(s(N)\). The second,
+the hypothesis on \(s(N)\) itself, lets us pass to a later prefix
+near a peak in the proof of necessity.
+
 For fixed \(N\), \(V_{N,s}\) is nondecreasing in \(s\).
-If any length-\((s+1)\) windows avoid fives, then their starts
-and the successor of the last such start all work at length \(s\).
-Thus the avoiding count falls by at least one while the total
-number of starts falls by one.
+To see this, take \(s<N\) and let \(a\) of the \(N-s\) windows
+of length \(s+1\) avoid fives. If \(a=0\), every longer window
+already contains a five. Otherwise all \(a\) starts work at length
+\(s\), as does the successor of the last such start. Hence
+\[
+ 1-V_{N,s}\ \ge\ \frac{a+1}{N-s+1}\ \ge\
+ \frac{a}{N-s}=1-V_{N,s+1}.
+\]
 
 Write \(h=\log_\phi N\). Since \(h\asymp m\), sufficiency follows
 from \(\mathcal D(y,0)=0\) and the Lipschitz bound.
