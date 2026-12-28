@@ -1,5 +1,9 @@
 PUBLISH ?= math-publish
-.PHONY: all paper verify hexagon arxiv release plan clean
+PYTHON ?= python3
+export LEAN_NUM_THREADS ?= 2
+export MATHLIB_NO_CACHE_ON_UPDATE ?= 1
+
+.PHONY: all paper verify replay compare figures hexagon arxiv release plan clean
 
 all: paper verify
 
@@ -8,12 +12,24 @@ paper hexagon:
 
 verify:
 	$(PUBLISH) verify
+	$(PYTHON) verification/verify.py --check-report
+
+replay:
+	$(PYTHON) verification/verify.py --replay
+
+compare:
+	cd lean && lake build Paper.Counter
+	cd lean && lake env lean --run Histograms.lean 1 16384 | $(PYTHON) ../verification/compare.py 16384
+
+figures:
+	uv run --no-project --python 3.13 --with matplotlib==3.11.2 python paper/anc/plots.py
 
 arxiv:
 	$(PUBLISH) build arxiv
 
 release:
 	$(PUBLISH) release
+	$(PYTHON) verification/bundle.py
 
 plan:
 	$(PUBLISH) hexagon plan

@@ -1,69 +1,94 @@
-# Paper A306211
+# Growth and frequencies of the five symbols in OEIS A306211
 
-Nathan M. Nichols
+Nathan M. Nichols · Manuscript and Lean 4 proofs
 
-Replace the example with a precise statement of the result, its hypotheses
-and the limits of the verification. Add a link to each public version in
-[the changelog](CHANGELOG.md). Update `CITATION.cff` with the final contributor
-list and a publication citation.
+Start with $W_1=1$. Append the list of lengths of all maximal constant
+runs of $W_n$ to form $W_{n+1}$. Does a 6 ever appear?
+[The paper](paper/main.tex) proves that the letters of
+[OEIS A306211](https://oeis.org/A306211) are exactly 1 through 5.
+They first occur at positions 1, 3, 37, 60 and 255, and each occurs
+infinitely often. The [alphabet proof](lean/Paper/Stack.lean) uses only
+Lean and its standard library.
 
-## Write and verify the paper
+## Results
 
-Edit [the manuscript](paper/main.tex) and [references](paper/references.tex)
-directly. Keep [publication.toml](publication.toml) in sync with the source
-files and claim list. If you change the title, also update the manuscript,
-this README and `CITATION.cff`.
+* With $\phi=(1+\sqrt5)/2$ and $\alpha=\log_2\phi$, the length has order
+  $\phi^n/n^\alpha$. The limit points of $n^\alpha |W_n|/\phi^n$ form
+  the interval $[A,\phi A]$ with $A=2\phi(1+\phi^2)^\alpha/\sqrt5$.
+* At generation 65 the exact number of fives is 619,483,393,941,
+  about 6.06% of the word. That generation lies near a peak. The five
+  limiting frequencies are $(1-1/(2\phi),0,1/(2\phi),0,0)$.
+  For the number $F_n$ of fives, the limit points of $F_n^{1/n}$
+  fill an interval from about 1.547425 to $\phi$.
+* The positions of fives have a uniform limiting distribution near
+  the peaks. At other phases the limiting distribution can be singular
+  with full support. The paper also gives prefix expansions for the
+  even symbols and the asymptotic position of the $j$-th four.
+* The overlapping windows have the same limiting frequencies as the
+  Fibonacci word coded by $0\mapsto13$, $1\mapsto11$. For nondecreasing
+  lengths $1\le s(N)\le N$, convergence in total variation holds
+  exactly when $\log s=o(\sqrt{\log N})$. Theorem 8.1 gives the
+  transition profile. Corollary 8.2 includes a counterexample without
+  monotonicity.
 
-Use `make paper` to compile the declared sources. For a quick TeX-only build,
-run `(cd paper && latexmk -pdf -outdir=../build main.tex)`.
+## Start here
 
-For each `[[claim]]`, describe the result and the precise scope of the proof.
-Use `prose` for a written argument or `computational` for an experiment.
-Document computations in [the reproduction notes](verification/README.md).
-If all results fall into these categories, remove the sample declaration
-and leave [lean/Paper.lean](lean/Paper.lean) empty. Verification skips Lean.
+Use Python 3.11 or later, [elan](https://github.com/leanprover/elan)
+and git. The [Lean project](lean/Paper.lean) pins Lean 4.36.0 and
+mathlib. For the full build and declaration audit, from the repository
+root run
 
-For `checked` or `conditional` results, list the qualified Lean names in
-`declarations`. Add `assumptions` for any conditional result. Install elan,
-keep the toolchain and Lake manifest pinned, and run `(cd lean && lake build)`
-to check Lean independently. The included example uses only Std. Inspect
-the types and axioms reported by `make verify` against the manuscript.
+```sh
+python3 verification/verify.py --cache
+(cd lean && lake env lean --run Histograms.lean 65 65)
+```
 
-For a generated manuscript, add the generator and its consistency check to
-the Makefile. For example, a paper using `lean-to-latex-html` can generate
-`paper/main.tex` from an annotated Lean source. Review and commit generated
-sources before running a release. The packaging commands use the files
-listed in `publication.toml`.
+The executable [counter](lean/Paper/Counter.lean) prints the generation,
+length and symbol counts. The theorem `RunAppend.Streaming.histogram_correct`
+relates this implementation to the original word recursion for every
+generation. The independent [Python programs](paper/anc/) reproduce
+the figures and compare with exact run transforms on a shared tree.
 
-## Prepare a release
+[Verification and reproduction](verification/README.md) maps the paper
+to Lean files, describes the check on axiom dependencies and lists the
+commands for recomputing the figures. [The claim list](publication.toml)
+separates formal results, written cost estimates and numerical illustrations.
+The Lean check covers the stated formal propositions. It takes mathematical
+review to check that the prose expresses them correctly.
 
-Install [math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9)
-and pdfLaTeX. Run `make` to build the paper and check the declared claims.
-Review the source list when adding sections, figures or bibliography inputs.
+## Build and deposit
 
-| Command | Local output |
+A quick print build needs pdfLaTeX and latexmk.
+
+```sh
+mkdir -p build
+(cd paper && latexmk -pdf -outdir=../build main.tex)
+```
+
+For packaged releases install
+[math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9).
+Use `make release` at a clean commit. The standard packages and the
+supplemental Lean packages have separate fingerprints.
+
+| File under `build/` | Contents |
 | --- | --- |
-| `make verify` | `build/coverage.json` |
-| `make arxiv` | `build/arxiv.zip` |
-| `make hexagon` | `build/hexagon.zip` |
-| `make release` | Both archives and `build/release.json` at a clean commit |
-| `make plan` | Local Hexagon metadata and fingerprint after reviewing declarations |
+| `main.pdf` | Print manuscript |
+| `arxiv.zip` | TeX sources and two vector figures |
+| `hexagon.zip` | Standard package with the Python scripts |
+| `hexagon-lean.zip` | Complete source package with the Lean project, verifier and checked statements under `anc/` |
+| `lean.zip` | Standalone Lean project, verifier and checked statements |
+| `coverage.json`, `lean-audit.txt` | Claim inventory and Lean output |
+| `release.json`, `bundles.json` | Commit and SHA-256 digests |
 
-## Submit or revise
+The pinned publisher does not yet include Lean sources in its list of
+ancillary extensions. [The bundler](verification/bundle.py) adds them to
+a separate ZIP from the same clean commit. To include the proofs in
+a Hexagon source upload, select `hexagon-lean.zip`. The stock
+`math-publish hexagon plan` targets `hexagon.zip`, which omits them.
 
-Review [the deposit terms](https://hexagonmath.org/about). Describe the
-contributions in [provenance](provenance/README.md) and complete the text
-origin, human understanding, rights, citations and license fields for
-this version. Use the paper or per-version comments for a GitHub link to
-a specific public proof commit. A link to a private checkout will not
-help a reader. Record the commit containing the proof before linking it
-from the final manuscript.
-
-After local review, follow the [authenticated steps](https://github.com/nate-math/math-publish#hexagon)
-from a trusted checkout. Use `math-publish hexagon preview` for a new work
-and `math-publish hexagon revise` for a later version. Inspect the remote
-preview and declarations with `math-publish hexagon review`. Only the
-separate `submit` command sends a draft for moderation. Keep submission
-credentials and private receipts out of Git. Tag the submitted commit
-once the public version is known and record the correspondence in
-`CHANGELOG.md`.
+This is a draft. The contributor must review the mathematics, sources,
+[tool contributions](provenance/README.md), rights and
+[deposit terms](https://hexagonmath.org/about), select the license,
+text origin and human understanding fields, and complete the declarations
+in `publication.toml`. Record any published version and proof commit in
+[the version history](CHANGELOG.md).

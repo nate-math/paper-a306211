@@ -69,7 +69,14 @@ jobs:
           tar -xzf elan.tar.gz
           ./elan-init -y --default-toolchain none --no-modify-path
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: Build the Lean project
+      - name: Fetch the pinned mathlib revision with a shallow checkout
         working-directory: lean
         run: |
-          lake build
+          rev=$(python3 -c 'import json; print(next(p["rev"] for p in json.load(open("lake-manifest.json"))["packages"] if p["name"] == "mathlib"))')
+          mathlib=.lake/packages/mathlib
+          git init -q "$mathlib"
+          git -C "$mathlib" remote add origin https://github.com/leanprover-community/mathlib4
+          git -C "$mathlib" fetch --depth=1 origin "$rev"
+          git -C "$mathlib" checkout -q --detach "$rev"
+      - name: Cache imported modules, compile the proofs and audit the declared results
+        run: uv run --no-project --python 3.12 python verification/verify.py --cache
