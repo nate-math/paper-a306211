@@ -3,7 +3,7 @@ PYTHON ?= python3
 export LEAN_NUM_THREADS ?= 2
 export MATHLIB_NO_CACHE_ON_UPDATE ?= 1
 
-.PHONY: all paper verify replay compare windows figures hexagon arxiv release review plan clean
+.PHONY: all paper verify replay compare windows figures hexagon arxiv release review plan palomar clean
 
 all: paper verify
 
@@ -37,6 +37,9 @@ release:
 
 review:
 	$(PYTHON) verification/review.py
+
+palomar:
+	$(PUBLISH) palomar check
 
 plan:
 	$(PUBLISH) hexagon plan

@@ -1,8 +1,8 @@
 # Contributions and review
 
-Nathan M. Nichols is the contributor named in the project template.
-The manuscript is a draft for the contributor to review. It makes no
-claim about the extent of completed human checking.
+Nathan M. Nichols is the contributor to [Hexagon 2612.10019v1](https://hexagonmath.org/abs/2612.10019v1).
+The publication record gives the disclosure for that version. The Palomar
+comparison has its own scope and review notes in [formalization.yaml](../lean/formalization.yaml).
 
 ## Mathematical sources
 
@@ -25,7 +25,7 @@ claim about the extent of completed human checking.
 
 OpenAI Codex assisted with the research, including the mathematical
 arguments and derivation of the growing-window threshold. It wrote the
-current TeX draft, extended and checked the Lean proofs, prepared the
+TeX manuscript, extended and checked the Lean proofs, prepared the
 reproducible calculations and figures, and ran the checks. The earlier
 project also used Codex. Lean and mathlib check the formal statements.
 Python computes the plots and independent numerical comparisons.
@@ -42,7 +42,7 @@ The arithmetic cost interpretation, plots, reported percentages in
 Section 8, historical attribution and correspondence between mathematical
 prose and Lean require separate review.
 
-Before a public deposit the contributor should confirm the byline and
+Before a new deposit the contributor should confirm the byline and
 rights, review the mathematics and references, and complete the
 version-specific license, authorship, human understanding and confirmation
 fields in `publication.toml`. A successful build records no such decision.

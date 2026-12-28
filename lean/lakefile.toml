@@ -14,3 +14,9 @@ name = "Paper"
 [[lean_exe]]
 name = "windowCounts"
 root = "Windows"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

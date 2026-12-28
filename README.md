@@ -1,6 +1,6 @@
 # Growth and frequencies of the five symbols in OEIS A306211
 
-Nathan M. Nichols · Manuscript and Lean 4 proofs
+Nathan M. Nichols · [Hexagon 2612.10019v1](https://hexagonmath.org/abs/2612.10019v1) · Lean 4 proofs
 
 Start with $W_1=1$. Append the list of lengths of all maximal constant
 runs of $W_n$ to form $W_{n+1}$. Does a 6 ever appear?
@@ -67,6 +67,45 @@ abstract or manuscript alone skip Lean.
 To run Lean on any branch, select **Actions → Check publications → Run workflow**
 and choose the branch.
 
+## Palomar
+
+The [statement file](lean/Challenge.lean) imports only Mathlib.
+[Solution.lean](lean/Solution.lean) imports the original proofs. Comparator
+checks [16 declarations](lean/comparator.json) against the statements.
+
+| Paper | Scope of the comparison |
+| --- | --- |
+| Theorems 1.1 and 1.2 | Alphabet, recurrence, first positions, joins and generation endings |
+| Theorem 5.1 | Growth bounds, the full interval of limit points and the length ratio |
+| Theorem 6.3 | The five ordinary limiting frequencies on arbitrary prefixes |
+| Section 7 | Existence of a sufficiently long block and the coded Fibonacci limit law |
+| Corollary 8.2 | Sufficiency for arbitrary schedules and equivalence for nondecreasing ones |
+
+The deliberate `sorry` placeholders in the statement file specify the
+obligations. The two comparison modules are excluded from all release
+archives. The original proof modules remain in the Lean packages.
+
+With the [pinned math-publish version](#build-and-deposit) installed, run
+`make palomar` at a clean commit for the GitHub URL, exact SHA and paths.
+Use `math-publish palomar check --compare` to run Lake Comparator as well
+on a host that supports Bubblewrap. Both commands leave submission to you.
+
+Review [formalization.yaml](lean/formalization.yaml), especially the source
+credit, automation and scope. Once the chosen commit is public, use the
+[Palomar form](https://submit.palomar-registry.org/) with the following paths.
+
+| Field | Value |
+| --- | --- |
+| Project directory | `lean` |
+| Comparator configuration | `lean/comparator.json` |
+| Formalization metadata | `lean/formalization.yaml` |
+
+Keep the private status link. After verification and review, registration
+is a separate decision. Once registered, use the versioned Palomar entry
+URL for the formalization link on [Hexagon](https://hexagonmath.org/abs/2612.10019).
+Also record it in `hexagon.formalizations` and the proof commit in
+[the version history](CHANGELOG.md).
+
 ## Build and deposit
 
 A quick print build needs pdfLaTeX and latexmk.
@@ -77,7 +116,7 @@ mkdir -p build
 ```
 
 For packaged releases install
-[math-publish](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7).
+[math-publish](https://github.com/nate-math/math-publish/tree/c11721f3e5615033cdbfda66a9740bd6b7a251d7).
 Use `make release` at a clean commit. The standard packages and the
 supplemental Lean packages have separate fingerprints.
 
@@ -98,7 +137,7 @@ against the release commit. It adds the verifier and checked statements
 to `hexagon-lean.zip` and also produces a standalone `lean.zip`.
 The stock `math-publish hexagon plan` targets `hexagon.zip`.
 
-This is a draft. The contributor must review the mathematics, sources,
+Before a new deposit, the contributor should review the mathematics, sources,
 [tool contributions](provenance/README.md), rights and
 [deposit terms](https://hexagonmath.org/about), confirm the license,
 text origin and human understanding fields, and complete the declarations
@@ -107,9 +146,9 @@ in `publication.toml`. Record any published version and proof commit in
 
 ## Licensing
 
-[LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
+[NOTICE.md](NOTICE.md) covers the manuscript, LaTeX sources, original
 figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
-scripts and build tooling use [Apache 2.0](LICENSES/Apache-2.0.txt).
+scripts and build tooling use [Apache 2.0](LICENSE).
 Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
 for citation details.
 

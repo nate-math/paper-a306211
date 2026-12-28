@@ -1,0 +1,197 @@
+version: v0.4
+
+project:
+  name: Growth and frequencies of the five symbols in OEIS A306211
+  description: >-
+    Begin with the word 1. At each step append the lengths of the maximal
+    constant runs in order. We prove that precisely the letters 1 through 5
+    occur infinitely often, that no other letter occurs, and that only 1 and
+    3 have positive limiting frequency. We describe the last letters and
+    the oscillation in generation lengths. A uniformly sampled block in a
+    prefix approaches the coded Fibonacci law at a sharp threshold for
+    nondecreasing block lengths.
+  authors: ["Nathan M. Nichols"]
+  responsible_maintainers: ["Nathan M. Nichols"]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.CO]
+  msc2020: ["68R15", "05A16"]
+
+sources:
+  - title: Growth and frequencies of the five symbols in OEIS A306211
+    authors: ["Nathan M. Nichols"]
+    id: "hexagon:2612.10019v1"
+    location: https://hexagonmath.org/abs/2612.10019v1
+    type: preprint
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The author developed the manuscript and the Lean proofs together.
+      The published source archive contains the proof modules under anc/lean/Paper.
+  - title: "OEIS A306211"
+    id: https://oeis.org/A306211
+    type: sequence entry
+    contributors:
+      - name: A. D. Skovgaard
+        role: sequence contributor
+      - name: Peter Kagey
+        role: proposer of the upper bound of five
+    relationship: background
+    note: The entry supplies the sequence and conjecture. The proofs use the run recursion directly.
+  - title: Last term in each generation of A306211
+    authors: ["B. Chaffin"]
+    id: https://oeis.org/A306333
+    type: sequence entry
+    relationship: background
+    note: Theorem 1.2 explains the observed gaps between final fours.
+
+related_formalizations:
+  - id: "nate-math/proj-oeis@6870efa80275d69b3c1c4cc7668a0aeb5ec98495:research/A306211.lean"
+    relationship: adapts
+    note: >-
+      Paper/Stack.lean adapts the author's earlier run-stack proof.
+      The submitted project contains all of the proofs and needs no checkout
+      of the earlier research repository.
+
+status:
+  scope: >-
+    Comparator checks 16 declarations covering Theorems 1.1 and 1.2, selected
+    growth results of Theorem 5.1, the limiting densities of Theorem 6.3,
+    two facts about the Fibonacci model in Section 7 and Corollary 8.2's
+    convergence criterion. The other results, including the transition profile,
+    numerical enclosures, plots and cost estimates, are outside this comparison.
+    See publication.toml for the wider inventory.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: RunAppend.term_bound
+      file: Paper/Stack.lean
+      comparator_config: comparator.json
+    - declaration: RunAppend.four_iff
+      file: Paper/Stack.lean
+      comparator_config: comparator.json
+    - declaration: RunAppend.length_spectrum
+      file: Paper/Limits.lean
+      comparator_config: comparator.json
+    - declaration: RunAppend.densities
+      file: Paper/Frequencies.lean
+      comparator_config: comparator.json
+    - declaration: RunAppend.window_threshold
+      file: Paper/Threshold.lean
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex assisted with the mathematical research, including the growing-window
+        criterion, wrote the manuscript and Lean development, and prepared and ran
+        the computations. It also prepared the independent comparison statements.
+  notes: >-
+    The earlier research project also used Codex. The verification uses Lean 4.36.0
+    and Mathlib. Python generates illustrations and provides numerical cross-checks.
+    See provenance/README.md for the history.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Codex compared the selected statements with the paper and checked the
+    declaration inventory and its axiom dependencies. This status makes no
+    claim of independent human review of the formalization.
+
+fidelity:
+  divergences: >-
+    Positions and generations start at one. The empty generation and the
+    value at position zero are auxiliary conventions. The Fibonacci code
+    uses true for 0 and false for 1, giving tiles 13 and 11. Windows include
+    all overlapping starts where the full block fits. The width must lie
+    between 1 and N for all sufficiently large N. Only the converse requires
+    monotonicity. Logarithms in the width ratio use base φ, which changes
+    the ratio by a constant factor and preserves convergence to zero.
+
+alignment:
+  namespace: RunAppend
+  statements:
+    - source: Theorem 1.1
+      lean: RunAppend.limit_value
+      module: Paper.Stack
+      status: proved
+      note: Each positive position agrees with every generation that reaches it.
+    - source: Theorem 1.1
+      lean: RunAppend.term_bound
+      module: Paper.Stack
+      status: proved
+      note: Every term lies between 1 and 5 inclusive, as conjectured by Kagey.
+    - source: Theorem 1.1
+      lean: RunAppend.infinitely_often_iff
+      module: Paper.Stack
+      status: proved
+      note: A natural number occurs arbitrarily far out exactly when it belongs to the five-letter alphabet.
+    - source: Theorem 1.1
+      lean: RunAppend.first_occurrences
+      module: Paper.Opening
+      status: proved
+      note: In increasing letter order the first positions are 1, 3, 37, 60 and 255.
+    - source: Theorem 1.1
+      lean: RunAppend.no_merge
+      module: Paper.Stack
+      status: proved
+      note: For n ≥ 4 the last letter of the generation and the first appended run length differ.
+    - source: Theorem 1.2
+      lean: RunAppend.early_endings
+      module: Paper.Opening
+      status: proved
+      note: The first ten final letters are 1, 1, 2, 1, 1, 1, 1, 3, 1, 1.
+    - source: Theorem 1.2
+      lean: RunAppend.four_iff
+      module: Paper.Stack
+      status: proved
+      note: The last letter is 4 exactly at generations 2^k + k + 5 with k ≥ 2.
+    - source: Theorem 1.2
+      lean: RunAppend.ending_block
+      module: Paper.Stack
+      status: proved
+      note: At offsets 1 through 2^k after each such four, the positive even offsets strictly below 2^k give 3. All remaining positive offsets give 1.
+    - source: Theorem 5.1
+      lean: RunAppend.growth_bounds
+      module: Paper.Limits
+      status: proved
+      note: Multiplying generation length by n^(log₂ φ) / φ^n gives a quantity eventually bounded above and bounded away from zero.
+    - source: Theorem 5.1
+      lean: RunAppend.length_spectrum
+      module: Paper.Limits
+      status: proved
+      note: The cluster set of those normalized lengths is the closed interval from A to φ A, where A = 2 φ (1 + φ²)^(log₂ φ) / √5.
+    - source: Theorem 5.1
+      lean: RunAppend.length_ratio
+      module: Paper.Limits
+      status: proved
+      note: Successive generation lengths have ratio tending to the golden ratio φ.
+    - source: Theorem 6.3
+      lean: RunAppend.densities
+      module: Paper.Frequencies
+      status: proved
+      note: The proportions of the five letters over arbitrary prefixes converge respectively to 1 − 1/(2φ), 0, 1/(2φ), 0 and 0.
+    - source: Section 7
+      lean: RunAppend.base_exists
+      module: Paper.Edits
+      status: proved
+      note: For every width s some coded Fibonacci block has length at least s. This makes the least such index in the finite law well defined.
+    - source: Section 7
+      lean: RunAppend.fibInitial_limit
+      module: Paper.FibLaw
+      status: proved
+      note: For every fixed positive width and event, empirical probabilities in coded Fibonacci prefixes converge to the stated finite formula.
+    - source: Corollary 8.2
+      lean: RunAppend.growing_windows_sharp
+      module: Paper.Threshold
+      status: proved
+      note: For any eventually valid schedule, log s = o(√(log N)) suffices for convergence in total variation.
+    - source: Corollary 8.2
+      lean: RunAppend.window_threshold
+      module: Paper.Threshold
+      status: proved
+      note: For a nondecreasing, eventually valid schedule, convergence in total variation holds exactly under that same small-o condition.

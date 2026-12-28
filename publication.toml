@@ -9,9 +9,11 @@ ancillary = ["anc/counts.py", "anc/observations.py", "anc/plots.py"]
 [licenses]
 manuscript = "CC-BY-4.0"
 software = "Apache-2.0"
+software_at_root = true
 
 [lean]
 module = "Paper"
+exclude = ["Challenge.lean", "Solution.lean"]
 
 [[claim]]
 result = "Theorem 1.1. Alphabet of A306211"
@@ -293,6 +295,7 @@ status = "checked"
 declarations = [
   "RunAppend.model_tiles",
   "RunAppend.model_code",
+  "RunAppend.base_exists",
   "RunAppend.fibInitial_at",
   "RunAppend.fibInitial_take",
   "RunAppend.fibLaw_probability",

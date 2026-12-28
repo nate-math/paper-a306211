@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RunAppend.limit_value",
+    "RunAppend.term_bound",
+    "RunAppend.infinitely_often_iff",
+    "RunAppend.first_occurrences",
+    "RunAppend.no_merge",
+    "RunAppend.early_endings",
+    "RunAppend.four_iff",
+    "RunAppend.ending_block",
+    "RunAppend.growth_bounds",
+    "RunAppend.length_spectrum",
+    "RunAppend.length_ratio",
+    "RunAppend.densities",
+    "RunAppend.base_exists",
+    "RunAppend.fibInitial_limit",
+    "RunAppend.growing_windows_sharp",
+    "RunAppend.window_threshold"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
