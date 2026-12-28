@@ -85,6 +85,18 @@ The starting values are \(p_{12}=4,\ L_{12}=260,\ L_{13}=416\),
 \(C_3(12)=16\). The first four differences, starting at order zero,
 at \(n=12\) are \((50,16,5,1)\) for twos and \((23,18,8,2)\)
 for fours. Subtract the other four counts from \(L_n\) to get
-\(C_1(n)\). This uses \(O(n\log n)\) arithmetic operations to reach
-generation \(n\) and \(O(\log n)\) live integers, some with
-\(\Theta(n)\) bits.
+\(C_1(n)\).
+
+The Lean function \texttt{RunAppend.Streaming.histogram} implements
+this recurrence. Starting at generation 12, its state consists of
+25 integers and one record of four integers for each active scale.
+Each record stores \(b,J,S_b,\binom bJ\). The clock stores the
+current \(2^K\) and \(x=n-a_K\), incrementing \(x\) or doubling
+\(2^K\) and resetting \(x\) to zero. This avoids a search for the
+latest birth. At generation \(n\ge12\) the number of records is
+\(K(n)-2\le\lf{\log_2 n}\). Through that generation the counter
+updates at most \((n-12)\lf{\log_2 n}\) existing records.
+Each update and each summand in the readout take a bounded number of
+arithmetic operations. This gives \(O(n\log n)\) operations and
+\(O(\log n)\) live integers. Some, including \(L_n\), have
+\(\Theta(n)\) bits by Theorem~\ref{thm:length}.

@@ -125,6 +125,19 @@ declarations = [
 ]
 
 [[claim]]
+result = "Section 3. Executable counter"
+scope = "The executable histogram agrees with the defining words at every generation. The streaming state at n ≥ 12 has exactly K(n)−2 active records. The integer fields in the state and the cumulative number of record updates satisfy explicit bounds. Includes an exact evaluation of generation 65."
+status = "checked"
+declarations = [
+  "RunAppend.Streaming.advance_rows",
+  "RunAppend.Streaming.state_correct",
+  "RunAppend.Streaming.histogram_correct",
+  "RunAppend.Streaming.row_count",
+  "RunAppend.Streaming.resources",
+  "RunAppend.Streaming.generation_65",
+]
+
+[[claim]]
 result = "Theorem 4.1. Gaussian profiles for fives and length"
 scope = "Explicit uniform bounds throughout k ≥ 8 and 2.7 ≤ n/2^k ≤ 5.5. Includes the cumulative binomial estimate and the removal of smoothing."
 status = "checked"
@@ -342,8 +355,8 @@ declarations = [
 ]
 
 [[claim]]
-result = "Resource bounds for the recurrence"
-scope = "Arithmetic operation counts and storage bounds following Proposition 3.7 are a written argument. The algebra of the recurrences is checked separately."
+result = "Cost of arithmetic in the recurrence"
+scope = "The passage from record counts to arithmetic operations and the observation on bit lengths following Proposition 3.7 are written arguments. Lean checks the state and record counts."
 status = "prose"
 
 [[claim]]

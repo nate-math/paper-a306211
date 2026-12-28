@@ -1,5 +1,6 @@
 module
 
+public import Paper.Counter
 public import Paper.FourPosition
 public import Paper.Opening
 public import Paper.Series

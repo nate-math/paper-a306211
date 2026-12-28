@@ -1,14 +1,14 @@
 \section{Gaussian peaks and the length profile}\label{sec:profiles}
 
-Let \(\nd\) and \(\Phi\) be the density and distribution function
-of the standard normal law. Each generation belongs to at least one
-of the intervals
+Let \(\nd(y)=e^{-y^2/2}/\sqrt{2\pi}\) and
+\(\Phi(y)=\int_{-\infty}^y\nd(t)\,\dd t\) be the density and
+distribution function of the standard normal law. Each sufficiently
+large generation belongs to at least one of the intervals
 \begin{equation}\label{eq:window}
  m=2^k,\qquad 2.7m\le n\le5.5m,\qquad
  y=\frac{n-cm-k-3}{\sigma\sqrt m}.
 \end{equation}
-Here and below interval coverage is understood for sufficiently large
-\(n\). We allow a small overlap, so the same scale can be used for
+We allow a small overlap, so the same scale can be used for
 any bounded number of consecutive generations.
 
 \begin{theorem}\label{thm:profiles}

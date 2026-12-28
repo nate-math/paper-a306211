@@ -1,3 +1,4 @@
+\clearpage
 \section*{Formal verification and computation}
 
 The accompanying proof uses Lean 4.36.0 with mathlib at the matching
@@ -18,6 +19,7 @@ Result & Selected declarations in \texttt{RunAppend}\\
 \midrule
 Alphabet and endings & \texttt{term\_bound}, \texttt{infinitely\_often\_iff}, \texttt{ending\_block}\\
 Exact counts & \texttt{H\_closed}, \texttt{five\_exact}, \texttt{length\_exact}, \texttt{GF.generating\_function}\\
+Executable counter & \texttt{Streaming.histogram\_correct}, \texttt{Streaming.resources}\\
 Profiles and growth & \texttt{fives\_profile}, \texttt{length\_profile}, \texttt{length\_spectrum}, \texttt{fives\_spectrum}\\
 Exchange of scales & \texttt{shift\_uniform}, \texttt{switch\_limit}\\
 Positions and densities & \texttt{uniform\_positions}, \texttt{sharp\_extremes}, \texttt{densities}\\
@@ -32,10 +34,21 @@ Run \texttt{lake build Paper} in the Lean project to check the proofs.
 The proof inventory gives the statements and axiom dependencies
 for the numbered results. Error terms are expressed as explicit bounds
 or limits. The formal series identity is checked in each degree
-after truncation beyond that degree. The resource bounds in
-Section~\ref{sec:counts} are a written argument.
+after truncation beyond that degree. Lean checks the number of stored
+integer fields and row updates in Section~\ref{sec:counts}. The
+arithmetic cost per update is a written argument.
 The ancillary Python scripts compute the figures and decimal
 approximations independently of the proof checker.
+
+\subsection*{Reproducing a count}
+For example, \texttt{lake env lean --run Histograms.lean 65 65}
+prints the generation, length and five counts in order. In addition
+to the general correctness theorem, \texttt{Streaming.generation\_65}
+checks the specific values for Chaffin's generation in the Lean kernel.
+For Figure~\ref{fig:growth} the Python counter uses the same recurrences.
+For Figure~\ref{fig:cross} the computation of the gaps instead uses
+\(R\) directly on shared subwords. The comparison with the normal
+curve uses floating-point arithmetic.
 
 \subsection*{Use of computational tools}
 OpenAI Codex assisted with the mathematical arguments, prepared

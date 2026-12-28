@@ -19,7 +19,7 @@
 \newcommand{\ind}[1]{\mathopen{[}#1\mathclose{]}}
 \newcommand{\TV}{d_{\mathrm{TV}}}
 \newcommand{\Cl}{\operatorname{Cl}}
-\newcommand{\nd}{\varphi}
+\newcommand{\nd}{\psi}
 \newcommand{\R}{\mathbb R}
 \newcommand{\N}{\mathbb N}
 \newcommand{\eps}{\varepsilon}
@@ -84,7 +84,7 @@ often. Their respective first positions, starting at one, are
 \end{theorem}
 
 This completes the first-occurrence sequence \seq{323829}, whose
-terms from the sixth onward are all \(-1\). The first five is easy
+terms from the sixth onward are all \(-1\). The first \(5\) is easy
 to locate. Run 93 in \(W_{11}\) comprises five
 ones at positions 151 through 155. As \(|W_{11}|=162\), its length
 appears at position \(162+93=255\). Ruling out a six requires more
@@ -114,6 +114,17 @@ Unless a base is displayed, logarithms are natural. Throughout, put
  \alpha=\log_2\phi,\qquad c=1+\phi^2,\qquad \sigma=\phi^{3/2}.
 \end{equation}
 
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{growth.pdf}
+\caption{The length drops and peaks of fives coincide.
+Panels (a) and (b) use integer counts for \(200\le n\le16384\).
+Dashed horizontal lines show the limiting extrema.
+Panel (c) compares two doubling cycles with the limiting exponent.
+Panel (d) shows three limiting distributions of positions of fives.}
+\label{fig:growth}
+\end{figure}
+
 \subsection*{Two statistics from one array}
 The stack also explains a marked difference in growth between the
 letters. Counts of twos and fours are polynomial up to a logarithm.
@@ -125,6 +136,13 @@ Weighting the same array by Fibonacci numbers gives the length.
 After exponential rescaling, a single binomial mass function describes
 the peaks of \(F_n\), and its cumulative sums describe the drops of \(L_n\).
 
+Chaffin found that about \(6.1\%\) of the letters at generation 65
+were fives \cite{oeis}. Why so many for a letter of density zero?
+The centers of the peaks are \(c\,2^k+k+3\). For \(k=4\) this is
+\(64.89\) to two decimal places. The computation landed almost exactly
+at a peak. Our exact counts give
+\(F_{65}=619\,483\,393\,941\) and \(L_{65}=10\,228\,800\,161\,220\).
+
 Figure~\ref{fig:growth} shows what is lost by retaining only the growth
 order. The normalized lengths oscillate between limiting extremes
 \(3.533847\ldots\) and \(5.717884\ldots\).
@@ -134,17 +152,6 @@ be singular. For example, the initial fraction \(r\) of the word
 asymptotically contains two thirds of its fives at \(n=4\cdot2^k\)
 and half at \(n=6\cdot2^k\). Even at the peaks, their frequency is
 only of order \(1/\sqrt n\).
-
-\begin{figure}[tbp]
-\centering
-\includegraphics[width=\linewidth]{growth.pdf}
-\caption{The length drops and peaks of fives coincide.
-Panels (a) and (b) use integer counts for \(200\le n\le16384\).
-Dashed horizontal lines show the limiting extrema.
-Panel (c) compares two doubling cycles with the limiting exponent.
-Panel (d) shows three limiting distributions of positions of fives.}
-\label{fig:growth}
-\end{figure}
 
 The local picture is different. Nearly every short window looks like
 part of a Fibonacci word coded by \(0\mapsto13,\ 1\mapsto11\).
