@@ -3,7 +3,7 @@ PYTHON ?= python3
 export LEAN_NUM_THREADS ?= 2
 export MATHLIB_NO_CACHE_ON_UPDATE ?= 1
 
-.PHONY: all paper verify replay compare figures hexagon arxiv release plan clean
+.PHONY: all paper verify replay compare figures hexagon arxiv release review plan clean
 
 all: paper verify
 
@@ -30,6 +30,9 @@ arxiv:
 release:
 	$(PUBLISH) release
 	$(PYTHON) verification/bundle.py
+
+review:
+	$(PYTHON) verification/review.py
 
 plan:
 	$(PUBLISH) hexagon plan

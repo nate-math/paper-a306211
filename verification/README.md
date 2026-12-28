@@ -76,6 +76,17 @@ without it. Assumptions on indices, limits and ranges are visible in the
 printed types. The figures and the arithmetic cost interpretation are
 recorded separately.
 
+## Compare the paper with Lean
+
+After `make release`, run `make review` (pdfLaTeX with `preview.sty`
+and Poppler utilities). Open `build/proof-guide.html` locally in a
+browser. The file includes a typeset excerpt for every numbered result,
+the corresponding Lean types and axiom reports, and links to lines of
+the exact source revision. Search by result title or declaration name.
+Select **Enlarge** to inspect a formula and **Expand all** to see every
+type associated with a result. Only the source links require internet
+access and permission to read the repository.
+
 ## Compute counts
 
 In the repository or either archive, from the directory containing

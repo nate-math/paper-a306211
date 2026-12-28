@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A306211 · Proof guide</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#192b36;background:#fff;--ink:#192b36;--accent:#006860;--rule:#d7dfdf;--muted:#526570}
+*{box-sizing:border-box}
+body{margin:0}
+header{display:flex;align-items:center;justify-content:space-between;background:var(--ink);color:white;padding:15px 26px;gap:12px}
+h1,h2,h3,p{margin:0}
+h1{font:600 22px/1.35 Georgia,serif;letter-spacing:.01em}
+header span{font:13px ui-monospace,monospace;color:#d6ebe9}
+main{display:grid;grid-template-columns:278px minmax(0,1fr);min-height:calc(100vh - 60px)}
+aside{background:#f5f7f6;border-right:1px solid var(--rule);padding:22px 12px;position:sticky;top:0;align-self:start;height:calc(100vh - 60px);overflow:auto}
+#filter{position:sticky;top:0;box-shadow:0 -15px 0 12px #f5f7f6}
+#page{text-transform:none;letter-spacing:.03em}
+input,select{font:inherit;font-size:14px;padding:9px 11px;width:100%;color:var(--ink);border:1px solid #acbcbc;border-radius:4px;background:white}
+select{display:none}
+nav{margin-top:12px}
+nav a{display:grid;grid-template-columns:39px 1fr;text-decoration:none;font-size:13px;line-height:1.35;padding:8px 9px;color:var(--ink);border-radius:4px}
+nav b{font:600 12px/1.55 ui-monospace,monospace;color:var(--accent)}
+nav a[aria-current]{background:#daefec;color:#004d48;font-weight:600}
+nav a:hover{background:#e2eae9}
+article{padding:30px clamp(20px,3vw,50px);min-width:0}
+.titlebar{display:flex;flex-wrap:wrap;align-items:center;gap:15px;justify-content:space-between;margin-bottom:18px}
+.actions{display:flex;align-items:center;gap:10px}
+a{color:var(--accent);text-underline-offset:3px}
+.actions a{border:1px solid var(--rule);border-radius:4px;min-width:35px;text-align:center;text-decoration:none;padding:2px 8px;font-size:17px}
+.actions a[aria-disabled]{opacity:.35;pointer-events:none}
+.label,h3{font-size:12px;text-transform:uppercase;color:var(--accent);font-weight:700;letter-spacing:.09em}
+.label{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+h2{font:500 clamp(25px,2.1vw,36px)/1.18 Georgia,serif;margin-bottom:24px}
+h3{margin-bottom:12px}
+p{max-width:76ch}
+.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+#paper{position:sticky;top:18px}
+#statement{border-block:1px solid var(--rule);margin:12px 0 20px;padding:14px 0}
+#statement img{width:100%;height:auto;display:block;max-width:900px;cursor:zoom-in}
+#statement:empty{display:none}
+#scope{font-size:15px}
+.description{border-top:1px solid var(--rule);padding-top:16px;margin-top:24px;font-size:13px;color:var(--muted)}
+#lean{min-width:0}
+details{border:1px solid var(--rule);border-radius:5px;margin:9px 0;background:#fff}
+summary{font:600 13px/1.55 ui-monospace,"DejaVu Sans Mono",monospace;cursor:pointer;color:#1f3d54;padding:11px 13px;overflow-wrap:anywhere}
+details[open] summary{background:#f1f6f6}
+pre{font:13px/1.65 ui-monospace,"DejaVu Sans Mono",monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;padding:15px;tab-size:2}
+.meta{border-top:1px solid #ebeeee;display:flex;justify-content:space-between;gap:10px;padding:11px 14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+button{font:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;color:var(--accent);background:none;cursor:pointer;border:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dd9f42;outline-offset:3px}
+footer{border-top:1px solid var(--rule);margin-top:32px;padding-top:16px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{overflow-wrap:anywhere}
+dialog{width:min(95vw,1150px);border:0;border-radius:8px;max-width:min(95vw,1150px);max-height:95vh;overflow:auto;padding:20px}
+dialog::backdrop{background:#192b36c7}
+dialog img{width:100%;min-width:810px;height:auto}
+dialog form{display:inline-block;position:sticky;left:0;top:0;background:#fff;padding-bottom:8px}
+#hint{font-size:13px;padding:8px;color:var(--muted)}
+@media(max-width:1230px){.columns{display:block}#paper{position:static;margin-bottom:28px}#statement img{max-width:760px}}
+@media(max-width:780px){header{padding:14px 18px;display:block}header span{font-size:11px}main{display:block}aside{height:auto;position:static;padding:12px 18px;border:0;border-bottom:1px solid var(--rule)}nav,input,#hint{display:none}select{display:block;text-overflow:ellipsis}article{padding:18px}pre{font-size:12px}.label{gap:6px}h1{font-size:20px}}
+</style>
+</head>
+<body>
+<header><h1>A306211 &nbsp;·&nbsp; Proof guide</h1><span id="totals"></span></header>
+<main>
+<aside>
+<input id="filter" type="search" aria-label="Search results and declarations" placeholder="Find a result or Lean name">
+<select id="picker" aria-label="Select a result"></select>
+<nav id="nav" aria-label="Results"></nav>
+<div id="hint"></div>
+</aside>
+<article>
+<div class="titlebar">
+ <div class="label"><span id="label"></span><span id="page"></span></div>
+ <div class="actions"><a id="prev" aria-label="Previous result">←</a><a id="next" aria-label="Next result">→</a></div>
+</div>
+<h2 id="title"></h2>
+<div class="columns">
+<section id="paper">
+ <div class="titlebar" id="paperHeading"><h3>Paper statement</h3><button id="enlarge">Enlarge</button></div>
+ <div id="statement"></div>
+ <h3>Scope</h3><p id="scope"></p>
+ <p class="description" id="note"></p>
+</section>
+<section id="lean">
+ <div class="titlebar"><h3 id="audit"></h3><button id="expand">Expand all</button></div>
+ <div id="types"></div>
+</section>
+</div>
+<footer><span>The paper and printed types are included offline. Source links open GitHub.</span><a id="commit"></a></footer>
+</article>
+</main>
+<dialog id="zoom"><form method="dialog"><button>Close enlarged statement</button></form><img id="big" alt=""></dialog>
+<noscript>This guide requires JavaScript to display the embedded statements. The same Lean output is in coverage.json.</noscript>
+<script id="inventory" type="application/json"><!-- INVENTORY --></script>
+<script>
+const el = id => document.getElementById(id)
+const data = JSON.parse(el("inventory").textContent)
+const rows = data.claims
+const node = (tag, text) => {
+  const x = document.createElement(tag)
+  if (text !== undefined) x.textContent = text
+  return x
+}
+function link(text,path) {
+  const x = node("a",text)
+  x.href = data.base + path
+  x.target = "_blank"
+  x.rel = "noopener noreferrer"
+  return x
+}
+function parts(row) {
+  const p = row.result.indexOf(". ")
+  return p < 0 ? [row.status === "prose" ? "Written argument" : "Calculation", row.result] :
+    [row.result.slice(0,p),row.result.slice(p+2)]
+}
+el("totals").textContent = data.results + " numbered results   ·   " + data.declarations + " declarations   ·   Lean 4.36.0"
+el("commit").href = data.base+"publication.toml"
+el("commit").textContent = "Commit "+data.commit.slice(0,12)
+for (const row of rows) {
+  const [tag,title] = parts(row)
+  const a = node("a")
+  a.href = "#"+row.id
+  a.append(node("b",row.image ? row.id : (row.proofs.length ? "§"+tag.split(" ")[1] : "·")),node("span",title))
+  el("nav").append(a)
+  el("picker").add(new Option(row.result,row.id))
+}
+function selected() {
+  return Math.max(0, rows.findIndex(r=>r.id===location.hash.slice(1)))
+}
+function show() {
+  const i = selected(), row = rows[i]
+  const [tag,title] = parts(row)
+  el("picker").value=row.id
+  el("title").textContent=title
+  el("label").textContent=tag
+  el("page").replaceChildren()
+  el("statement").replaceChildren()
+  el("paperHeading").hidden=!row.image
+  if (row.image) {
+    el("page").append(link("Page "+row.page+" · TeX",row.source))
+    const img = node("img")
+    img.alt=row.result+". "+row.scope
+    img.src=row.image
+    el("enlarge").onclick=()=>img.click()
+    img.title="Enlarge the statement"
+    img.addEventListener("click",()=>{
+      el("big").alt=img.alt
+      el("big").src=img.src
+      el("zoom").showModal()
+    })
+    el("statement").append(img)
+  }
+  el("scope").textContent=row.scope
+  el("note").textContent=row.id==="8.1" ?
+    "The Lean bound uses the maximum of two one-sided errors. The chance of seeing a five is at most total variation, since the model contains no fives. The maximum therefore controls both absolute errors." : row.proofs.length ?
+    "Compare the printed types with the statement and its surrounding definitions. Lean checks the formal propositions. These links identify the source of each proof." :
+    "This item is outside the Lean audit. See the manuscript and reproduction instructions."
+  el("types").replaceChildren()
+  el("expand").hidden=!row.proofs.length
+  el("expand").textContent="Expand all"
+  el("audit").textContent=row.proofs.length ? "Lean statements · "+row.proofs.length : "Source"
+  if(!row.proofs.length) {
+    el("types").append(link("Verification and reproduction","verification/README.md"))
+  }
+  for (const [j,d] of row.proofs.entries()) {
+    const box = node("details")
+    box.open = j === 0
+    const meta=node("div")
+    meta.className="meta"
+    meta.append(node("span",d.axioms==="No axioms" ? d.axioms : "Uses "+d.axioms),
+                link(d.source.split("/").pop().replace("#L"," · line "),d.source))
+    box.append(node("summary",d.name),node("pre",d.text),meta)
+    el("types").append(box)
+  }
+  for (const [key,n] of [["prev",i-1],["next",i+1]]) {
+    const a=el(key)
+    if (rows[n]) { a.href="#"+rows[n].id; a.removeAttribute("aria-disabled") }
+    else { a.removeAttribute("href"); a.setAttribute("aria-disabled","true") }
+  }
+  Array.from(el("nav").children).forEach((a,j)=>{
+    if (i===j) {
+      a.setAttribute("aria-current","page")
+      a.scrollIntoView({block:"nearest"})
+    } else a.removeAttribute("aria-current")
+  })
+  window.scrollTo(0,0)
+}
+el("expand").onclick=()=>{
+  const expand=el("expand").textContent==="Expand all"
+  for (const d of el("types").children) d.open=expand
+  el("expand").textContent=expand ? "Collapse all" : "Expand all"
+}
+el("filter").oninput=()=>{
+  const q=el("filter").value.toLowerCase().trim()
+  let count=0
+  Array.from(el("nav").children).forEach((a,i)=>{
+    const r=rows[i]
+    const found=[r.result,r.scope,...r.proofs.map(d=>d.name)].join(" ").toLowerCase().includes(q)
+    a.style.display=found?"":"none"
+    if(found)count++
+  })
+  el("hint").textContent=q ? count+" matching entries" : ""
+}
+el("picker").onchange=()=>{location.hash=el("picker").value}
+window.addEventListener("hashchange",show)
+show()
+</script>
+</body>
+</html>

@@ -78,6 +78,7 @@ supplemental Lean packages have separate fingerprints.
 | `hexagon-lean.zip` | Complete source package with the Lean project, verifier and checked statements under `anc/` |
 | `lean.zip` | Standalone Lean project, verifier and checked statements |
 | `coverage.json`, `lean-audit.txt` | Claim inventory and Lean output |
+| `proof-guide.html` | Local, searchable statement comparison, built with `make review` after `make release` |
 | `release.json`, `bundles.json` | Commit and SHA-256 digests |
 
 The pinned publisher does not yet include Lean sources in its list of
