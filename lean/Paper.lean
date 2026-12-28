@@ -1,8 +1,9 @@
 module
 
-public import Paper.Counter
+public import Paper.Bits
 public import Paper.FourPosition
 public import Paper.Opening
+public import Paper.PeakValue
 public import Paper.Series
 public import Paper.Singular
 public import Paper.Switch

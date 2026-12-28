@@ -98,5 +98,7 @@ latest birth. At generation \(n\ge12\) the number of records is
 updates at most \((n-12)\lf{\log_2 n}\) existing records.
 Each update and each summand in the readout take a bounded number of
 arithmetic operations. This gives \(O(n\log n)\) operations and
-\(O(\log n)\) live integers. Some, including \(L_n\), have
-\(\Theta(n)\) bits by Theorem~\ref{thm:length}.
+\(O(\log n)\) live integers. These are not fixed-width registers.
+In particular, by Theorem~\ref{thm:length}, the number of binary
+digits of \(L_n\) is \(1+\lf{\log_2 L_n}
+=\alpha(n-\log_2 n)+O(1)\).

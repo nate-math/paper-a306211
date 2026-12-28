@@ -10,6 +10,8 @@
   positions and asymptotics of twos and fours.
 * Proved the sharp window-length criterion, its transition profile
   and the counterexample when monotonicity is dropped.
+* Certified the displayed growth and peak constants with rational
+  enclosures and proved the bit length estimate for the counter output.
 * Added a Lean 4.36.0 proof inventory for the numbered results, exact
   comparisons with the Python stream and two reproducible vector figures.
 

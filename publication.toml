@@ -126,7 +126,7 @@ declarations = [
 
 [[claim]]
 result = "Section 3. Executable counter"
-scope = "The executable histogram agrees with the defining words at every generation. The streaming state at n ≥ 12 has exactly K(n)−2 active records. The integer fields in the state and the cumulative number of record updates satisfy explicit bounds. Includes an exact evaluation of generation 65."
+scope = "The executable histogram agrees with the defining words at every generation. The streaming state at n ≥ 12 has exactly K(n)−2 active records. The integer fields in the state and the cumulative number of record updates satisfy explicit bounds. The binary length of L_n has an additive error bound and a limiting rate. Includes an exact evaluation of generation 65 and rational enclosures for the displayed percentage and the nearby center."
 status = "checked"
 declarations = [
   "RunAppend.Streaming.advance_rows",
@@ -135,6 +135,11 @@ declarations = [
   "RunAppend.Streaming.row_count",
   "RunAppend.Streaming.resources",
   "RunAppend.Streaming.generation_65",
+  "RunAppend.lengthBits_spec",
+  "RunAppend.lengthBits_error",
+  "RunAppend.lengthBits_rate",
+  "RunAppend.generation_65_fraction",
+  "RunAppend.center_65_tight",
 ]
 
 [[claim]]
@@ -159,7 +164,7 @@ declarations = [
 
 [[claim]]
 result = "Theorem 5.1. Growth and inverse clock"
-scope = "Two-sided eventual bounds, every subsequential limit of the normalized generation length, both extrema, an effective ratio bound and the clock shift on all large prefixes."
+scope = "Two-sided eventual bounds, every subsequential limit of the normalized generation length, both extrema, an effective ratio bound and the clock shift on all large prefixes. Rational enclosures for both endpoints of the length spectrum and the exponent α."
 status = "checked"
 declarations = [
   "RunAppend.growth_bounds",
@@ -169,11 +174,14 @@ declarations = [
   "RunAppend.length_ratio",
   "RunAppend.clock_shift",
   "RunAppend.time_loc",
+  "RunAppend.alpha_tight",
+  "RunAppend.endpoint_tight",
+  "RunAppend.upper_endpoint_tight",
 ]
 
 [[claim]]
 result = "Theorem 5.2. Two dominant scales and exponential spectra"
-scope = "Unique exchange on [c,2c] with 5.4 < λ < 6. Uniform pair and logarithmic estimates, generation and prefix spectra, and eventual prefix lower bound N^0.9. The density statement is included in Theorem 6.3."
+scope = "Unique exchange on [c,2c] with 5.4 < λ < 6. Uniform pair and logarithmic estimates, generation and prefix spectra, and eventual prefix lower bound N^0.9. The density statement is included in Theorem 6.3. Includes rational enclosures for λ, g*, exp(g*) and the lower prefix exponent."
 status = "checked"
 declarations = [
   "RunAppend.crossing_formula",
@@ -189,6 +197,10 @@ declarations = [
   "RunAppend.prefix_rate_spectrum",
   "RunAppend.prefix_rate_extremes",
   "RunAppend.prefix_growth_lower",
+  "RunAppend.crossing_tight",
+  "RunAppend.floor_tight",
+  "RunAppend.five_base_tight",
+  "RunAppend.five_exponent_tight",
 ]
 
 [[claim]]
@@ -251,7 +263,7 @@ declarations = [
 
 [[claim]]
 result = "Theorem 6.3. Peak frequency and limiting densities"
-scope = "Arbitrary prefixes and every active scale. Three estimates in both clocks, the maximizing equation, the complete spectrum with sharp extrema, and the five ordinary limiting frequencies."
+scope = "Arbitrary prefixes and every active scale. Three estimates in both clocks, the maximizing equation, the complete spectrum with sharp extrema, and the five ordinary limiting frequencies. Certified decimal enclosures for the maximizing displacement and the sharp constant."
 status = "checked"
 declarations = [
   "RunAppend.five_stat",
@@ -266,6 +278,8 @@ declarations = [
   "RunAppend.freq_spectrum",
   "RunAppend.sharp_extremes",
   "RunAppend.densities",
+  "RunAppend.yStar_tight",
+  "RunAppend.sharp_tight",
 ]
 
 [[claim]]
@@ -356,12 +370,12 @@ declarations = [
 
 [[claim]]
 result = "Cost of arithmetic in the recurrence"
-scope = "The passage from record counts to arithmetic operations and the observation on bit lengths following Proposition 3.7 are written arguments. Lean checks the state and record counts."
+scope = "The passage from record counts to arithmetic operations following Proposition 3.7 is a written argument. Lean checks the state and record counts and the bit length estimate."
 status = "prose"
 
 [[claim]]
 result = "Illustrations and numerical evaluations"
-scope = "The figures, decimal approximations of exact constants and numerical observations in Section 8 are reproducible with counts.py, observations.py and plots.py. They are independent of the proofs."
+scope = "The figures and the finite window observations and comparisons in Section 8 are reproducible with counts.py, observations.py and plots.py. They are independent of the proofs."
 status = "computational"
 
 [hexagon]
@@ -378,7 +392,7 @@ sponsorName = "Nathan M. Nichols"
 license = ""
 authorshipMode = ""
 humanUnderstanding = ""
-provenance = """The original run-stack argument and Lean core come from the A306211 project in proj-oeis. OpenAI Codex helped develop the mathematics, including the growing-window criterion, wrote the present TeX draft and Lean extension, and prepared and ran the numerical checks. Lean 4 and mathlib check the statements recorded in the proof inventory. The numerical plots and resource bounds are separate from those checks."""
+provenance = """The original run-stack argument and Lean core come from the A306211 project in proj-oeis. OpenAI Codex helped develop the mathematics, including the growing-window criterion, wrote the present TeX draft and Lean extension, and prepared and ran the numerical checks. Lean 4 and mathlib check the statements recorded in the proof inventory. The plots and the interpretation of record counts as arithmetic costs are separate from those checks."""
 aiSystems = [{name = "OpenAI Codex"}]
 comments = "Includes a Lean 4.36.0 formalization and reproducible calculations."
 formalizations = []

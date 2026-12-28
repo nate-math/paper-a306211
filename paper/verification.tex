@@ -37,8 +37,16 @@ or limits. The formal series identity is checked in each degree
 after truncation beyond that degree. Lean checks the number of stored
 integer fields and row updates in Section~\ref{sec:counts}. The
 arithmetic cost per update is a written argument.
-The ancillary Python scripts compute the figures and decimal
-approximations independently of the proof checker.
+
+\subsection*{Checking the constants}
+Lean checks rational bounds for the growth rates, the displacement
+\(y_*\) and the peak constant. For the logarithms we sum the series
+for \(\tfrac12\log((1+x)/(1-x))\) with a geometric tail bound.
+For \(0\le t\le1/5\) the degree-ten Taylor polynomial for
+\(e^{-t^2/2}\) has error at most \(2\cdot10^{-13}\). Integrating the
+error bound and testing the sign in the maximizing equation gives
+\(0.19180927585<y_*<0.19180927590\). The resulting bounds for the
+peak constant are \(0.5188654506\) and \(0.5188654508\).
 
 \subsection*{Reproducing a count}
 For example, \texttt{lake env lean --run Histograms.lean 65 65}

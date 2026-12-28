@@ -56,16 +56,16 @@ The paper's $r$, $\phi^2$, $K(n)$ and $a_k$ correspond to `ρ`, `τ`,
 | Paper | Entry points under `lean/Paper/` |
 | --- | --- |
 | 1–2. Definition, alphabet, endings and joins | `Stack`, `Opening`, `Corr`, `Clock` |
-| 3. Counts, lengths and generating series | `Pascal`, `Exact`, `Even`, `EvenSize`, `Stream`, `Series`, `Counter` |
+| 3. Counts, lengths and generating series | `Pascal`, `Exact`, `Even`, `EvenSize`, `Stream`, `Series`, `Counter`, `Bits` |
 | 4. Weighted local limit and profiles | `Gold`, `Stirling`, `Tails`, `Local`, `Profile` |
-| 5. Spectra, local ratios and their transition | `Limits`, `Curve`, `Partial`, `Exponent`, `Growth`, `Ratios`, `Switch` |
-| 6. Position laws and prefix frequencies | `Prefix`, `Marks`, `Balance`, `Split`, `Singular`, `Positions`, `Uniform`, `Frequencies` |
+| 5. Spectra, local ratios and their transition | `Limits`, `Curve`, `Partial`, `Exponent`, `Growth`, `Ratios`, `Switch`, `LogEnclosures`, `Numbers` |
+| 6. Position laws and prefix frequencies | `Prefix`, `Marks`, `Balance`, `Split`, `Singular`, `Positions`, `Uniform`, `Frequencies`, `PeakValue` |
 | 7. Coded Fibonacci word and finite windows | `Edits`, `PairStep`, `FibLaw`, `Transport`, `Variation` |
 | 8. Growing windows and sharpness | `Passage`, `Avoid`, `WindowBounds`, `Width`, `WindowFit`, `Transition`, `Threshold`, `Sporadic` |
 | 9. Refined counts and positions of even letters | `ClockNear`, `EvenPrefix`, `FourPosition` |
 
 There are 24 numbered results and four supporting entries in the checked
-inventory. It records 149 distinct declarations with their exact Lean
+inventory. It records 163 distinct declarations with their exact Lean
 types. For example, `window_transition` bounds the maximum of two
 one-sided errors. The event of seeing a five has zero probability under
 the coded Fibonacci law, so its empirical probability is at most the
@@ -75,6 +75,12 @@ monotonicity, and `sporadic_windows` exhibits the failure of the converse
 without it. Assumptions on indices, limits and ranges are visible in the
 printed types. The figures and the arithmetic cost interpretation are
 recorded separately.
+
+The `*_tight` declarations enclose the real constants with rationals.
+For example, `sharp_tight` proves $0.5188654506 < C < 0.5188654508$
+for the upper endpoint in Theorem 6.3. The checks use a logarithm
+series, a Taylor remainder for the exponential and a bound on the
+integral of that remainder. They require no floating-point computation.
 
 ## Compare the paper with Lean
 
