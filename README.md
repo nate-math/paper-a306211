@@ -59,9 +59,13 @@ The Lean check covers the stated formal propositions. It takes mathematical
 review to check that the prose expresses them correctly.
 
 Pull requests and pushes to `main` check the source list and claim metadata
-and compile the PDF. To build the proofs and audit the declarations on
-GitHub, select **Actions → Check publications → Run workflow** and choose
-the branch to verify.
+and compile the PDF.
+A push to `main` also runs Lean if it changes files under `lean/`, Python or
+shell scripts under `verification/`, or the Lean settings, formal
+declarations, proof status or assumptions in `publication.toml`. Edits to the
+abstract or manuscript alone skip Lean.
+To run Lean on any branch, select **Actions → Check publications → Run workflow**
+and choose the branch.
 
 ## Build and deposit
 
