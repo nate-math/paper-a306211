@@ -1,6 +1,6 @@
 module
 
-public import Paper.FibSum
+public import Paper.Marks
 public import Mathlib.NumberTheory.Real.GoldenRatio
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.LinearCombination

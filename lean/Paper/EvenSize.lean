@@ -1,8 +1,8 @@
 module
 
 public import Paper.Even
-public import Mathlib.Data.Nat.Log
 public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.Data.Nat.Log
 public import Mathlib.Tactic.Positivity
 
 @[expose] public section

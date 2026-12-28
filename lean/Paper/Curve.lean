@@ -1,6 +1,6 @@
 module
 
-public import Paper.Rate
+public import Paper.Stirling
 
 @[expose] public section
 

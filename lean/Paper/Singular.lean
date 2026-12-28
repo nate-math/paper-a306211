@@ -1,9 +1,9 @@
 module
 
 public import Paper.Split
-public import Mathlib.MeasureTheory.Measure.Stieltjes
-public import Mathlib.MeasureTheory.Measure.MutuallySingular
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import Mathlib.MeasureTheory.Measure.MutuallySingular
+public import Mathlib.MeasureTheory.Measure.Stieltjes
 
 @[expose] public section
 

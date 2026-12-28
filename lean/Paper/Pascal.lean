@@ -1,10 +1,10 @@
 module
 
-public import Paper.Frame
-public import Mathlib.Data.Nat.Fib.Basic
+public import Paper.Clock
 public import Mathlib.Data.Nat.Choose.Sum
-public import Mathlib.Tactic.Linarith
+public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
 
 @[expose] public section
 

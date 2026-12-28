@@ -1,7 +1,7 @@
 module
 
-public import Paper.Geometric
-public import Paper.AtPeak
+public import Paper.Transport
+public import Paper.Uniform
 
 @[expose] public section
 
