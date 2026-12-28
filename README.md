@@ -58,6 +58,11 @@ separates formal results, written cost estimates and numerical illustrations.
 The Lean check covers the stated formal propositions. It takes mathematical
 review to check that the prose expresses them correctly.
 
+Pull requests and pushes to `main` check the source list and claim metadata
+and compile the PDF. To build the proofs and audit the declarations on
+GitHub, select **Actions → Check publications → Run workflow** and choose
+the branch to verify.
+
 ## Build and deposit
 
 A quick print build needs pdfLaTeX and latexmk.
