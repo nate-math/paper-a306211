@@ -37,7 +37,7 @@ listed in `publication.toml`.
 
 ## Prepare a release
 
-Install [math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9)
+Install [math-publish](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7)
 and pdfLaTeX. Run `make` to build the paper and check the declared claims.
 Review the source list when adding sections, figures or bibliography inputs.
 
@@ -67,3 +67,15 @@ separate `submit` command sends a draft for moderation. Keep submission
 credentials and private receipts out of Git. Tag the submitted commit
 once the public version is known and record the correspondence in
 `CHANGELOG.md`.
+
+## Licensing
+
+[LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
+figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
+scripts and build tooling use [Apache 2.0](LICENSES/Apache-2.0.txt).
+Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
+for citation details.
+
+Both source archives include the notice and the manuscript license under
+`anc/`. The Hexagon archive also includes the software license when it
+contains code. Review the terms and the author declarations before submission.

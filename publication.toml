@@ -2,6 +2,10 @@
 sources = ["main.tex", "references.tex"]
 ancillary = []
 
+[licenses]
+manuscript = "CC-BY-4.0"
+software = "Apache-2.0"
+
 [lean]
 module = "Paper"
 
@@ -24,7 +28,7 @@ tags = []
 authors = [{name = "Nathan M. Nichols" }]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
-license = ""
+license = "CC BY 4.0"
 # Text origin options are human, mixed and no-human-author-claimed.
 authorshipMode = ""
 # Set all, some or none based on what a human has checked and understood.
