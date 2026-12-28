@@ -46,7 +46,9 @@ python3 verification/verify.py --cache
 The executable [counter](lean/Paper/Counter.lean) prints the generation,
 length and symbol counts. The theorem `RunAppend.Streaming.histogram_correct`
 relates this implementation to the original word recursion for every
-generation. The independent [Python programs](paper/anc/) reproduce
+generation. The [window counter](lean/Windows.lean) computes the exact
+number of windows containing a five, with its own proof of correctness.
+The independent [Python programs](paper/anc/) reproduce
 the figures and compare with exact run transforms on a shared tree.
 
 [Verification and reproduction](verification/README.md) maps the paper

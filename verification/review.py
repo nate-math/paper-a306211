@@ -119,7 +119,7 @@ def main():
         GF.generating_function stream_step Streaming.histogram_correct
         fives_profile length_spectrum fives_spectrum mean_distance switch_limit
         law_unique uniform_positions sharp_extremes fibInitial_limit fixed_windows
-        window_transition window_threshold prefix_four_refined fourPosition_log""".split())
+        window_transition window_threshold Gaps.hits_probability prefix_four_refined fourPosition_log""".split())
     for i, row in enumerate(claims, 1):
         row["proofs"] = [proofs[x] for x in row.pop("declarations", [])]
         row["proofs"].sort(key=lambda p: p["name"].removeprefix("RunAppend.") not in first)

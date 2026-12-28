@@ -34,7 +34,7 @@ declarations = [
 
 [[claim]]
 result = "Section 2. Closure of the stack and the local joins"
-scope = "The stack at every generation n ≥ 12. All retained rows are valid. Marks are isolated from row 2. The join preserves old fives and has bounded edits."
+scope = "The stack at every generation n ≥ 12. All retained rows are valid. Marks are isolated from row 2. The join preserves old fives and has bounded edits. Each transition checks the lookup table for the next cut."
 status = "checked"
 declarations = [
   "RunAppend.phase_holds",
@@ -337,6 +337,23 @@ declarations = [
 ]
 
 [[claim]]
+result = "Proposition 8.3. Counting windows that contain a five"
+scope = "All positive widths up to the length of the generation. The exact five-free gap sum, preservation under the cuts, output of the stack algorithm and its relation to the empirical probability. For n ≥ 12 the size of the current stack and cumulative number of joins have explicit bounds. Includes one kernel computation at generation 65."
+status = "checked"
+declarations = [
+  "RunAppend.Gaps.gap_sum",
+  "RunAppend.Gaps.glue_correct",
+  "RunAppend.Gaps.advance_correct",
+  "RunAppend.Gaps.run_spec",
+  "RunAppend.Gaps.count_correct",
+  "RunAppend.Gaps.count_zero",
+  "RunAppend.Gaps.hits_probability",
+  "RunAppend.Gaps.stack_size",
+  "RunAppend.Gaps.updates_le",
+  "RunAppend.Gaps.example_65",
+]
+
+[[claim]]
 result = "Theorem 9.1. Refined even counts on prefixes"
 scope = "Every sufficiently long prefix, including the term in the logarithm of its offset from the preceding generation, and cancellation in the combined even count."
 status = "checked"
@@ -375,7 +392,7 @@ status = "prose"
 
 [[claim]]
 result = "Illustrations and numerical evaluations"
-scope = "The figures and the finite window observations and comparisons in Section 8 are reproducible with counts.py, observations.py and plots.py. They are independent of the proofs."
+scope = "The figures, rounded probabilities for generation 937 and finite comparisons with the limiting curve in Section 8 are computational. The counting formula and the executable Lean algorithm are covered by Proposition 8.3."
 status = "computational"
 
 [hexagon]

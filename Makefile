@@ -3,7 +3,7 @@ PYTHON ?= python3
 export LEAN_NUM_THREADS ?= 2
 export MATHLIB_NO_CACHE_ON_UPDATE ?= 1
 
-.PHONY: all paper verify replay compare figures hexagon arxiv release review plan clean
+.PHONY: all paper verify replay compare windows figures hexagon arxiv release review plan clean
 
 all: paper verify
 
@@ -20,6 +20,10 @@ replay:
 compare:
 	cd lean && lake build Paper.Counter
 	cd lean && lake env lean --run Histograms.lean 1 16384 | $(PYTHON) ../verification/compare.py 16384
+
+windows:
+	cd lean && lake build windowCounts
+	$(PYTHON) verification/windows.py
 
 figures:
 	uv run --no-project --python 3.13 --with matplotlib==3.11.2 python paper/anc/plots.py

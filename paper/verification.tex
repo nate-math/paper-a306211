@@ -24,6 +24,7 @@ Profiles and growth & \texttt{fives\_profile}, \texttt{length\_profile}, \texttt
 Exchange of scales & \texttt{shift\_uniform}, \texttt{switch\_limit}\\
 Positions and densities & \texttt{uniform\_positions}, \texttt{sharp\_extremes}, \texttt{densities}\\
 Finite words & \texttt{fibInitial\_limit}, \texttt{fixed\_windows}, \texttt{uniform\_windows}\\
+Gap counts & \texttt{Gaps.gap\_sum}, \texttt{Gaps.hits\_probability}, \texttt{Gaps.updates\_le}\\
 Growing windows & \texttt{window\_transition}, \texttt{window\_threshold}, \texttt{supercritical\_at\_peak}\\
 Even letters & \texttt{prefix\_two}, \texttt{prefix\_four\_refined}, \texttt{fourPosition\_log}, \texttt{logarithmic\_law}\\
 \bottomrule
@@ -54,9 +55,10 @@ prints the generation, length and five counts in order. In addition
 to the general correctness theorem, \texttt{Streaming.generation\_65}
 checks the specific values for Chaffin's generation in the Lean kernel.
 For Figure~\ref{fig:growth} the Python counter uses the same recurrences.
-For Figure~\ref{fig:cross} the computation of the gaps instead uses
-\(R\) directly on shared subwords. The comparison with the normal
-curve uses floating-point arithmetic.
+For Figure~\ref{fig:cross} we compared the exact counts from
+Proposition~\ref{prop:gaps} with a second calculation applying \(R\)
+directly to shared subwords. The comparison with the normal curve
+uses floating-point arithmetic.
 
 \subsection*{Use of computational tools}
 OpenAI Codex assisted with the mathematical arguments, prepared

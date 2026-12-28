@@ -16,8 +16,9 @@ python3 verification/verify.py --cache
 In the standalone proof archive run `python3 verify.py --cache` from
 its root. In the full source archive run `python3 anc/verify.py --cache`.
 The script fetches just the imported mathlib cache, runs `lake build Paper`
-and asks Lean for the types and axiom dependencies of the inventory. In
-both archives it compares the output to `coverage.json`. The only allowed
+and asks Lean for the types and axiom dependencies of the inventory.
+It also runs both command-line programs for generation 65. In both
+archives it compares the output to `coverage.json`. The only allowed
 axioms are `propext`, `Classical.choice` and `Quot.sound`. A missing name,
 an extra axiom or a changed statement fails the check. The archive
 comparison expects the pinned toolchain's default pretty-printer.
@@ -61,11 +62,11 @@ The paper's $r$, $\phi^2$, $K(n)$ and $a_k$ correspond to `ρ`, `τ`,
 | 5. Spectra, local ratios and their transition | `Limits`, `Curve`, `Partial`, `Exponent`, `Growth`, `Ratios`, `Switch`, `LogEnclosures`, `Numbers` |
 | 6. Position laws and prefix frequencies | `Prefix`, `Marks`, `Balance`, `Split`, `Singular`, `Positions`, `Uniform`, `Frequencies`, `PeakValue` |
 | 7. Coded Fibonacci word and finite windows | `Edits`, `PairStep`, `FibLaw`, `Transport`, `Variation` |
-| 8. Growing windows and sharpness | `Passage`, `Avoid`, `WindowBounds`, `Width`, `WindowFit`, `Transition`, `Threshold`, `Sporadic` |
+| 8. Growing windows and sharpness | `Passage`, `Avoid`, `WindowBounds`, `Width`, `WindowFit`, `Transition`, `Threshold`, `Sporadic`, `Gaps`, `GapStack`, `GapStarts`, `GapLaw` |
 | 9. Refined counts and positions of even letters | `ClockNear`, `EvenPrefix`, `FourPosition` |
 
-There are 24 numbered results and four supporting entries in the checked
-inventory. It records 163 distinct declarations with their exact Lean
+There are 25 numbered results and four supporting entries in the checked
+inventory. It records 173 distinct declarations with their exact Lean
 types. For example, `window_transition` bounds the maximum of two
 one-sided errors. The event of seeing a five has zero probability under
 the coded Fibonacci law, so its empirical probability is at most the
@@ -137,6 +138,39 @@ generation to the nearest integer and computes four window probabilities
 from histograms of gaps. For $n=937$ the values at widths 47 and
 4,870,847 round to 0.27243 and 0.87076. The corresponding limiting
 predictions round to 0.36714 and 0.86801.
+
+## Check the finite window probabilities
+
+From `lean/`, run
+
+```sh
+lake build windowCounts
+.lake/build/bin/windowCounts 937 47 4870847
+```
+
+The columns are generation, width, number of valid starts and number
+of starts whose windows contain a five. One can supply several widths.
+The program also works with `lake env lean --run Windows.lean` followed
+by the same arguments. It needs only the Lean standard library and
+the accompanying stack files. The full theorem connecting the executable
+with the real probability in Section 8 uses mathlib.
+
+The stack in Proposition 8.3 retains an outside gap at each end and
+one internal count, or just the length if the row contains no five.
+`Gaps.gap_sum` verifies the exact sum over gaps. `Gaps.count_correct`
+proves equality with a scan at every start. For width zero,
+`Gaps.count_zero` gives the number of letters plus one, which the
+command uses to recover the denominator. `Gaps.hits_probability`
+proves the ratio is $V_{L_n,s}$ for $1 \le s \le L_n$.
+
+Run `make windows` in the repository to compare integer numerators
+and denominators with direct scans through generation 20 and the
+independent Python calculation at every finite point in Figure 2.
+The test covers 730 direct counts and 1,351 cases on the shared tree.
+The latter include all 1,299 plotted pairs, the 60 observations at 15
+sampled generations and the rounding of the two reported percentages. The larger numerical
+outputs are computed by executing the programs. The example at
+$(n,s)=(65,47)$ is checked directly by the kernel in `Gaps.example_65`.
 
 ## Rebuild the figures and paper
 

@@ -54,12 +54,33 @@ Figure~\ref{fig:cross} compares the limit with finite counts.
 For example, in \(W_{937}\) windows of length \(47\) contain a five
 in \(27.24\%\) of cases, compared with \(36.71\%\) from
 \eqref{eq:cross}. At length \(4\,870\,847\), these figures are
-\(87.08\%\) and \(86.80\%\). Both observations can be computed
-directly from the run operation. If \(g_i\) are the gaps free of
-fives, including the ends, the number of avoiding starts is
-\(\sum_i\max(0,g_i+1-s)\). A tree of concatenations stores repeated
-subwords once. Each gap between successive fives arises at the
-unique join that separates those two occurrences.
+\(87.08\%\) and \(86.80\%\). These counts do not require expanding \(W_n\).
+
+\begin{proposition}\label{prop:gaps}
+Let \(g_i\) be the lengths of the gaps free of fives in \(W_n\),
+including the two ends, with just one gap if there are no fives.
+For \(1\le s\le L_n\),
+\[
+ (L_n+1-s)(1-V_{L_n,s})=\sum_i\max(0,g_i+1-s).
+\]
+For a fixed \(s\), one record per row suffices to compute this sum.
+From generation 12 through \(n\ge12\) there are at most \(n(n-12)\)
+joins at levels below the current depth, and the stack at \(n\)
+has at most \(n-3\) records.
+\end{proposition}
+\begin{proof}
+Each avoiding window belongs to one gap. For a row free of fives
+store its length. Otherwise store the lengths of its two outside
+gaps and the sum for its internal gaps. A cut at a join shortens
+only outside gaps, since it never deletes a five. Concatenate the
+trimmed rows and the inserted word in order. Whenever both pieces
+contain a five, the two meeting gaps form one new internal gap.
+If one piece has no five it merely extends an outside gap.
+The final row and any extra rows are computed directly from
+\eqref{eq:transitions}. There are \(d\) joins at levels \(j<d\)
+and \(d+1\) records. At generation \(a\ge12\) we have \(d\le a-4\)
+by \eqref{eq:height}, giving the bounds.
+\end{proof}
 
 \subsection{Cutting the tree of rows}
 Write \(X_j(a)=R^j(W_a)\), and abbreviate

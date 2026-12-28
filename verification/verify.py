@@ -91,6 +91,19 @@ def audit(expected):
             raise
 
 
+def check_commands():
+    # These small outputs also occur in Streaming.generation_65 and Gaps.example_65.
+    for file, args, expected in [
+        ("Histograms.lean", ["65", "65"],
+         "65 10228800161220 7234809810295 68255 2374506729089 159640 619483393941"),
+        ("Windows.lean", ["65", "47"], "65 47 10228800161174 8338627760772"),
+    ]:
+        output = run("lake", "env", "lean", "--run", file, *args, capture=True)
+        if output.strip() != expected:
+            raise ValueError(f"Check {file} output for generation 65: {output}")
+    print("Both command-line programs reproduced the generation 65 checks.")
+
+
 def replay():
     # One module at a time, using a larger stack on Unix.
     if os.name == "posix":
@@ -149,6 +162,7 @@ def main():
         if output != report["lean_output"]:
             raise ValueError("Lean output differs from the packaged statements and axioms")
         print("All printed statements and axiom reports match coverage.json.")
+    check_commands()
     if args.replay:
         replay()
 

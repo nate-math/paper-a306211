@@ -130,7 +130,7 @@ theorem Trace.rim {h q ts z extra z'} (tr : Trace h q ts z extra z')
     (high : j ≤ (shift ts z extra).length) :
     border h z' (join q x (R x)) (shift ts z extra) j := by
   induction tr generalizing x j with
-  | @step h q q' t ts z extra z' law hi bal tail ih =>
+  | @step h q q' t ts z extra z' law _pick hi bal tail ih =>
     have hl := ((Bool.and_eq_true _ _).mp law).1
     have hat := (Bool.and_eq_true _ _).mp hx
     have ho := ((Bool.and_eq_true _ _).mp hat.1).1

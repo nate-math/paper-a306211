@@ -118,11 +118,34 @@ def concord (h : Head) (z z' : Leaf) (ta tb : Tag) (q : Cut) : Prop :=
 instance (h : Head) (z z' : Leaf) (ta tb : Tag) (q : Cut) :
     Decidable (concord h z z' ta tb q) := by unfold concord; infer_instance
 
+/-- Lookup for the next cut. Defaults outside the reachable cases do not matter.
+Each trace step checks the table entry as well as the two local joins. -/
+def nextCut (h : Head) (t : Tag) (q : Cut) : Cut :=
+  match h with
+  | .h0 | .h1 => plain
+  | .h2 => match t with
+    | .a => X [4] | .c => X [2] | .d => X [5] | _ => plain
+  | .h3 => match t with
+    | .a => X [5] | .c => X [3] | .d => X [3,1,1] | _ => U [1]
+  | .h4 | .ev => match t with
+    | .a => if q = plain then plain else T [5]
+    | .b => if q = X [5] then U [] else V [3]
+    | .c => T [3]
+    | .d => Z [3]
+    | .e => V [3]
+  | .h5 | .od => match t with
+    | .a => if q = U [] then X [5] else U [1,1]
+    | .b => if q = plain then plain else U [1]
+    | .c => Z []
+    | .d => X [3,1,1]
+    | .e => plain
+
 /-- Retain the checks for every step of the certificate. -/
 inductive Trace : Head → Cut → List Tag → Leaf → List Tag → Leaf → Prop where
   | step {h : Head} {q q' : Cut} {t : Tag} {ts : List Tag}
       {z : Leaf} {extra : List Tag} {z' : Leaf}
       (law : lawOK h t q q' = true)
+      (pick : nextCut h t q = q')
       (hi : intact h t q = true)
       (bal : concord h z z' t (top ts z) q)
       (tail : Trace h.next q' ts z extra z') :
@@ -142,6 +165,8 @@ theorem Trace.loop {h : Head} {q q' : Cut} {u v : Tag} {ts : List Tag}
     (hcycle : h.next.next = h)
     (law1 : lawOK h u q q' = true)
     (law2 : lawOK h.next v q' q = true)
+    (pick1 : nextCut h u q = q')
+    (pick2 : nextCut h.next v q' = q)
     (hi1 : intact h u q = true)
     (hi2 : intact h.next v q' = true)
     (bal1 : concord h z z' u v q)
@@ -152,8 +177,8 @@ theorem Trace.loop {h : Head} {q q' : Cut} {u v : Tag} {ts : List Tag}
   induction n with
   | zero => exact ih
   | succ n hyp =>
-    apply Trace.step law1 hi1 bal1
-    apply Trace.step law2 hi2
+    apply Trace.step law1 pick1 hi1 bal1
+    apply Trace.step law2 pick2 hi2
     · cases n
       · exact bal3
       · exact bal2
@@ -166,10 +191,10 @@ local macro "balance" : tactic =>
   `(tactic| (intro hh; first | contradiction | rfl | (rw [topB]; rfl) | (generalize top _ _ = tp; cases tp <;> rfl)))
 
 local macro "move " q:term : tactic =>
-  `(tactic| apply Trace.step (q' := $q) (by decide) (by decide) (by balance))
+  `(tactic| apply Trace.step (q' := $q) (by decide) rfl (by decide) (by balance))
 
 local macro "cycle " q:term : tactic =>
-  `(tactic| apply Trace.loop (q' := $q) rfl (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by balance))
+  `(tactic| apply Trace.loop (q' := $q) rfl (by decide) (by decide) (by rfl) (by rfl) (by decide) (by decide) (by decide) (by decide) (by balance))
 
 local macro "finishLeaf" : tactic =>
   `(tactic| exact Trace.stop (by decide) (by decide))

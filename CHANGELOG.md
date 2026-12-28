@@ -10,6 +10,8 @@
   positions and asymptotics of twos and fours.
 * Proved the sharp window-length criterion, its transition profile
   and the counterexample when monotonicity is dropped.
+* Added a verified counter for windows containing a five. The stack
+  retains gap summaries and uses the same join rules as the proof.
 * Certified the displayed growth and peak constants with rational
   enclosures and proved the bit length estimate for the counter output.
 * Added a Lean 4.36.0 proof inventory for the numbered results, exact

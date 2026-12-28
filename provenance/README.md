@@ -35,9 +35,12 @@ Python computes the plots and independent numerical comparisons.
 The formal and computational coverage is in `publication.toml`. The
 formal results assume the definitions and pinned dependencies in this
 repository. The audit prints the exact statement and axioms for each
-listed declaration. The cost interpretation, plots, rounding, historical
-attribution and correspondence between mathematical prose and Lean
-require separate review.
+listed declaration. The growth and peak constants have certified rational
+bounds. The algorithm for the finite window counts is verified, and
+the Python figures use a second calculation based on shared subwords.
+The arithmetic cost interpretation, plots, reported percentages in
+Section 8, historical attribution and correspondence between mathematical
+prose and Lean require separate review.
 
 Before a public deposit the contributor should confirm the byline and
 rights, review the mathematics and references, and complete the

@@ -47,7 +47,7 @@ theorem Trace.isolates {h q ts z extra z'}
     (iso : isolated h x ts) :
     isolated h (join q x (R x)) (shift ts z extra) := by
   induction tr generalizing x with
-  | @step h q q' t ts z extra z' law hi bal tail ih =>
+  | @step h q q' t ts z extra z' law _pick hi bal tail ih =>
     have hl := (Bool.and_eq_true _ _).mp law
     have hat := (Bool.and_eq_true _ _).mp hx
     have ho := ((Bool.and_eq_true _ _).mp hat.1).1
@@ -89,7 +89,7 @@ theorem Trace.joins {h q ts z extra z'} (tr : Trace h q ts z extra z')
     {x : Word} (hx : fits h x ts z = true) {j : Nat} (hj : j < ts.length) :
     Fuses (row x j) (row x (j+1)) (row (join q x (R x)) j) := by
   induction tr generalizing x j with
-  | @step h q q' t ts z extra z' law hi bal tail ih =>
+  | @step h q q' t ts z extra z' law _pick hi bal tail ih =>
     have hl := ((Bool.and_eq_true _ _).mp law).1
     have hat := (Bool.and_eq_true _ _).mp hx
     have ho := ((Bool.and_eq_true _ _).mp hat.1).1
@@ -137,7 +137,7 @@ theorem Trace.pascal {h q ts z extra z'} (tr : Trace h q ts z extra z')
     tally h z' (join q x (R x)) (shift ts z extra) j =
       tally h z x ts j + tally h z x ts (j+1) + pulse z' ts.length j := by
   induction tr generalizing x j with
-  | @step h q q' t ts z extra z' law hi bal tail ih =>
+  | @step h q q' t ts z extra z' law _pick hi bal tail ih =>
     have hl := ((Bool.and_eq_true _ _).mp law).1
     have hat := (Bool.and_eq_true _ _).mp hx
     have ho := ((Bool.and_eq_true _ _).mp hat.1).1
@@ -442,7 +442,7 @@ theorem Trace.rate {h q ts z extra z'} (tr : Trace h q ts z extra z')
     rated h z' (join q x (R x)) (shift ts z extra) j + 2*(born z' : Int) =
       rated h z x ts j + rated h z x ts (j+1) := by
   induction tr generalizing x j with
-  | @step h q q' t ts z extra z' law hi bal tail ih =>
+  | @step h q q' t ts z extra z' law _pick hi bal tail ih =>
     have hl := ((Bool.and_eq_true _ _).mp law).1
     have hat := (Bool.and_eq_true _ _).mp hx
     have ho := ((Bool.and_eq_true _ _).mp hat.1).1
