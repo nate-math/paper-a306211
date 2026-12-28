@@ -58,14 +58,10 @@ separates formal results, written cost estimates and numerical illustrations.
 The Lean check covers the stated formal propositions. It takes mathematical
 review to check that the prose expresses them correctly.
 
-Pull requests and pushes to `main` check the source list and claim metadata
-and compile the PDF.
-A push to `main` also runs Lean if it changes files under `lean/`, Python or
-shell scripts under `verification/`, or the Lean settings, formal
-declarations, proof status or assumptions in `publication.toml`. Edits to the
-abstract or manuscript alone skip Lean.
-To run Lean on any branch, select **Actions → Check publications → Run workflow**
-and choose the branch.
+The [publication workflow](.github/workflows/checks.yml) runs on the
+project's self-hosted runners only while the repository is private. On a
+public checkout, run the verification command above locally. Use
+`make release` to check the manuscript and archives as well.
 
 ## Palomar
 
