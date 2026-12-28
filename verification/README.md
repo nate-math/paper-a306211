@@ -38,7 +38,7 @@ To check the core in isolation, from the directory containing `lean/` run
 (cd lean && lean -DwarningAsError=true Paper/Stack.lean)
 ```
 
-With [math-publish](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7)
+With [math-publish](https://github.com/nate-math/math-publish/tree/c11721f3e5615033cdbfda66a9740bd6b7a251d7)
 installed in a repository checkout, `make verify` writes
 `build/coverage.json` and `build/lean-audit.txt`, then checks the axiom
 list. `make replay` performs the longer check. The import index
@@ -67,8 +67,8 @@ The paper's $r$, $\phi^2$, $K(n)$ and $a_k$ correspond to `ρ`, `τ`,
 | 9. Refined counts and positions of even letters | `ClockNear`, `EvenPrefix`, `FourPosition` |
 
 There are 25 numbered results and four supporting entries in the checked
-inventory. It records 173 distinct declarations with their exact Lean
-types. For example, `window_transition` bounds the maximum of two
+inventory. It records 174 distinct declarations with their exact Lean
+types, including the block existence lemma used by the [Palomar comparison](../README.md#palomar). For example, `window_transition` bounds the maximum of two
 one-sided errors. The event of seeing a five has zero probability under
 the coded Fibonacci law, so its empirical probability is at most the
 total variation distance. The single maximum therefore controls both

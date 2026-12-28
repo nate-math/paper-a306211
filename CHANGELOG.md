@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+* Prepared a Palomar comparison for selected results. The independent
+  statement file and solution imports stay outside the release archives.
+* Added module headers to the two command-line programs and moved the
+  unchanged Apache 2.0 license to the repository root.
+
+## [Hexagon 2612.10019v1](https://hexagonmath.org/abs/2612.10019v1) · 2026-12-28
+
 * Proved the five-letter alphabet of A306211 and the complete last-letter
   pattern of A306333, including the early generations.
 * Derived exact counts and a generating function for fives. Added a
@@ -17,5 +24,5 @@
 * Added a Lean 4.36.0 proof inventory for the numbered results, exact
   comparisons with the Python stream and two reproducible vector figures.
 
-There is no publication identifier for this draft. The local release
-manifests identify each build by commit and archive digests.
+The 61 files under `anc/lean/` in the [published source tree](https://hexagonmath.org/api/v1/works/2612.10019v1/source)
+match the Lean project at [a5cd75f](https://github.com/nate-math/paper-a306211/tree/a5cd75f1cfc0c1910ceed81dba698515939542f9/lean).

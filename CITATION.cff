@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "This repository accompanies an unpublished manuscript. Cite the version and commit used."
+message: "Cite Hexagon 2612.10019v1 and the proof commit used."
 title: "Growth and frequencies of the five symbols in OEIS A306211"
 authors:
   - given-names: "Nathan M."
@@ -13,7 +13,8 @@ keywords:
 type: software
 license: Apache-2.0
 preferred-citation:
-  type: unpublished
+  type: preprint
+  url: https://hexagonmath.org/abs/2612.10019v1
   license: CC-BY-4.0
   title: "Growth and frequencies of the five symbols in OEIS A306211"
   authors:

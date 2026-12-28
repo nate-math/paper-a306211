@@ -82,24 +82,28 @@ def main():
         sources = {name: archive.read(name) for name in archive.namelist()}
     paper = doc["paper"]
     paths = {"lean/lean-toolchain", "lean/lakefile.toml", "lean/lake-manifest.json"}
+    excluded = {f"lean/{p}" for p in doc["lean"].get("exclude", [])}
+    require(excluded == {"lean/Challenge.lean", "lean/Solution.lean"},
+            "Exclude only the two Palomar comparison modules")
     paths.update(p for p in git("ls-tree", "-r", "--name-only", head, "lean").splitlines()
-                 if p.endswith(".lean"))
+                 if p.endswith(".lean") and p not in excluded)
     require("lean/Paper.lean" in paths and "lean/Paper/Stack.lean" in paths,
             "Lean sources missing")
     proof = {p: release_source(p, head) for p in paths}
     expected = {p: release_source(f"paper/{p}", head)
                 for p in paper["sources"] + paper["ancillary"]}
     expected.update({f"anc/{p}": data for p, data in proof.items()})
-    expected["anc/LICENSE.txt"] = release_source("LICENSE.md", head)
-    for license_id in doc["licenses"].values():
-        path = f"LICENSES/{license_id}.txt"
-        expected[f"anc/{path}"] = release_source(path, head)
+    expected["anc/LICENSE.txt"] = release_source("NOTICE.md", head)
+    manuscript = doc["licenses"]["manuscript"]
+    software = doc["licenses"]["software"]
+    expected[f"anc/LICENSES/{manuscript}.txt"] = release_source(f"LICENSES/{manuscript}.txt", head)
+    expected[f"anc/LICENSES/{software}.txt"] = release_source("LICENSE", head)
     require(sources == expected, "Packaged paper, licenses or Lean sources differ from the source commit")
 
     proof["verify.py"] = release_source("verification/verify.py", head)
     proof["coverage.json"] = coverage
     extras = {f"anc/{p}": proof[p] for p in ("verify.py", "coverage.json")}
-    proof["LICENSE"] = sources[f"anc/LICENSES/{doc['licenses']['software']}.txt"]
+    proof["LICENSE"] = sources[f"anc/LICENSES/{software}.txt"]
     require(sources.keys().isdisjoint(extras), "Duplicate ancillary file")
     manifest = {"commit": head, "main.pdf": digest((BUILD / "main.pdf").read_bytes()),
                 "coverage.json": digest(coverage)}
