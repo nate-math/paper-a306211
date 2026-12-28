@@ -13,11 +13,12 @@ From a repository checkout run
 python3 verification/verify.py --cache
 ```
 
+In the standard Hexagon archive run `(cd anc/lean && lake build Paper)`.
 In the standalone proof archive run `python3 verify.py --cache` from
-its root. In the full source archive run `python3 anc/verify.py --cache`.
+its root. In the supplemental full source archive run `python3 anc/verify.py --cache`.
 The script fetches just the imported mathlib cache, runs `lake build Paper`
 and asks Lean for the types and axiom dependencies of the inventory.
-It also runs both command-line programs for generation 65. In both
+It also runs both command-line programs for generation 65. In both supplemental
 archives it compares the output to `coverage.json`. The only allowed
 axioms are `propext`, `Classical.choice` and `Quot.sound`. A missing name,
 an extra axiom or a changed statement fails the check. The archive
@@ -37,7 +38,7 @@ To check the core in isolation, from the directory containing `lean/` run
 (cd lean && lean -DwarningAsError=true Paper/Stack.lean)
 ```
 
-With [math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9)
+With [math-publish](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7)
 installed in a repository checkout, `make verify` writes
 `build/coverage.json` and `build/lean-audit.txt`, then checks the axiom
 list. `make replay` performs the longer check. The import index

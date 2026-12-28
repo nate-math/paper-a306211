@@ -68,30 +68,42 @@ mkdir -p build
 ```
 
 For packaged releases install
-[math-publish](https://github.com/nate-math/math-publish/tree/50e8233d83cbbc036c02cfafa91309887499b0d9).
+[math-publish](https://github.com/nate-math/math-publish/tree/766b25fa612d4014d3ab5006a0fbf5a35bd5c2c7).
 Use `make release` at a clean commit. The standard packages and the
 supplemental Lean packages have separate fingerprints.
 
 | File under `build/` | Contents |
 | --- | --- |
 | `main.pdf` | Print manuscript |
-| `arxiv.zip` | TeX sources and two vector figures |
-| `hexagon.zip` | Standard package with the Python scripts |
+| `arxiv.zip` | TeX sources, two vector figures and manuscript license |
+| `hexagon.zip` | Standard package with Python scripts, Lean sources and licenses |
 | `hexagon-lean.zip` | Complete source package with the Lean project, verifier and checked statements under `anc/` |
 | `lean.zip` | Standalone Lean project, verifier and checked statements |
 | `coverage.json`, `lean-audit.txt` | Claim inventory and Lean output |
 | `proof-guide.html` | Local, searchable statement comparison, built with `make review` after `make release` |
 | `release.json`, `bundles.json` | Commit and SHA-256 digests |
 
-The pinned publisher does not yet include Lean sources in its list of
-ancillary extensions. [The bundler](verification/bundle.py) adds them to
-a separate ZIP from the same clean commit. To include the proofs in
-a Hexagon source upload, select `hexagon-lean.zip`. The stock
-`math-publish hexagon plan` targets `hexagon.zip`, which omits them.
+The standard Hexagon package includes the Lean project in `anc/lean/`.
+[The bundler](verification/bundle.py) verifies the packaged sources
+against the release commit. It adds the verifier and checked statements
+to `hexagon-lean.zip` and also produces a standalone `lean.zip`.
+The stock `math-publish hexagon plan` targets `hexagon.zip`.
 
 This is a draft. The contributor must review the mathematics, sources,
 [tool contributions](provenance/README.md), rights and
-[deposit terms](https://hexagonmath.org/about), select the license,
+[deposit terms](https://hexagonmath.org/about), confirm the license,
 text origin and human understanding fields, and complete the declarations
 in `publication.toml`. Record any published version and proof commit in
 [the version history](CHANGELOG.md).
+
+## Licensing
+
+[LICENSE.md](LICENSE.md) covers the manuscript, LaTeX sources, original
+figures and PDF under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). Lean proofs,
+scripts and build tooling use [Apache 2.0](LICENSES/Apache-2.0.txt).
+Third-party material keeps its original terms. See [CITATION.cff](CITATION.cff)
+for citation details.
+
+Both source archives include the notice and the manuscript license under
+`anc/`. The Hexagon archive also includes the software license when it
+contains code. Review the terms and the author declarations before submission.

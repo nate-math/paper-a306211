@@ -1,4 +1,4 @@
-"""Add the checked Lean project to a local math-publish release.
+"""Supplement a math-publish release with the verifier and checked statements.
 
 The stock arxiv.zip, hexagon.zip and release.json stay intact. This
 supplement is a separate upload candidate with its own fingerprint.
@@ -81,19 +81,25 @@ def main():
     with ZipFile(BytesIO(stock)) as archive:
         sources = {name: archive.read(name) for name in archive.namelist()}
     paper = doc["paper"]
-    require(sources == {p: release_source(f"paper/{p}", head)
-                        for p in paper["sources"] + paper["ancillary"]},
-            "Packaged paper differs from the source commit")
-
     paths = {"lean/lean-toolchain", "lean/lakefile.toml", "lean/lake-manifest.json"}
     paths.update(p for p in git("ls-tree", "-r", "--name-only", head, "lean").splitlines()
                  if p.endswith(".lean"))
     require("lean/Paper.lean" in paths and "lean/Paper/Stack.lean" in paths,
             "Lean sources missing")
     proof = {p: release_source(p, head) for p in paths}
+    expected = {p: release_source(f"paper/{p}", head)
+                for p in paper["sources"] + paper["ancillary"]}
+    expected.update({f"anc/{p}": data for p, data in proof.items()})
+    expected["anc/LICENSE.txt"] = release_source("LICENSE.md", head)
+    for license_id in doc["licenses"].values():
+        path = f"LICENSES/{license_id}.txt"
+        expected[f"anc/{path}"] = release_source(path, head)
+    require(sources == expected, "Packaged paper, licenses or Lean sources differ from the source commit")
+
     proof["verify.py"] = release_source("verification/verify.py", head)
     proof["coverage.json"] = coverage
-    extras = {f"anc/{p}": data for p, data in proof.items()}
+    extras = {f"anc/{p}": proof[p] for p in ("verify.py", "coverage.json")}
+    proof["LICENSE"] = sources[f"anc/LICENSES/{doc['licenses']['software']}.txt"]
     require(sources.keys().isdisjoint(extras), "Duplicate ancillary file")
     manifest = {"commit": head, "main.pdf": digest((BUILD / "main.pdf").read_bytes()),
                 "coverage.json": digest(coverage)}

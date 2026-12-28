@@ -1,5 +1,12 @@
 name: Check publications
-on: [push, pull_request]
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -39,15 +46,12 @@ jobs:
               with open(os.environ["GITHUB_OUTPUT"], "a") as f:
                   print("lean=yes", file=f)
           PY
-      - name: Compile print edition when TeX is installed
+      - name: Compile print edition
+        working-directory: paper
         run: |
-          if command -v pdflatex >/dev/null; then
-            cd paper
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-            pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
-          else
-            echo "::notice::No TeX on this runner. Verify the PDF with make release locally."
-          fi
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error main.tex
+          test -s main.pdf
 
   lean:
     needs: check

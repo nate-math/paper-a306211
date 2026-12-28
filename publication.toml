@@ -6,6 +6,10 @@ sources = [
 ]
 ancillary = ["anc/counts.py", "anc/observations.py", "anc/plots.py"]
 
+[licenses]
+manuscript = "CC-BY-4.0"
+software = "Apache-2.0"
+
 [lean]
 module = "Paper"
 
@@ -405,8 +409,8 @@ tags = ["combinatorics on words", "run lengths", "Fibonacci word", "OEIS A306211
 authors = [{name = "Nathan M. Nichols"}]
 submittingContributorIndex = 0
 sponsorName = "Nathan M. Nichols"
-# The contributor must select the license, text origin and human review level.
-license = ""
+license = "CC BY 4.0"
+# Text origin and human review remain for the contributor to declare.
 authorshipMode = ""
 humanUnderstanding = ""
 provenance = """The original run-stack argument and Lean core come from the A306211 project in proj-oeis. OpenAI Codex helped develop the mathematics, including the growing-window criterion, wrote the present TeX draft and Lean extension, and prepared and ran the numerical checks. Lean 4 and mathlib check the statements recorded in the proof inventory. The plots and the interpretation of record counts as arithmetic costs are separate from those checks."""
