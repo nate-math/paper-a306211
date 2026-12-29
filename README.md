@@ -119,7 +119,7 @@ supplemental Lean packages have separate fingerprints.
 | File under `build/` | Contents |
 | --- | --- |
 | `main.pdf` | Print manuscript |
-| `arxiv.zip` | TeX sources, two vector figures and manuscript license |
+| `arxiv.zip` | TeX sources, four vector figures and manuscript license |
 | `hexagon.zip` | Standard package with Python scripts, Lean sources and licenses |
 | `hexagon-lean.zip` | Complete source package with the Lean project, verifier and checked statements under `anc/` |
 | `lean.zip` | Standalone Lean project, verifier and checked statements |

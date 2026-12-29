@@ -134,8 +134,18 @@ Chaffin found that about \(6.1\%\) of the letters in \(W_{65}\)
 were fives \cite{oeis}. Our exact counts give
 \(F_{65}=619\,483\,393\,941\) and \(L_{65}=10\,228\,800\,161\,220\).
 The proportion \(F_n/L_n\) tends to zero, even though
-\(F_n\) grows exponentially. The choice of generation helps explain
-the observation.
+\(F_n\) grows exponentially. As Figure~\ref{fig:frequency} shows,
+the fives nearly disappear between peaks.
+
+\begin{figure}[!ht]
+\centering
+\includegraphics[width=\linewidth]{frequency.pdf}
+\caption{The percentage of fives in \(W_n\) for \(90\le n\le4200\).
+It falls from \(4.49\%\) at \(n=125\) to less than \(0.000004\%\)
+at \(n=350\), then rises to \(2.36\%\) at \(n=476\).
+Each tick doubles the generation number.}
+\label{fig:frequency}
+\end{figure}
 
 To see why, count the fives in each row of the stack of run transforms.
 Adding a single correction bit to each count in the deeper rows gives
@@ -149,8 +159,7 @@ term of \(L_n\).
 After rescaling, the count of fives follows a binomial mass function
 and the length follows its cumulative distribution. The centers of the
 resulting Gaussian peaks are \(c\,2^k+k+3\). For \(k=4\) the center
-is \(64.89\) to two decimal places. Chaffin's computation landed
-almost exactly at a peak.
+is approximately \(64.89\), almost exactly where Chaffin stopped.
 
 Figure~\ref{fig:growth} shows why the growth order alone misses
 these peaks. The normalized lengths \(n^\alpha L_n/\phi^n\)
@@ -163,7 +172,6 @@ asymptotically contains two thirds of its fives at \(n=4\cdot2^k\)
 and half at \(n=6\cdot2^k\). Even at the peaks, their frequency is
 only of order \(1/\sqrt n\).
 
-\suppressfloats[t]
 \begin{figure}[!ht]
 \centering
 \includegraphics[width=\linewidth]{growth.pdf}
@@ -197,7 +205,6 @@ Sections~\ref{sec:windows} and~\ref{sec:cross} study blocks of fixed and
 growing length. Section~\ref{sec:evenprefix} returns to the rarer even
 letters and locates the \(j\)-th four.
 
-\newpage
 \input{stack}
 \input{counts}
 \input{computation}

@@ -2,7 +2,8 @@
 sources = [
   "main.tex", "stack.tex", "counts.tex", "computation.tex", "profiles.tex",
   "limits.tex", "positions.tex", "patterns.tex", "crossover.tex", "even.tex",
-  "verification.tex", "references.tex", "growth.pdf", "crossover.pdf",
+  "verification.tex", "references.tex",
+  "frequency.pdf", "growth.pdf", "peaks.pdf", "crossover.pdf",
 ]
 ancillary = ["anc/counts.py", "anc/observations.py", "anc/plots.py"]
 
