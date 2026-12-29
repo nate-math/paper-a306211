@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Defined the stack in the introduction and worked through the
+  correction to the count of fives at generation 14. Added tables
+  showing Pascal's rule and the first extra row of ones.
 * Restored the plot of the percentage of fives by generation
   and the comparison of two peaks with their Gaussian limit from
   *Why the sixth symbol never appears*. The peak comparison uses the
