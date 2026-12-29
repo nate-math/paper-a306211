@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+* Restored the plot of the percentage of fives by generation
+  and the comparison of two peaks with their Gaussian limit from
+  *Why the sixth symbol never appears*. The peak comparison uses the
+  displacement defined in Section 4.
 * Prepared a Palomar comparison for selected results. The independent
   statement file and solution imports stay outside the release archives.
 * Added module headers to the two command-line programs and moved the

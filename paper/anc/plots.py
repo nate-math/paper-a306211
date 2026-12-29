@@ -1,6 +1,6 @@
-"""Reproduce both vector figures. See verification/README.md for the environment."""
+"""Reproduce the vector figures. See verification/README.md for the environment."""
 
-from math import exp, log, sqrt
+from math import exp, log, pi, sqrt
 from pathlib import Path
 import sys
 
@@ -8,7 +8,7 @@ import matplotlib as mpl
 mpl.use("Agg")
 import matplotlib.pyplot as plt
 
-from counts import ALPHA, CENTER, CROSSING, LOWER, PHI, SHARP, histograms
+from counts import ALPHA, CENTER, CROSSING, LOWER, PHI, SHARP, SIGMA, histograms
 from observations import examples, observed, predicted
 
 INK = "#182D3B"
@@ -66,6 +66,52 @@ def panels(axes, labels):
     for ax, label in zip(axes.flat, labels):
         ax.set_title(label, loc="left", pad=8, size=11.5)
         ax.grid(axis="y", color="#DDE3E7", linewidth=0.65)
+
+
+def pulses(dest):
+    """The raw frequencies and two peaks in the coordinates of Theorem 4.1."""
+    ns, fractions = [], []
+    profiles = {6: ([], []), 10: ([], [])}
+    for n, length, *_, fives in histograms():
+        if n < 90:
+            continue
+        ns.append(n)
+        fractions.append(fives / length)
+        for k, (xs, ys) in profiles.items():
+            m = 2**k
+            y = (n - CENTER * m - k - 3) / (SIGMA * sqrt(m))
+            if abs(y) <= 3:
+                xs.append(y)
+                # The individual factors overflow floating point at k = 10.
+                ys.append(sqrt(m) * exp(log(fives) - (n - k) * log(PHI)))
+        if n == 4200:
+            break
+
+    fig, ax = plt.subplots(figsize=(6.25, 2.04))
+    fig.subplots_adjust(left=.079, right=.985, bottom=.23, top=.955)
+    ax.grid(axis="y", color="#DDE3E7", linewidth=.65)
+    ax.set_xscale("log", base=2)
+    ticks = [100 * 2**i for i in range(6)]
+    ax.set_xticks(ticks, [f"{n:,}" for n in ticks])
+    ax.set_yticks([i / 100 for i in range(6)], [f"{i}%" for i in range(6)])
+    ax.set(xlim=(90, 4200), ylim=(0, .05), xlabel=r"Generation $n$")
+    ax.plot(ns, fractions, color=TEAL, lw=1.5)
+    fig.savefig(dest / "frequency.pdf", metadata=META)
+    plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(6.25, 2.28))
+    fig.subplots_adjust(left=.079, right=.985, bottom=.215, top=.965)
+    ax.grid(axis="y", color="#DDE3E7", linewidth=.65)
+    for (k, (xs, ys)), color in zip(profiles.items(), (RUST, TEAL)):
+        ax.plot(xs, ys, color=color, lw=1.6 if k == 6 else 2.4, label=rf"$k={k}$")
+    grid = [i / 200 for i in range(-600, 601)]
+    ax.plot(grid, [sqrt(PHI / (2*pi)) * exp(-y*y / 2) for y in grid],
+            color=INK, ls="--", lw=1.1, label="Gaussian limit")
+    ax.set_yticks([i / 10 for i in range(6)])
+    ax.set(xlim=(-3, 3), ylim=(0, .55), xlabel=r"Displacement $y$ from the peak center")
+    ax.legend(loc="upper right", labelspacing=.25)
+    fig.savefig(dest / "peaks.pdf", metadata=META)
+    plt.close(fig)
 
 
 def growth(dest):
@@ -167,5 +213,6 @@ def crossover(dest):
 if __name__ == "__main__":
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
     out.mkdir(exist_ok=True, parents=True)
+    pulses(out)
     growth(out)
     crossover(out)

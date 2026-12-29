@@ -166,7 +166,7 @@ proves the ratio is $V_{L_n,s}$ for $1 \le s \le L_n$.
 
 Run `make windows` in the repository to compare integer numerators
 and denominators with direct scans through generation 20 and the
-independent Python calculation at every finite point in Figure 2.
+independent Python calculation at every finite point in Figure 4.
 The test covers 730 direct counts and 1,351 cases on the shared tree.
 The latter include all 1,299 plotted pairs, the 60 observations at 15
 sampled generations and the rounding of the two reported percentages. The larger numerical
@@ -180,16 +180,25 @@ committed. To reproduce them without changing the working files run
 
 ```sh
 uv run --no-project --python 3.13 --with matplotlib==3.11.2 python paper/anc/plots.py build/figures
+cmp paper/frequency.pdf build/figures/frequency.pdf
 cmp paper/growth.pdf build/figures/growth.pdf
+cmp paper/peaks.pdf build/figures/peaks.pdf
 cmp paper/crossover.pdf build/figures/crossover.pdf
 ```
 
 `make figures` writes to `paper/`. Different library or font versions can
-change PDF bytes. The first plot uses integer counts at generations
-200–16,384, two doubling cycles and three limiting distribution functions.
-The second compares the probability of seeing a five at the two central
-generations 124 and 937 with the limiting curve and shows the dependence
-on position in a peak.
+change PDF bytes. The figures appear in this order.
+
+1. The fraction of fives at generations 90–4,200. The caption uses the
+   exact ratios at generations 125, 350 and 476, rounded for display.
+2. Integer counts at generations 200–16,384, two doubling cycles and
+   three limiting distribution functions.
+3. The rescaled counts for $k=6,10$ against the Gaussian limit in
+   Theorem 4.1. The horizontal coordinate is the paper's displacement
+   $y=(n-cm-k-3)/(\sigma\sqrt m)$, with $m=2^k$.
+4. The probability of seeing a five at the two central generations 124
+   and 937 compared with the limiting curve, and the dependence on
+   position in a peak.
 
 `make release` requires a clean Git commit. It runs the declaration
 checks and generates the two stock source archives. The supplemental
