@@ -63,7 +63,7 @@ gives the third. At a block boundary \(7k\) increases by seven and the
 parity term remains zero.
 \end{proof}
 
-\subsection{One correction bit}
+\subsection{One correction bit}\label{sec:bit}
 For \(n\ge12\) write \(K=K(n)=\max\{k\ge2:a_k\le n\}\).
 Let \(s_n=d+4\) for types \(A,D\), and \(s_n=d+5\) for the other types.
 Then
@@ -78,15 +78,46 @@ For \(k\ge3\) we call \(2^k\) a \emph{scale} and \(a_k\) its
 the sum below. The depth at \(a_k\) is \(2^k-2\). Thus the active
 scales at generation \(n\) have indices \(3\le k\le K(n)\).
 
-For \(4\le j\le d\) define \(\beta(n,j)\) to be one exactly when
-the tag is \(\btag b\) and \(j\) is odd for types \(A,D\) or even for
-types \(B,C,E\). In all other cases it is zero. Form the array
+For \(4\le j\le d\) the rule in the introduction can be written
+in terms of the tags. In \eqref{eq:states} the top row ends in
+\(\word{11}\) exactly in types \(A,D\), and the only tag ending
+in a three is \(\btag b\). Thus \(\beta(n,j)=1\) precisely when
+\(X_j\) has tag \(\btag b\) and \(j\) is odd for types \(A,D\)
+or even for types \(B,C,E\). Otherwise \(\beta(n,j)=0\). Put
 \[
  H(n,j)=C_5(n,j)+\beta(n,j).
 \]
-For \(j>d\) extend the row of values by three ones for \(C\), by a
-single one for \(D,E\), and by no ones for \(A,B\), then by zeros.
-For all \(j\ge0\) set
+Beyond column \(d\) we use auxiliary entries. Append three ones
+for \(C\), a single one for \(D,E\), and no ones for \(A,B\).
+Fill the remaining columns with zeros.
+
+We can now recover the first line of the table in the introduction
+without computing any words at generation 14. The first birth occurs
+at \(a_3=t_3-2=14\), so we add one to each adjacent sum in columns
+4 through \(2^3+1=9\). In these six columns we obtain
+\[
+\begin{array}{l@{\qquad}rrrrrr}
+\toprule
+ j&4&5&6&7&8&9\\ \midrule
+ H(13,j)&5&1&0&0&0&0\\
+ H(13,j)+H(13,j+1)&6&1&0&0&0&0\\
+ \text{Added at the birth}&1&1&1&1&1&1\\ \midrule
+ H(14,j)&7&2&1&1&1&1\\ \bottomrule
+\end{array}
+\]
+The depth at generation 14 is six, so the last three ones are
+auxiliary. The first entry, \(7\), is the same corrected count
+we obtained from the six fives and the final three in \(X_4\).
+At generation 15 ordinary addition resumes.
+
+Each unit added at \(a_k\) contributes to its own column and
+the column to its left at the next step, as long as the columns
+are at least four. To reach column \(j\ge4\) from column \(j+u\)
+in \(b=n-a_k\) steps, choose the \(u\) steps on which to move
+left and stay in place on the others. There are \(\binom bu\)
+choices. Summing over the starting columns \(j\) through \(2^k+1\)
+and then over births gives the following sum. We also define it
+for \(0\le j<4\) for use with the first four levels.
 \begin{equation}\label{eq:J}
  J(n,j)=\sum_{\substack{k\ge3\\a_k\le n}}
     \ \sum_{u=0}^{2^k+1-j}\binom{n-a_k}{u}.

@@ -103,10 +103,29 @@ propagate through successive run transforms. For instance, every
 run of \(\word{121212}\) has length one, but applying \(R\) twice
 gives \(R(\word{111111})=\word6\).
 
-Our proof tracks the boundaries through a stack of successive
-transforms of \(W_n\). From generation 12 on, exactly one row of
-this stack ends in a four. Following that row until it reaches
-the top tells us when \(W_n\) itself ends in a four.
+\subsection*{The stack of run transforms}
+Fix a generation \(n\). Write \(W_n\) at the top of a column and
+apply \(R\) to each word to get the word immediately below it.
+We call the resulting list of words a \emph{stack}. Here are its
+first four rows, with an example on the right.
+\[
+\begin{array}{l@{\qquad\qquad}l}
+ \text{Generation }n&\text{Generation }5\\[2pt]
+ X_0=W_n&X_0=\word{11221221}\\
+ X_1=R(W_n)&X_1=\word{22121}\\
+ X_2=R^2(W_n)&X_2=\word{2111}\\
+ X_3=R^3(W_n)&X_3=\word{13}\\
+ \multicolumn{1}{c}{\vdots}&\multicolumn{1}{c}{\vdots}
+\end{array}
+\]
+Moving down one row applies \(R\). Moving to the next generation
+concatenates the top two rows to give \(W_{n+1}=X_0X_1\), then
+builds a new stack from that word.
+
+The proof keeps only a finite number of rows at each generation
+(Section~\ref{sec:stack}). From generation 12 on, exactly one of
+these rows ends in a four. Following that row until it reaches the
+top tells us when \(W_n\) itself ends in a four.
 
 \begin{theorem}\label{thm:end}
 Let \(e_n\) denote the last letter of \(W_n\) and put
@@ -117,6 +136,10 @@ More explicitly the first ten values form \(\word{1121111311}\) and
      =\word{4}\,(\word{13})^{2^{k-1}-1}\,\word{11}.
 \]
 \end{theorem}
+
+For example, \(e_{16}\cdots e_{24}=\word{4}(\word{13})^3\word{11}
+=\word{413131311}\). Each digit here is the last letter of a
+different generation.
 
 Write \(L_n=|W_n|\), let \(C_i(n)\) count \(i\) in \(W_n\), and put
 \(F_n=C_5(n)\). A star on a count refers to the first \(N\) letters of
@@ -147,14 +170,71 @@ Each tick doubles the generation number.}
 \label{fig:frequency}
 \end{figure}
 
-To see why, count the fives in each row of the stack of run transforms.
-Adding a single correction bit to each count in the deeper rows gives
-an array governed by Pascal's rule. For each \(k\ge3\), a new
-interval of ones enters the array at generation \(t_k-2\), two
-steps before the last letter of the word is a four.
-Summing the resulting binomial coefficients gives the main term of
-\(F_n\). Weighting the same array by Fibonacci numbers gives the main
-term of \(L_n\).
+\subsection*{Counting fives in the stack}
+Let \(C_5(n,j)\) count the fives in row \(X_j\) at generation \(n\).
+Since \(W_{n+1}=X_0X_1\), we have
+\[
+ F_{n+1}=C_5(n,0)+C_5(n,1).
+\]
+Does adding neighboring counts work farther down the stack?
+At generation 14, \(X_4\) contains six fives and \(X_5\) contains
+two. Yet at generation 15, row four contains \emph{nine} fives.
+Where did the extra five come from?
+
+In this step the new row three is \(X_3X_4\). The last run of
+\(X_3\) is \(\word{111}\) and the first run of \(X_4\) is \(\word{11}\).
+Transforming the two words separately gives \(\word{3}\) and
+\(\word{2}\) at the join. Transforming them together gives a
+single \(\word{5}\).
+
+From generation 12 on, we account for such joins by adding a
+\emph{correction bit} \(\beta(n,j)\) to each count at a retained
+level \(j\ge4\). Choose the odd levels if \(W_n\) ends in
+\(\word{11}\) and the even levels otherwise. The bit is one if
+the level is chosen and \(X_j\) ends in a three, and zero otherwise.
+The bit changes only the count used in the calculation.
+
+For example, \(W_{14}\) ends in \(\word{51}\), so we choose even
+levels. Row four ends in \(\word{13}\), so its adjusted count is
+\(6+1=7\). Row five has odd index, so its count stays at two.
+
+Arrange the adjusted counts \(H(n,j)=C_5(n,j)+\beta(n,j)\) in a
+table with a row for each generation and a column for each level.
+With one exception described below, each entry is the sum of the
+entry directly above it and the entry diagonally above to its right.
+This is Pascal's rule with the columns aligned,
+\[
+ H(n+1,j)=H(n,j)+H(n,j+1).
+\]
+Here are three columns of the table and the sums we can read off.
+\[
+\begin{array}{c@{\quad}rrr}
+\toprule
+ n & j=4 & j=5 & j=6\\ \midrule
+ 14 & 7 & 2 & 1\\
+ 15 & 9 & 3 & 2\\
+ 16 &12 & 5 & 4\\ \bottomrule
+\end{array}
+\qquad
+\begin{aligned}
+ H(15,4)&=7+2=9,\\
+ H(15,5)&=2+1=3,\\
+ H(16,4)&=9+3=12.
+\end{aligned}
+\]
+Since \(W_{15}\) ends in \(\word{11}\), the bit at level four is
+now zero. Thus the nine in the table counts the nine actual fives,
+including the one created at the join.
+
+The exceptional steps are those that reach generation \(t_k-2\)
+for \(k\ge3\). At each such step add one more to each sum in
+columns \(4\) through \(2^k+1\). Section~\ref{sec:bit} shows how
+this produces the row for generation 14 and explains how to fill
+the columns beyond the last retained level.
+Repeated addition spreads each extra unit according to the
+binomial coefficients. Summing their contributions gives the main
+term of \(F_n\). Weighting the same sums by Fibonacci numbers gives
+the main term of \(L_n\).
 
 After rescaling, the count of fives follows a binomial mass function
 and the length follows its cumulative distribution. The centers of the
