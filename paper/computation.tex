@@ -8,14 +8,14 @@ Put \(y=z/(1-z)\) and
 \begin{proposition}\label{prop:gf}
 In the ring of formal power series over the integers,
 \begin{equation}\label{eq:gf}
- \sum_{n\ge1}F_nz^n
+ \sum_{n\ge1}C_5(n)z^n
  =D_0(z)+\sum_{k\ge3}z^{2^k+k}
    \left(P_0(z)+\frac{z^5}{(1-z)^3}\sum_{i=0}^{2^k-1}y^i\right).
 \end{equation}
 \end{proposition}
 
 \begin{proof}
-Let \(f_n=F_n-J(n,0)\), extending both sequences by zero for \(n\le0\),
+Let \(f_n=C_5(n)-J(n,0)\), extending both sequences by zero for \(n\le0\),
 and put \(Z(z)=\sum_{k\ge3}z^{a_k}\).
 We first verify
 \begin{equation}\label{eq:filter}
@@ -63,7 +63,7 @@ Summing over the active scales gives \(J(n,0)\). The polynomial
 \((1-z)^4(1+z)\) in \eqref{eq:filter} has constant term one.
 Thus its coefficient equation in degree \(n\) determines the residual
 \(f_n\) from the five preceding residuals and the right side.
-Add \(f_n\) to \(J(n,0)\) to recover \(F_n\).
+Add \(f_n\) to \(J(n,0)\) to recover \(C_5(n)\).
 Use \eqref{eq:even} for twos and fours. To recover the length and
 the remaining counts, let \(p_n\) count adjacent pairs of non-ones
 in \(X_1\), with equal pairs counted twice.

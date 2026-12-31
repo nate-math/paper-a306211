@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Used the same count notation for all five symbols in the text and
+  figures. The introduction distinguishes generations, prefixes and
+  rows of the stack.
 * Tabulated the six growth constants and named the Gaussian centers
   and widths. Explained how the binomial mean and variance determine
   them and why the percentage of fives peaks slightly later.

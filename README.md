@@ -18,7 +18,7 @@ Lean and its standard library.
 * At generation 65 the exact number of fives is 619,483,393,941,
   about 6.06% of the word. That generation lies near a peak. The five
   limiting frequencies are $(1-1/(2\phi),0,1/(2\phi),0,0)$.
-  For the number $F_n$ of fives, the limit points of $F_n^{1/n}$
+  For the number $C_5(n)$ of fives, the limit points of $C_5(n)^{1/n}$
   fill an interval from about 1.547425 to $\phi$.
 * The positions of fives have a uniform limiting distribution near
   the peaks. At other phases the limiting distribution can be singular

@@ -31,7 +31,7 @@ class Scale:
 
 
 def fives() -> Iterator[int]:
-    """Yield F_n from n=1. The negative-time coefficients are zero."""
+    """Yield C_5(n) from n=1. The negative-time coefficients are zero."""
     scales = {}
     k = 3
     f1 = f2 = f3 = f4 = f5 = 0

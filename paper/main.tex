@@ -141,9 +141,9 @@ For example, \(e_{16}\cdots e_{24}=\word{4}(\word{13})^3\word{11}
 =\word{413131311}\). Each digit here is the last letter of a
 different generation.
 
-Write \(L_n=|W_n|\), let \(C_i(n)\) count \(i\) in \(W_n\), and put
-\(F_n=C_5(n)\). A star on a count refers to the first \(N\) letters of
-\(W\), so \(F^*(L_n)=F_n\). Related OEIS entries record the lengths
+Write \(L_n=|W_n|\). Let \(C_i(n)\) count occurrences of \(i\) in
+\(W_n\) and \(C_i^*(N)\) count them in the first \(N\) letters of \(W\).
+Thus \(C_i^*(L_n)=C_i(n)\). Related OEIS entries record the lengths
 \seq{306215}, last letters \seq{306333}, counts \seq{323479}, and positions
 of threes, fours and fives (\seq{323476}, \seq{306222}, \seq{306223}).
 Unless a base is displayed, logarithms are natural.
@@ -151,9 +151,9 @@ Unless a base is displayed, logarithms are natural.
 \subsection*{Why were there so many fives in generation 65?}
 Chaffin found that about \(6.1\%\) of the letters in \(W_{65}\)
 were fives \cite{oeis}. Our exact counts give
-\(F_{65}=619\,483\,393\,941\) and \(L_{65}=10\,228\,800\,161\,220\).
-The proportion \(F_n/L_n\) tends to zero, even though
-\(F_n\) grows exponentially. As Figure~\ref{fig:frequency} shows,
+\(C_5(65)=619\,483\,393\,941\) and \(L_{65}=10\,228\,800\,161\,220\).
+The proportion \(C_5(n)/L_n\) tends to zero, even though
+\(C_5(n)\) grows exponentially. As Figure~\ref{fig:frequency} shows,
 the fives nearly disappear between peaks.
 
 \begin{figure}[!ht]
@@ -167,10 +167,10 @@ Each tick doubles the generation number.}
 \end{figure}
 
 \subsection*{Counting fives in the stack}
-Let \(C_5(n,j)\) count the fives in row \(X_j\) at generation \(n\).
-Since \(W_{n+1}=X_0X_1\), we have
+Let \(C_i(n,j)\) count \(i\) in row \(X_j\) at generation \(n\),
+so \(C_i(n,0)=C_i(n)\). For fives, \(W_{n+1}=X_0X_1\) gives
 \[
- F_{n+1}=C_5(n,0)+C_5(n,1).
+ C_5(n+1)=C_5(n,0)+C_5(n,1).
 \]
 Does adding neighboring counts work farther down the stack?
 At generation 14, \(X_4\) contains six fives and \(X_5\) contains
@@ -227,15 +227,14 @@ for \(k\ge3\). At each such step add one more to each sum in
 columns \(4\) through \(2^k+1\). Section~\ref{sec:bit} shows how
 this produces the row for generation 14 and explains how to fill
 the columns beyond the last retained level.
-Repeated addition spreads each extra unit according to the
-binomial coefficients. Summing their contributions gives the main
-term of \(F_n\). Weighting the same sums by Fibonacci numbers gives
-the main term of \(L_n\).
+Pascal's rule spreads each extra unit according to the binomial
+coefficients. Their sums give the main term of \(C_5(n)\).
+Weighting these sums by Fibonacci numbers gives the main term of \(L_n\).
 
 \subsection*{Where are the peaks?}
-After rescaling, the count of fives follows a binomial mass function
-and the length follows its cumulative distribution. The six constants
-we use to describe their growth all come from the golden ratio.
+After rescaling, \(C_5(n)\) follows a binomial mass function and
+\(L_n\) follows its cumulative distribution. All six constants below
+come from the golden ratio.
 \begin{center}
 \small
 \begin{tabular}{@{}clrl@{}}

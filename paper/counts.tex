@@ -8,7 +8,7 @@ arguments \(n,j\) is taken on \(X_j\) at generation \(n\).
 The first three joins are plain, so taking three forward differences
 of a letter count takes us to row three. The next join can change
 that count. We first compute the corrections for twos and fours.
-They will also account for the low rows in the formulas for \(F_n\)
+They will also account for the low rows in the formulas for \(C_5(n)\)
 and \(L_n\) in Theorem~\ref{thm:exact}.
 
 \subsection{Even letters}
@@ -228,14 +228,14 @@ Let \(S\) be the forward shift on functions of \(n\) and put
 \begin{theorem}\label{thm:exact}
 The exact counts and lengths satisfy
 \begin{align}
- F_n&=J(n,0)+P_5(n-8)-C_4(n+1)-\Delta^3 C_2(n-1)
+ C_5(n)&=J(n,0)+P_5(n-8)-C_4(n+1)-\Delta^3 C_2(n-1)
            && (n\ge8),\label{eq:fiveexact}\\
  L_n&=2T(n,0)+P_L(n-12)+V(n) && (n\ge12).\label{eq:Lexact}
 \end{align}
-Consequently \(F_n=J(n,0)+O(n^5)\) and \(L_n=2T(n,0)+O(n^4)\).
+Consequently \(C_5(n)=J(n,0)+O(n^5)\) and \(L_n=2T(n,0)+O(n^4)\).
 \end{theorem}
 \begin{proof}
-We compare \(F_n\) with \(J(n,0)\) and \(L_n\) with \(2T(n,0)\).
+We compare \(C_5(n)\) with \(J(n,0)\) and \(L_n\) with \(2T(n,0)\).
 In each case four forward differences bring the comparison down to
 the rows covered by Lemmas~\ref{lem:pascal} and~\ref{lem:fib}.
 Once the fourth differences agree, four consecutive values fix the
@@ -245,7 +245,7 @@ Take \(n\ge12\). At level four \(\beta(n,4)=E_3(n+4)\),
 as the five tag strings show. At level three we insert a five exactly
 when \(e_{n+3}=4\). Thus
 \[
- \Delta^4 F_n=J(n,4)+n-8-E_3(n+4)+E_4(n+3).
+ \Delta^4 C_5(n)=J(n,4)+n-8-E_3(n+4)+E_4(n+3).
 \]
 In the first four levels \(J\) satisfies
 \(\Delta J(n,j)=J(n,j+1)+E_4(n+3)\). In particular
@@ -253,7 +253,7 @@ In the first four levels \(J\) satisfies
  \Delta^4 J(n,0)=J(n,4)+2E_4(n+4)-2E_4(n+5)+E_4(n+6).
 \]
 By \eqref{eq:even}, the fourth difference of
-\(F_n-J(n,0)+C_4(n+1)+\Delta^3 C_2(n-1)\) is \(n-8\).
+\(C_5(n)-J(n,0)+C_4(n+1)+\Delta^3 C_2(n-1)\) is \(n-8\).
 This agrees with that of \(P_5(n-8)\). Direct substitution at
 \(8\le n\le15\) proves \eqref{eq:fiveexact}.
 
