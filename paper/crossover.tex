@@ -46,7 +46,7 @@ Round the center of a peak down to \(n=\lf{n_k}\) and take
 Choose the window length to be the reciprocal of the frequency of
 fives, rounded down,
 \[
- s=\lf{N/F_n}.
+ s=\lf{N/C_5(n)}.
 \]
 By Theorem~\ref{thm:sharp}, \(s\asymp\sqrt{\log N}\).
 A uniformly chosen window of this length contains one five on
@@ -54,7 +54,7 @@ average in the limit. Indeed, each five contributes to \(s\)
 windows unless it lies within \(s-1\) letters of an end. Thus the
 expected number of fives is
 \[
- \frac{sF_n+O(s^2)}{N-s+1}\longrightarrow1.
+ \frac{sC_5(n)+O(s^2)}{N-s+1}\longrightarrow1.
 \]
 Yet the probability of seeing even one five tends to zero.
 Here \(\log s=o(\sqrt{\log N})\), so Theorem~\ref{thm:cross}
@@ -237,7 +237,7 @@ propagates exactly. This proves both comparisons.
 \begin{proof}[Proof of Theorem~\ref{thm:cross}]
 Take a subsequence on which \(n/m\) converges and \(z\to z_0\).
 If \(n/m\) has limit different from \(c\), \eqref{eq:rate} at
-the bracketing scales gives \(F_n/L_n=O(e^{-\delta n})\) for some
+the bracketing scales gives \(C_5(n)/L_n=O(e^{-\delta n})\) for some
 \(\delta>0\), since \(G\) has a unique maximum at \(c\).
 As \(\log s=O(\sqrt n)\), the relative upper bound in the proof
 of Theorem~\ref{thm:windows} tends to zero. So does \(\mathcal D(y,z)\).

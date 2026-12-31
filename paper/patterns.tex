@@ -21,7 +21,7 @@ where \(A\) ranges over sets of words.
 \begin{theorem}\label{thm:windows}
 For every fixed \(s\ge1\),
 \begin{equation}\label{eq:relative}
- \TV(\nu_{N,s},\mu_s)\asymp_s F^*(N)/N.
+ \TV(\nu_{N,s},\mu_s)\asymp_s C_5^*(N)/N.
 \end{equation}
 Uniformly for \(1\le s\le N\) as \(N\to\infty\),
 \begin{equation}\label{eq:uniform}
@@ -157,14 +157,14 @@ Pascal addition gives the induction.
 
 \begin{proof}[Proof of Theorem~\ref{thm:windows}]
 First, \(U(n,0)\le(b+4)J(n,0)\) by summing the weights.
-For \(L_{n-1}<N\le L_n\) we have \(J(n,0)\sim F_n\asymp F^*(N)\)
+For \(L_{n-1}<N\le L_n\) we have \(J(n,0)\sim C_5(n)\asymp C_5^*(N)\)
 by \eqref{eq:fiveexact} and \eqref{eq:rate} with the one-step
 bound on the truncated sums. This dominates every polynomial in \(n\).
 For \(2s\le N\), \eqref{eq:budget} therefore bounds the total variation
-by \(O(s(1+\log s)F^*(N)/N)\), since the change to ordinary counts
+by \(O(s(1+\log s)C_5^*(N)/N)\), since the change to ordinary counts
 and their normalization costs \(O(s/N)\).
 The event that the first letter of a window is a five has model
-probability zero. It accounts for at least \(F^*(N)-s+1\) valid starts,
+probability zero. It accounts for at least \(C_5^*(N)-s+1\) valid starts,
 giving the lower bound in \eqref{eq:relative}.
 
 For fixed \(s\) these bounds prove \eqref{eq:relative}. When \(s\)

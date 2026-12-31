@@ -1,6 +1,6 @@
 \section{Positions within a generation}\label{sec:positions}
 
-The upper and lower growth rates for \(F_n\) describe the total count.
+The upper and lower growth rates for \(C_5(n)\) describe the total count.
 To locate the fives we need the ratios in \eqref{eq:shift}. We will
 also track the first correction to the frequencies of the two common
 letters \(1,3\).
@@ -50,7 +50,7 @@ proportions \(1-r/2\) and \(r/2\), proved below. Write \(U\) for the
 excess of ones and \(V\) for the deficit of threes. The difference
 \(V-U\) counts the twos, fours and fives together. Among these,
 fives dominate, which suggests measuring both deviations in units
-of \(F_n\).
+of \(C_5(n)\).
 Use \eqref{eq:bracket} and \eqref{eq:weights}. Put
 \[
  \beta(w)=\frac{1-w}{1+rw},\quad
@@ -59,8 +59,8 @@ Use \eqref{eq:bracket} and \eqref{eq:weights}. Put
 \begin{theorem}\label{thm:positions}
 Uniformly for \(0\le x\le1\), with \(N=\lf{x L_n}\),
 \begin{equation}\label{eq:position}
- \frac1{F_n}
- \begin{pmatrix} F^*(N)\\ U(N)\\ V(N)\end{pmatrix}
+ \frac1{C_5(n)}
+ \begin{pmatrix} C_5^*(N)\\ U(N)\\ V(N)\end{pmatrix}
  =\sum_{i=k}^{k+1} p_i Q_{w_i}(x)
  \begin{pmatrix}1\\ \beta(w_i)\\ 1+\beta(w_i)\end{pmatrix}+o(1).
 \end{equation}
@@ -77,16 +77,17 @@ even counts, it gives both \(U\) and \(V\). For each quantity we
 need its value on complete rows and a bound on what remains when
 the prefix cuts a row in two.
 
-We need a count that makes sense even when a prefix ends partway
-through a row. For any finite word \(s\), write \(C_i(s)=\#_i(s)\)
-for the number of letters equal to \(i\) in \(s\). Define the additive
-statistic
+For any finite word \(s\), let \(C_i(s)\) count occurrences of
+\(i\) in \(s\), so \(C_i(W_n)=C_i(n)\). Define the additive statistic
 \[
  I(s)=\tfrac r2|s|-C_3(s)-C_5(s),\qquad I_n=I(W_n).
 \]
-On a prefix of length \(N\), \(V=I+F^*\) and
-\(U=I-C_2^*-C_4^*\). We first bound \(I\) on \emph{every} prefix of
-a row, including rows whose index grows with \(n\).
+For the prefix \(s\) of \(W\) of length \(N\), we have
+\[
+ V(N)=I(s)+C_5^*(N),\qquad U(N)=I(s)-C_2^*(N)-C_4^*(N).
+\]
+We first bound \(I\) on \emph{every} prefix of a row, including
+rows whose index grows with \(n\).
 
 Let \(M(s)\) count the marked letters (all letters except \(1\)).
 Let \(B(s)\) count adjacent pairs of marked letters, with equal pairs
@@ -115,33 +116,33 @@ The right side is \(O(n^4)\) by \eqref{eq:runs}. For a general prefix
 discard its last run if cut in two. At most five letters are lost.
 By \eqref{eq:H} and monotonicity of \(J(n,j)\) in \(j\), every row
 \(j\ge6\) has at most \(J(n,0)\) fives. For \(j<6\) it has at most
-\(F_{n+6}\), since joins do not delete fives and the stack has at
-least six levels. Both bounds are \(O(F_n)\) by \eqref{eq:fiveexact}
-and \eqref{eq:shift}. Since \(n^4=o(F_n)\), the identity for \(I\)
-gives \(\abs{I(s)}\le r\abs{I(v)}+C F_n\) with \(C\) independent
+\(C_5(n+6)\), since joins do not delete fives and the stack has at
+least six levels. Both bounds are \(O(C_5(n))\) by \eqref{eq:fiveexact}
+and \eqref{eq:shift}. Since \(n^4=o(C_5(n))\), the identity for \(I\)
+gives \(\abs{I(s)}\le r\abs{I(v)}+\kappa C_5(n)\) with \(\kappa\) independent
 of the row. The errors accumulated on the way to the leaf sum to
-at most \(C F_n/(1-r)\). The leaf has length at most 26, so
+at most \(\kappa C_5(n)/(1-r)\). The leaf has length at most 26, so
 \begin{equation}\label{eq:partialI}
- \abs{I(s)}+C_5(s)=O(F_n)
+ \abs{I(s)}+C_5(s)=O(C_5(n))
 \end{equation}
 uniformly on prefixes of all retained rows.
 
 On the whole word we have \(I(v)=I_{n+1}-I_n\).
 Since \(1-r=r^2\), the same identity gives
 \begin{equation}\label{eq:response}
- I_{n+1}+r I_n=F_{n+1}-F_n+O(n^4).
+ I_{n+1}+r I_n=C_5(n+1)-C_5(n)+O(n^4).
 \end{equation}
 For fixed \(h\ge0\), this implies
 \begin{equation}\label{eq:lag}
- \frac{I_{n-h}}{F_n}=\sum_{i=k}^{k+1}p_i\beta(w_i) w_i^h+o(1).
+ \frac{I_{n-h}}{C_5(n)}=\sum_{i=k}^{k+1}p_i\beta(w_i) w_i^h+o(1).
 \end{equation}
 Indeed, the errors after subtracting the proposed main terms at
 \(h\) and \(h+1\) satisfy \(e_h+r e_{h+1}=o(1)\) by
 \eqref{eq:shift}, \eqref{eq:response} and
 \(\beta(w)(1+rw)=1-w\). For each fixed number of iterations the
-polynomial remainder divided by \(F_n\) vanishes. The remaining term
+polynomial remainder divided by \(C_5(n)\) vanishes. The remaining term
 is bounded by an absolute constant times a power of \(r\), by
-\eqref{eq:partialI} and monotonicity of \(F_n\).
+\eqref{eq:partialI} and monotonicity of \(C_5(n)\).
 
 \subsection{Passing from rows to positions}
 \begin{proof}[Proof of Theorem~\ref{thm:positions}]
@@ -161,9 +162,9 @@ right steps gives row \((n-h,j)\). Write
 \(b_w(h,j)=w^{h-j}(1-w)^j\). The following are the limits on that row:
 \begin{align*}
  |X_j(n-h)|/L_n &\longrightarrow b_r(h,j),\\
- C_5(n-h,j)/F_n &\longrightarrow
+ C_5(n-h,j)/C_5(n) &\longrightarrow
          \sum_i\bar p_i b_{\bar w_i}(h,j),\\
- I(X_j(n-h))/F_n &\longrightarrow
+ I(X_j(n-h))/C_5(n) &\longrightarrow
          \sum_i\bar p_i\beta(\bar w_i)b_{\bar w_i}(h,j).
 \end{align*}
 For \(j=0\) use \eqref{eq:lengthrange}, \eqref{eq:shift} and
@@ -185,12 +186,12 @@ unchanged by descent, including at a common endpoint.
 
 Such a limiting actual statistic exists after passage to a subsequence
 by \eqref{eq:partialI}. After \(h\) steps its absolute value in the
-remaining partial row, normalized by \(F_n\), is at most
-\(C\lim F_{n-h}/F_n\le C(9/10)^h\) by \eqref{eq:shift}.
+remaining partial row, normalized by \(C_5(n)\), is at most
+\(C\lim C_5(n-h)/C_5(n)\le C(9/10)^h\) by \eqref{eq:shift}.
 Here \(1/2\le\bar w_i\le9/10\), and the same geometric bound holds
 for the predicted mass. Taking \(h\) arbitrarily large makes the
 original difference zero. The proof for \(C_5\) is identical.
-Since the even counts are \(O(n^4)=o(F_n)\), this proves all three
+Since the even counts are \(O(n^4)=o(C_5(n))\), this proves all three
 claims along the subsequence. A violation of uniformity would give a
 sequence of choices with error bounded away from zero. Extracting the
 same limits and using Lemma~\ref{lem:law} gives a contradiction.
@@ -207,14 +208,14 @@ Write \(h=\log_\phi N\) and put
 Uniformly for these \(n,N,k\),
 \begin{equation}\label{eq:frequency}
  \frac{\sqrt m}{N}
- \begin{pmatrix} F^*(N)\\ U(N)\\ V(N)\end{pmatrix}
+ \begin{pmatrix} C_5^*(N)\\ U(N)\\ V(N)\end{pmatrix}
  = B(y)\begin{pmatrix}1\\ \beta_0\\ 1+\beta_0\end{pmatrix}+o(1).
 \end{equation}
 One can replace \(\sqrt m\) by \(\sqrt h\) and \(B\) by \(\sqrt c\,B\).
 There is a unique positive solution \(y_*\) to
 \(y_*(\phi^2-\Phi(y_*))=\nd(y_*)\), and
 \begin{equation}\label{eq:sharp}
- \Cl\left(\sqrt{\log_\phi N}\,\frac{F^*(N)}N\right)
+ \Cl\left(\sqrt{\log_\phi N}\,\frac{C_5^*(N)}N\right)
    =\left[0,\frac{\sqrt{5\phi c}}{2}y_*\right].
 \end{equation}
 The two endpoints are the limit inferior and limit superior.

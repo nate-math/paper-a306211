@@ -134,8 +134,8 @@ def growth(dest):
     fig.subplots_adjust(left=.077, right=.973, bottom=.095, top=.921, hspace=.64, wspace=.24)
     panels(axes, [
         r"(a) Normalized length  $n^\alpha L_n / \phi^n$",
-        r"(b) Scaled frequency  $\sqrt{\log_\phi L_n}\ F_n / L_n$",
-        r"(c) Exponent  $\log F_n \,/\, \log L_n$",
+        r"(b) Scaled frequency  $\sqrt{\log_\phi L_n}\ C_5(n) / L_n$",
+        r"(c) Exponent  $\log C_5(n) \,/\, \log L_n$",
         r"(d) Share of fives up to fraction $x$",
     ])
     a, b, d, e = axes.flat

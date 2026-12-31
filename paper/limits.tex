@@ -70,17 +70,17 @@ It satisfies
 \end{equation}
 For some \(\delta>0\), uniformly in \eqref{eq:bracket},
 \begin{align}
- F_n&=(B_{n,k}+B_{n,k+1})(1+O(e^{-\delta n})),\label{eq:pair}\\
- \log F_n&=n M(t)+O(\log n).\label{eq:rate}
+ C_5(n)&=(B_{n,k}+B_{n,k+1})(1+O(e^{-\delta n})),\label{eq:pair}\\
+ \log C_5(n)&=n M(t)+O(\log n).\label{eq:rate}
 \end{align}
-The same logarithmic estimate holds for \(F^*(N)\) when
+The same logarithmic estimate holds for \(C_5^*(N)\) when
 \(L_{n-1}<N\le L_n\). With \(g_*=G(\lambda)\),
 \begin{equation}\label{eq:spectra}
- \Cl(F_n^{1/n})=[e^{g_*},\phi],\qquad
- \Cl\left(\frac{\log F^*(N)}{\log N}\right)
+ \Cl(C_5(n)^{1/n})=[e^{g_*},\phi],\qquad
+ \Cl\left(\frac{\log C_5^*(N)}{\log N}\right)
  =\left[\frac{g_*}{\log\phi},1\right].
 \end{equation}
-In particular \(N^{0.9}<F^*(N)=o(N)\) for all sufficiently large \(N\).
+In particular \(N^{0.9}<C_5^*(N)=o(N)\) for all sufficiently large \(N\).
 \end{theorem}
 
 \begin{proof}
@@ -114,18 +114,18 @@ of \(G\) on either side of \(c\), every other active scale has
 rate at most \(\max\{G(2),G(7)\}<G(6)\), using \(2^{11}<5^5\).
 One of \(t,t/2\) belongs to \([3,6]\), where \(G\ge G(6)>0\).
 This uniform gap absorbs all polynomial factors in \eqref{eq:cost}
-and the error in \eqref{eq:fiveexact}. It also shows that \(F_n\)
+and the error in \eqref{eq:fiveexact}. It also shows that \(C_5(n)\)
 eventually exceeds every polynomial. Since
-\(J(n+1,0)\le 2J(n,0)+1\), it follows that \(F_{n+1}\le3F_n\)
-eventually. Hence \(F_n/3\le F^*(N)\le F_n\) in the stated range.
+\(J(n+1,0)\le 2J(n,0)+1\), it follows that \(C_5(n+1)\le3C_5(n)\)
+eventually. Hence \(C_5(n)/3\le C_5^*(N)\le C_5(n)\) in the stated range.
 
 Rounding \(t2^k\) for fixed \(t\in[c,\lambda]\) realizes every
 value of \(M\) in the limit. Compactness gives the converse, and
 \eqref{eq:inverse} gives the prefix spectrum, with attainment already
 at \(N=L_n\). The lower endpoint is greater than \(0.9\) since
 \(g_*>(17/27)\log 2\) and \(\phi^{23}<2^{16}\).
-Finally Theorem~\ref{thm:profiles} gives \(F_n/L_n=O(n^{-1/2})\).
-This also bounds \(F^*(N)/N\) up to a constant since \(L_n\le2L_{n-1}\).
+Finally Theorem~\ref{thm:profiles} gives \(C_5(n)/L_n=O(n^{-1/2})\).
+This also bounds \(C_5^*(N)/N\) up to a constant since \(L_n\le2L_{n-1}\).
 \end{proof}
 
 For orientation, \(\lambda\simeq5.403497879\),
@@ -134,7 +134,7 @@ For orientation, \(\lambda\simeq5.403497879\),
 \subsection{The local growth ratio}
 An exponential rate alone cannot determine what fraction of the
 fives in \(W_n\) were already in its prefix \(W_{n-1}\). For that
-we need \(F_{n-1}/F_n\). We first compute the ratio for each of
+we need \(C_5(n-1)/C_5(n)\). We first compute the ratio for each of
 the two binomial sums, then combine them with their actual weights.
 For \(b,J\ge0\) let \(S(b,J)=\sum_{j=0}^J\binom bj\).
 Give \(X\) the distribution \(\Pr(X=j)=\binom bj/S(b,J)\) on
@@ -170,7 +170,7 @@ With the scales of \eqref{eq:bracket} set
 \end{equation}
 For every fixed integer \(s\),
 \begin{equation}\label{eq:shift}
- \frac{F_{n+s}}{F_n}=\sum_{i=k}^{k+1}p_i w_i^{-s}+o(1).
+ \frac{C_5(n+s)}{C_5(n)}=\sum_{i=k}^{k+1}p_i w_i^{-s}+o(1).
 \end{equation}
 Indeed along any subsequence on which \(t\) tends to a limit, the
 ratio \(B_{n-1,i}/B_{n,i}\) differs from \(w_i\) by \(o(1)\)
