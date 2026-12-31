@@ -146,11 +146,7 @@ Write \(L_n=|W_n|\), let \(C_i(n)\) count \(i\) in \(W_n\), and put
 \(W\), so \(F^*(L_n)=F_n\). Related OEIS entries record the lengths
 \seq{306215}, last letters \seq{306333}, counts \seq{323479}, and positions
 of threes, fours and fives (\seq{323476}, \seq{306222}, \seq{306223}).
-Unless a base is displayed, logarithms are natural. Throughout, put
-\begin{equation}\label{eq:parameters}
- \phi=\frac{1+\sqrt5}2,\qquad r=\phi^{-1},\quad q=r^2=1-r,\qquad
- \alpha=\log_2\phi,\qquad c=1+\phi^2,\qquad \sigma=\phi^{3/2}.
-\end{equation}
+Unless a base is displayed, logarithms are natural.
 
 \subsection*{Why were there so many fives in generation 65?}
 Chaffin found that about \(6.1\%\) of the letters in \(W_{65}\)
@@ -236,10 +232,34 @@ binomial coefficients. Summing their contributions gives the main
 term of \(F_n\). Weighting the same sums by Fibonacci numbers gives
 the main term of \(L_n\).
 
+\subsection*{Where are the peaks?}
 After rescaling, the count of fives follows a binomial mass function
-and the length follows its cumulative distribution. The centers of the
-resulting Gaussian peaks are \(c\,2^k+k+3\). For \(k=4\) the center
-is approximately \(64.89\), almost exactly where Chaffin stopped.
+and the length follows its cumulative distribution. The six constants
+we use to describe their growth all come from the golden ratio.
+\begin{center}
+\small
+\begin{tabular}{@{}clrl@{}}
+\toprule
+Symbol & Exact value & Approximation & Role\\
+\midrule
+\(\phi\) & \((1+\sqrt5)/2\) & \(1.618034\) & Golden ratio, growth factor for length\\
+\(r\) & \(\phi^{-1}\) & \(0.618034\) & Limiting ratio \(L_{n-1}/L_n\)\\
+\(q\) & \(r^2=1-r\) & \(0.381966\) & Binomial success probability\\
+\(\alpha\) & \(\log_2\phi\) & \(0.694242\) & Exponent in the length scale \(\phi^n/n^\alpha\)\\
+\(c\) & \(1+\phi^2\) & \(3.618034\) & Coefficient of \(2^k\) in the peak center\\
+\(\sigma\) & \(\phi^{3/2}\) & \(2.058171\) & Coefficient of \(2^{k/2}\) in the peak width\\
+\bottomrule
+\end{tabular}
+\end{center}
+At scale \(2^k\) with \(k\ge3\), the Gaussian approximation to the
+rescaled count of fives has center \(n_k\) and standard deviation
+\(\sigma_k\) given in generations by
+\begin{equation}\label{eq:parameters}
+ n_k=c\,2^k+k+3,\qquad \sigma_k=\sigma\,2^{k/2}.
+\end{equation}
+Chaffin stopped at generation 65, close to \(n_4\simeq64.89\).
+The next center is \(n_5\simeq123.78\), and the percentage of fives
+peaks at generation 125 (Figure~\ref{fig:frequency}).
 
 Figure~\ref{fig:growth} shows why the growth order alone misses
 these peaks. The normalized lengths \(n^\alpha L_n/\phi^n\)

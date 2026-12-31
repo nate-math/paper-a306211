@@ -3,16 +3,25 @@
 Let \(\nd(y)=e^{-y^2/2}/\sqrt{2\pi}\) and
 \(\Phi(y)=\int_{-\infty}^y\nd(t)\,\dd t\) be the density and
 distribution function of the standard normal law. We shall see why
-the curves in Figure~\ref{fig:growth}(a) and (b) change together. The contribution of a scale \(m=2^k\) involves a binomial
-variable with \(b=n-a_k\) trials and success probability \(q=\phi^{-2}\).
-Its mean reaches the cutoff \(m\) when \(b=\phi^2m\), that is, at
-\(n=cm+k+3\). We measure distance from this center in units of
-\(\sigma\sqrt m\).
+the curves in Figure~\ref{fig:growth}(a) and (b) change together.
 
-Each sufficiently large generation belongs to at least one of the intervals
+At scale \(m=2^k\) the binomial variable has \(b=n-a_k\) trials
+and success probability \(q=\phi^{-2}\). Its mean \(bq\) grows by
+\(q\) per generation. The real solution of \(bq=m\) gives the
+center in \eqref{eq:parameters},
+\[
+ n_k=a_k+m/q=(1+\phi^2)m+k+3.
+\]
+At this center the variance formula \(bq(1-q)\) gives \(mr\).
+Dividing the standard deviation by the rate \(q\) converts it to
+a width of \(\sqrt{mr}/q=\phi^{3/2}\sqrt m=\sigma_k\) generations.
+
+The centers roughly double from one peak to the next, while the
+widths grow by a factor of \(\sqrt2\). For each sufficiently large
+\(n\), choose a scale and define the displacement \(y\) by
 \begin{equation}\label{eq:window}
  m=2^k,\qquad 2.7m\le n\le5.5m,\qquad
- y=\frac{n-cm-k-3}{\sigma\sqrt m}.
+ y=\frac{n-n_k}{\sigma_k}.
 \end{equation}
 We allow a small overlap, so the same scale can be used for
 any bounded number of consecutive generations. In this range we
@@ -30,9 +39,10 @@ Uniformly in \eqref{eq:window}, as \(k\to\infty\),
 \end{align}
 \end{theorem}
 
-The peaks in Figure~\ref{fig:frequency} get lower as \(n\) grows.
-Figure~\ref{fig:peaks} shows what happens when we rescale the
-counts as in \eqref{eq:Fprofile} and align the centers.
+Figure~\ref{fig:peaks} aligns the rescaled counts at \(y=0\).
+The percentage in Figure~\ref{fig:frequency} peaks slightly later
+because the rescaled length in \eqref{eq:Lprofile} is decreasing
+there. Theorem~\ref{thm:sharp} gives the limiting displacement.
 
 \begin{figure}[!ht]
 \centering
@@ -108,7 +118,7 @@ With \(b=n-a_k\) we have reduced the problem to
                      +O(B_b(m)+e^{-\delta m})\label{eq:single}
 \end{align}
 for some \(\delta>0\). Here \(1.6m\le b\le4.5m\) and
-\(y=(b-\phi^2 m)/(\sigma\sqrt m)\).
+\(y=(b-\phi^2 m)/\sigma_k\).
 
 \subsection{A weighted local limit estimate}
 We will sum errors as \(b\) varies over an interval of length

@@ -26,7 +26,7 @@ Since \(m^\alpha=\phi^k\), the normalized length is
  (n/m)^\alpha\left(\frac2{\sqrt5}(\phi^2-\Phi(y))+O(m^{-1/2})\right).
 \]
 The main term in parentheses is bounded away from zero. Increasing \(n\)
-by one changes \(y\) by \(1/(\sigma\sqrt m)\) and keeps us in the
+by one changes \(y\) by \(1/\sigma_k\) and keeps us in the
 original window. This gives both the order and the ratio estimate.
 Taking logarithms gives \(h=n-\log_2 n+O(1)\), hence \(h\sim n\)
 and \eqref{eq:inverse}.
@@ -36,7 +36,7 @@ Pass to a subsequence with \(n/m\to t\). If \(t>c\), the limit is
 \(2\phi(2t)^\alpha/\sqrt5\). In each case the argument of the power
 lies in \([c,2c]\). At \(t=c\) every limit is in the claimed interval.
 Conversely for any real \(u\) take
-\(n=\lf{cm+k+3+u\sigma\sqrt m}\). This gives \(y\to u\), so the
+\(n=\lf{n_k+u\sigma_k}\). This gives \(y\to u\), so the
 limits fill the open interval. The set of limits is closed.
 \end{proof}
 
@@ -45,7 +45,7 @@ In a trough the error bound in \eqref{eq:Fprofile} can exceed the
 main term by an exponential factor. We return to the exact count
 and compare the contributions from the two neighboring peaks.
 Here we choose \(k\) so that \(n\) lies between the leading terms
-\(c\,2^k\) and \(c\,2^{k+1}\) of their centers. This choice may
+\(c\,2^k\) and \(c\,2^{k+1}\) of \(n_k\) and \(n_{k+1}\). This choice may
 differ from the one in \eqref{eq:window}. Write
 \begin{equation}\label{eq:bracket}
  m=2^k,\qquad t=n/m,\qquad c\le t<2c,\qquad
