@@ -41,8 +41,8 @@ when \(u=+\infty\).
 \end{corollary}
 
 \subsection*{One five on average}
-Consider the center of a peak. Take \(m=2^k\),
-\(n=\lf{cm+k+3}\) and \(N=L_n\), so that \(y\to0\).
+Round the center of a peak down to \(n=\lf{n_k}\) and take
+\(N=L_n\), so that \(y\to0\).
 Choose the window length to be the reciprocal of the frequency of
 fives, rounded down,
 \[
@@ -68,7 +68,7 @@ measures positions on the scale of the entire generation.
 \centering
 \includegraphics[width=\linewidth]{crossover.pdf}
 \caption{Window lengths near the threshold. Left, the fraction
-\(V_{L_n,s}\) for \(k=5,8\) at the nearest central generation,
+\(V_{L_n,s}\) for \(k=5,8\) at the generation nearest \(n_k\),
 compared with \(\mathcal D(0,z)\). Right, the dependence on the
 displacement within a peak, at four fixed logarithmic widths.}
 \label{fig:cross}
@@ -263,10 +263,10 @@ The two normal coordinates in \(P_t\) are
  \frac{a-b-k-t-\tau(m-j)}{\sigma\sqrt{m-j}}
     =y-\frac{z_0}{\sigma}+o(1).
 \]
-Indeed, relative to \(n-cm-k-3\), the first numerator changes
+Indeed, relative to \(n-n_k\), the first numerator changes
 by \(\tau t+O_l(1)\) because the cutoff decreases by \(t+O_l(1)\).
 The second changes by \(-t+O_l(1)\) because the number of trials
-decreases instead. Each denominator is \(\sigma\sqrt m\) times
+decreases instead. Each denominator is \(\sigma_k\) times
 \(1+O_l(m^{-1/2})\). The resulting error in the term involving \(y\)
 tends to zero since \(y=o(\sqrt m)\). Apply the uniform CDF
 estimate of Section~\ref{sec:profiles}. Also
@@ -327,7 +327,7 @@ follows. For \(u=+\infty\), compare from below with
 For necessity, take \(N\to\infty\) with
 \(\log_\phi s(N)\ge\eps\sqrt h\). Choose the next larger dyadic
 scale \(2m\) and round its central generation down to
-\(n'=\lf{2cm+k+4}\). Put \(N'=L_{n'}\). Then \(N'\ge N\),
+\(n'=\lf{n_{k+1}}\). Put \(N'=L_{n'}\). Then \(N'\ge N\),
 \(\log_\phi N'\le25h\) eventually by \eqref{eq:inverse},
 and the new normal coordinate tends to zero. Monotonicity
 of \(s(N)\) gives

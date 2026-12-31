@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+* Tabulated the six growth constants and named the Gaussian centers
+  and widths. Explained how the binomial mean and variance determine
+  them and why the percentage of fives peaks slightly later.
 * Defined the stack in the introduction and worked through the
   correction to the count of fives at generation 14. Added tables
   showing Pascal's rule and the first extra row of ones.
